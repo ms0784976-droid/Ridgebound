@@ -1,0 +1,28 @@
+Asterion / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Vale / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Roam / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Brink / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Drift / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Cirque / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Regent / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Dune / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Summit / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Skarn / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Larch / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Timber / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Cistern / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS
+Talus / stream validated; rejected truncated and misbound geometry
+3 regions / Native driving: both routes, winch, payout and saves PASS

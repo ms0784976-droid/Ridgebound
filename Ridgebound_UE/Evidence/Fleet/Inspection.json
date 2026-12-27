@@ -1,0 +1,254 @@
+[
+  {
+    "model": "Asterion_S5",
+    "triangles": 287152,
+    "vertices": 156885,
+    "rig": 9,
+    "size": [
+      5.035078525543213,
+      2.313542604446411,
+      1.8890846967697144
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Asterion_S5.blend": "a603615b0d1104679b120132c61c562c42eae02749d2406cc6acbc721be8e444",
+      "SK_Asterion_S5.fbx": "354ef6c60ec74eb99bd21ed3ba2c52945b3392c97044d88f11978df4a989f40b",
+      "Asterion.rbm": "b483dac3d3e06297624bb463a4e19a24ce244e16ad13f234d0f0653f0337974f"
+    }
+  },
+  {
+    "model": "Vale_V5",
+    "triangles": 260788,
+    "vertices": 141117,
+    "rig": 9,
+    "size": [
+      4.567187786102295,
+      2.2575430870056152,
+      1.8432971239089966
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Vale_V5.blend": "76d0aac572eb8963e371d6c60364d2adb403cd5a00584f37a224fe21ade7b6f0",
+      "SK_Vale_V5.fbx": "78188ae249d46f46c800aa68a3200cbd1b055caf818da0ee74454cab6208de33",
+      "Vale.rbm": "e981f17a0b49b6abe8c899f1a4f33eacd5c05bb2e506ac37085bbd3a4abb1db2"
+    }
+  },
+  {
+    "model": "Roam_R6",
+    "triangles": 273428,
+    "vertices": 147817,
+    "rig": 9,
+    "size": [
+      5.390040397644043,
+      2.381542682647705,
+      2.043267250061035
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Roam_R6.blend": "6c247fc07cc44bbc7f9ddbd7f26aa6df1d5377af0cd7e538390d98b426be9be8",
+      "SK_Roam_R6.fbx": "9e15a63077a78eb7bcad5e4fc0d578f9ef61740d5716659c9f0a25f58f18273a",
+      "Roam.rbm": "317959d455825ef1a9437ffd6edf8a0c73d9be3674e62a8abb55ac9bfcd523d7"
+    }
+  },
+  {
+    "model": "Brink_C3",
+    "triangles": 264696,
+    "vertices": 143667,
+    "rig": 9,
+    "size": [
+      5.050001621246338,
+      2.3375425338745117,
+      1.7399851083755493
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Brink_C3.blend": "789b58d409750d3383b7567dfb5e804f81c387636b0aae1094cce2d3796e26c2",
+      "SK_Brink_C3.fbx": "9fbf92b80a57bc28cde3bcad8e9cc147b2e73905a32b551d8713e10b49beb729",
+      "Brink.rbm": "14ac065338a1868eb6af763c7f41fbf82688c3f506425f2c608e672887dc0003"
+    }
+  },
+  {
+    "model": "Drift_F4",
+    "triangles": 272056,
+    "vertices": 147428,
+    "rig": 9,
+    "size": [
+      5.381500244140625,
+      2.385542869567871,
+      2.011568784713745
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Drift_F4.blend": "3e11d8bcfaee7933f37ac2956796a7be0354368e4f99056b3f3c77ecedd356d2",
+      "SK_Drift_F4.fbx": "91b01db48f363be807346bfb6045e1f3f8bb0b48349791da0df281f831446429",
+      "Drift.rbm": "d6aac5d487025c2962541cdadd3c6be83f2f182e662f749bc16e91acab524f07"
+    }
+  },
+  {
+    "model": "Cirque_T7",
+    "triangles": 280864,
+    "vertices": 152380,
+    "rig": 9,
+    "size": [
+      5.385272026062012,
+      2.451542615890503,
+      2.2799718379974365
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Cirque_T7.blend": "f9c3135891f5823d2cf755634acab45543be9939c9fe0018c61d74f19144a8c3",
+      "SK_Cirque_T7.fbx": "67d3e61d048b1a182ebed0e29a05f61ac5345225f822e0d85433f9ba005d3c75",
+      "Cirque.rbm": "d8071bb33b2f223d11bad48db1a75fe5c313e74992103d1761b3c127243df3b1"
+    }
+  },
+  {
+    "model": "Regent_L8",
+    "triangles": 293856,
+    "vertices": 158651,
+    "rig": 9,
+    "size": [
+      5.139175891876221,
+      2.377542495727539,
+      1.8474003076553345
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Regent_L8.blend": "ee174f88d7a50d81b310f4a1523b178d7abcbb7aec5e2b911e99bfecbdb8c4b4",
+      "SK_Regent_L8.fbx": "43b94ff17d956d904ddfdf74ee46b1837c97963975084b5854c3949979289b45",
+      "Regent.rbm": "26cd076b3d348e4c0be613fbdf6468560612678c3e13008603345f038158eade"
+    }
+  },
+  {
+    "model": "Dune_G8",
+    "triangles": 269528,
+    "vertices": 146422,
+    "rig": 9,
+    "size": [
+      5.145723819732666,
+      2.4095425605773926,
+      1.9602869749069214
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Dune_G8.blend": "3f682d65f567c830c85a814aa498ac5093f8cc14f21ddf066bb2f6e5300222e7",
+      "SK_Dune_G8.fbx": "87eef3c5025d48556e293d73b6cb49608b6639a8384400d984ebd4be26166951",
+      "Dune.rbm": "50fbecd28fb8aa59230f1d882448e9e8972685a04753d7e628fea05df7d74959"
+    }
+  },
+  {
+    "model": "Summit_K4",
+    "triangles": 274160,
+    "vertices": 148774,
+    "rig": 9,
+    "size": [
+      4.916408061981201,
+      2.3675427436828613,
+      2.051940679550171
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Summit_K4.blend": "4e736b71773a7365ce6b81ceea5e485b6080d50059e7117a5aa684ec2e699575",
+      "SK_Summit_K4.fbx": "7541aeac7051dd5626c34cb673a114199d07e5d987bf91e4a1998583b59c95d7",
+      "Summit.rbm": "bf9c8533bb865149ca8aa8d72b430ffbffb98e558998af517077b3073ab9a95e"
+    }
+  },
+  {
+    "model": "Skarn_I2",
+    "triangles": 173602,
+    "vertices": 95325,
+    "rig": 9,
+    "size": [
+      4.621126174926758,
+      2.2849998474121094,
+      1.9939717054367065
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Skarn_I2.blend": "d6f31c07205af6ffc359274fe5a45f06f9aed43e7e928f045d4b206a187d1455",
+      "SK_Skarn_I2.fbx": "f17bd896ddcfeaec4670ba8fc3475df60e2ad28b3b6a645ea3aa59cf5ccf8181",
+      "Skarn.rbm": "16ce81948f109e4af4243d26ebdea41cced6bcad932baebf881fa95b32b52d4c"
+    }
+  },
+  {
+    "model": "Larch_U2",
+    "triangles": 184556,
+    "vertices": 100737,
+    "rig": 9,
+    "size": [
+      5.557125568389893,
+      2.378999948501587,
+      2.0379719734191895
+    ],
+    "wheel_checks": 36,
+    "overlap": 0,
+    "sha256": {
+      "Larch_U2.blend": "c895b046d7afe053123057097566abc4b60ae6884e30cf53eb417d84a1a72ae9",
+      "SK_Larch_U2.fbx": "6e65056398698c1c47fc48e739a7a91484969b2f2ae13a6ee1f222167e04e884",
+      "Larch.rbm": "9c4b4fe572255bcc6ffd331399437401b7cfe80f25bacd69e1fa313d0ca1332f"
+    }
+  },
+  {
+    "model": "Timber_C4",
+    "triangles": 215400,
+    "vertices": 116394,
+    "rig": 16,
+    "size": [
+      12.869651794433594,
+      2.8570001125335693,
+      3.3339641094207764
+    ],
+    "wheel_checks": 54,
+    "overlap": 0,
+    "sha256": {
+      "Timber_C4.blend": "4ee213ec09c998c5f05284d1b93a23417ac20fd9ed2a8b1172c02bac64f5efe4",
+      "SK_Timber_C4.fbx": "a4b9cc8297074033f4f4b37743cc604c1a6759b825d1210b973e845d71c15593",
+      "Timber.rbm": "061c3e73144f2f60ddc75906b5b749a17cbf327a0eee5d57a3bf92057140a603"
+    }
+  },
+  {
+    "model": "Cistern_F4",
+    "triangles": 230704,
+    "vertices": 124190,
+    "rig": 16,
+    "size": [
+      13.415868759155273,
+      2.627000093460083,
+      3.7289180755615234
+    ],
+    "wheel_checks": 54,
+    "overlap": 0,
+    "sha256": {
+      "Cistern_F4.blend": "12693f699492d42b76a434782f78d59348c4582452739a544bf808a6cdea551c",
+      "SK_Cistern_F4.fbx": "a17218aff1056df15d801bf122153603518ce9883e03a3ec581c3eab0e7be45f",
+      "Cistern.rbm": "d57f4637db8dd9a9025975c5256c29117f2bc64c8dc3fad7c692e1c1cd95b482"
+    }
+  },
+  {
+    "model": "Talus_D4",
+    "triangles": 210922,
+    "vertices": 115826,
+    "rig": 16,
+    "size": [
+      12.819999694824219,
+      2.8570001125335693,
+      3.895963668823242
+    ],
+    "wheel_checks": 54,
+    "overlap": 0,
+    "sha256": {
+      "Talus_D4.blend": "17b8076a5765b1f96b0f3ded09a35da33dbfdb95d0d5327ee819d434b7d75638",
+      "SK_Talus_D4.fbx": "b6f64367c1e68cd8b40e48c79efde97dc675497a9fa4818dbdbb8b0e0b13c346",
+      "Talus.rbm": "83636d4fc4d0068c51701ca1601e6c39490bf33b5969c3a341d1e0ab6ec61d6e"
+    }
+  }
+]

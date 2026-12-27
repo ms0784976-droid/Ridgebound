@@ -1,0 +1,27 @@
+{
+  "meshes": {
+    "Ponderosa": 108855,
+    "Subalpine fir": 134355,
+    "Lodgepole": 88455,
+    "Snow spruce": 119125,
+    "Marsh willow": 16449,
+    "Storm snag": 4449,
+    "Hazel": 9864,
+    "Sagebrush": 9864,
+    "Bracken": 7370,
+    "Meadow grass": 1230,
+    "Typha": 738,
+    "Dry bunch": 1658,
+    "Yucca": 408,
+    "Fireweed": 925,
+    "Snow scrub": 9864,
+    "Fir bough": 3403
+  },
+  "images": [],
+  "samples": 6,
+  "renderer": "CYCLES",
+  "resolution": [
+    4096,
+    4096
+  ]
+}

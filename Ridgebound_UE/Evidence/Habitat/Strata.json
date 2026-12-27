@@ -1,0 +1,24 @@
+{
+  "meshes": {
+    "Flake": 80,
+    "Moraine": 80,
+    "Gneiss": 80,
+    "Scree": 80,
+    "Shelf": 80,
+    "Mesa ledge": 80,
+    "Buttress": 80,
+    "Stratum": 80,
+    "Plane": 1
+  },
+  "images": [
+    "rock_boulder_dry_diff_4k.jpg",
+    "rock_boulder_dry_nor_dx_4k.jpg",
+    "rock_boulder_dry_rough_4k.jpg"
+  ],
+  "samples": 7,
+  "renderer": "CYCLES",
+  "resolution": [
+    1500,
+    850
+  ]
+}

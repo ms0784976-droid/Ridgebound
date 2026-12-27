@@ -1,0 +1,1217 @@
+Asterion_S5 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.56317138671875 0.013540875166654587 4939.640625
+{
+  branch: 1,
+  x: 1198.7181396484375,
+  y: 0.03796948865056038,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 148,
+  peak: 14.009387016296387,
+  seconds: 113.49434661865234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7818603515625,
+  y: 0.03740249201655388,
+  gates: 4,
+  actual: 1,
+  depth: 0.33216261863708496,
+  ruts: 353,
+  peak: 14.016773223876953,
+  seconds: 112.66121673583984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Asterion_S5 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.56317138671875 0.013540875166654587 4939.640625
+{
+  branch: 1,
+  x: 1198.826416015625,
+  y: 0.02511257492005825,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 380,
+  peak: 14.015341758728027,
+  seconds: 115.02730560302734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.809814453125,
+  y: 0.025242771953344345,
+  gates: 4,
+  actual: 1,
+  depth: 0.3321866989135742,
+  ruts: 585,
+  peak: 14.015341758728027,
+  seconds: 114.56075286865234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Asterion_S5 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.54296875 0.013540875166654587 5455.3642578125
+{
+  branch: 1,
+  x: 1198.711181640625,
+  y: -0.028346847742795944,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 333,
+  peak: 13.759278297424316,
+  seconds: 116.06038665771484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7403564453125,
+  y: -0.027915526181459427,
+  gates: 4,
+  actual: 1,
+  depth: 0.33217477798461914,
+  ruts: 539,
+  peak: 13.759278297424316,
+  seconds: 115.16060638427734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Vale_V5 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.61053466796875 0.013540875166654587 4527.0546875
+{
+  branch: 1,
+  x: 1198.7677001953125,
+  y: 0.03073396347463131,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 149,
+  peak: 14.004988670349121,
+  seconds: 114.12752532958984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8037109375,
+  y: 0.03039243258535862,
+  gates: 4,
+  actual: 1,
+  depth: 0.33195018768310547,
+  ruts: 354,
+  peak: 14.010322570800781,
+  seconds: 113.29439544677734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Vale_V5 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.61053466796875 0.013540875166654587 4527.0595703125
+{
+  branch: 1,
+  x: 1198.7227783203125,
+  y: 0.020636700093746185,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.017477989196777,
+  seconds: 115.66048431396484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8485107421875,
+  y: 0.02006026729941368,
+  gates: 4,
+  actual: 1,
+  depth: 0.3320307731628418,
+  ruts: 586,
+  peak: 14.017477989196777,
+  seconds: 115.39388275146484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Vale_V5 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.590576171875 0.013540875166654587 4958.3525390625
+{
+  branch: 1,
+  x: 1198.761962890625,
+  y: -0.022229213267564774,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 334,
+  peak: 13.621954917907715,
+  seconds: 116.86019134521484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.6588134765625,
+  y: -0.022795557975769043,
+  gates: 4,
+  actual: 1,
+  depth: 0.3320326805114746,
+  ruts: 541,
+  peak: 13.621954917907715,
+  seconds: 115.82711029052734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Roam_R6 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.50238037109375 0.013540875166654587 5859.3310546875
+{
+  branch: 1,
+  x: 1198.7919921875,
+  y: 0.0472039096057415,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 147,
+  peak: 14.010190963745117,
+  seconds: 113.96089935302734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.716552734375,
+  y: 0.04795786365866661,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322925567626953,
+  ruts: 352,
+  peak: 14.026782989501953,
+  seconds: 113.22774505615234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Roam_R6 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.50238037109375 0.013540875166654587 5859.330078125
+{
+  branch: 1,
+  x: 1198.7586669921875,
+  y: 0.03172396495938301,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 380,
+  peak: 14.02368450164795,
+  seconds: 115.56050872802734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.751953125,
+  y: 0.031752824783325195,
+  gates: 4,
+  actual: 1,
+  depth: 0.33231115341186523,
+  ruts: 585,
+  peak: 14.02368450164795,
+  seconds: 115.19393157958984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Roam_R6 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.4813537597656 0.013540875166654587 6498.37109375
+{
+  branch: 1,
+  x: 1198.6973876953125,
+  y: -0.03668615594506264,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 332,
+  peak: 13.85257339477539,
+  seconds: 116.86019134521484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.6964111328125,
+  y: -0.03667319938540459,
+  gates: 4,
+  actual: 1,
+  depth: 0.33226799964904785,
+  ruts: 539,
+  peak: 13.85257339477539,
+  seconds: 115.92708587646484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Brink_C3 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.56201171875 0.013540875166654587 4937.5009765625
+{
+  branch: 1,
+  x: 1198.876708984375,
+  y: 0.03274687007069588,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 148,
+  peak: 14.01577091217041,
+  seconds: 113.89424896240234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.867431640625,
+  y: 0.03282947093248367,
+  gates: 4,
+  actual: 1,
+  depth: 0.33213257789611816,
+  ruts: 353,
+  peak: 14.015095710754395,
+  seconds: 113.16109466552734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Brink_C3 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.56201171875 0.013540875166654587 4937.5107421875
+{
+  branch: 1,
+  x: 1198.8575439453125,
+  y: 0.02193601243197918,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.01262378692627,
+  seconds: 115.56050872802734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.78076171875,
+  y: 0.022308306768536568,
+  gates: 4,
+  actual: 1,
+  depth: 0.33212947845458984,
+  ruts: 586,
+  peak: 14.01262378692627,
+  seconds: 115.19393157958984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Brink_C3 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.5419006347656 0.013540875166654587 5441.3623046875
+{
+  branch: 1,
+  x: 1198.7613525390625,
+  y: -0.024621063843369484,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 333,
+  peak: 13.729168891906738,
+  seconds: 116.66024017333984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7587890625,
+  y: -0.024640433490276337,
+  gates: 4,
+  actual: 1,
+  depth: 0.3320136070251465,
+  ruts: 540,
+  peak: 13.729168891906738,
+  seconds: 115.79378509521484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Drift_F4 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.51788330078125 0.013540875166654587 5621.919921875
+{
+  branch: 1,
+  x: 1198.842041015625,
+  y: 0.04029964655637741,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 147,
+  peak: 14.018400192260742,
+  seconds: 113.92757415771484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8248291015625,
+  y: 0.04048694670200348,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322329521179199,
+  ruts: 352,
+  peak: 14.01649284362793,
+  seconds: 113.19441986083984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Drift_F4 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5179138183594 0.013540875166654587 5621.2265625
+{
+  branch: 1,
+  x: 1198.8682861328125,
+  y: 0.026771601289510727,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 380,
+  peak: 14.018829345703125,
+  seconds: 115.49385833740234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8946533203125,
+  y: 0.026627501472830772,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322169780731201,
+  ruts: 585,
+  peak: 14.018829345703125,
+  seconds: 115.12728118896484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Drift_F4 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.49761962890625 0.013540875166654587 6227.5615234375
+{
+  branch: 1,
+  x: 1198.7437744140625,
+  y: -0.03107476979494095,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 333,
+  peak: 13.832902908325195,
+  seconds: 116.79354095458984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7420654296875,
+  y: -0.03106221929192543,
+  gates: 4,
+  actual: 1,
+  depth: 0.33211302757263184,
+  ruts: 539,
+  peak: 13.832902908325195,
+  seconds: 115.86043548583984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cirque_T7 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.46380615234375 0.013540875166654587 6446.8515625
+{
+  branch: 1,
+  x: 1198.766357421875,
+  y: 0.043698500841856,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 146,
+  peak: 14.018356323242188,
+  seconds: 113.56099700927734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.698974609375,
+  y: 0.04446861892938614,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322906494140625,
+  ruts: 352,
+  peak: 14.020602226257324,
+  seconds: 112.72786712646484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cirque_T7 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.46380615234375 0.013540875166654587 6446.8896484375
+{
+  branch: 1,
+  x: 1198.7935791015625,
+  y: 0.029460150748491287,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.026873588562012,
+  seconds: 115.06063079833984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7989501953125,
+  y: 0.029370535165071487,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322896957397461,
+  ruts: 586,
+  peak: 14.026873588562012,
+  seconds: 114.76070404052734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cirque_T7 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.4439697265625 0.013540875166654587 7090.7529296875
+{
+  branch: 1,
+  x: 1198.759033203125,
+  y: -0.0330486074090004,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 331,
+  peak: 13.973152160644531,
+  seconds: 116.19368743896484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7999267578125,
+  y: -0.03280165046453476,
+  gates: 4,
+  actual: 1,
+  depth: 0.33220434188842773,
+  ruts: 537,
+  peak: 13.973152160644531,
+  seconds: 115.29390716552734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Regent_L8 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5439453125 0.013540875166654587 5182.3271484375
+{
+  branch: 1,
+  x: 1198.814453125,
+  y: 0.040362853556871414,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 147,
+  peak: 14.025065422058105,
+  seconds: 112.86116790771484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.814697265625,
+  y: 0.040360964834690094,
+  gates: 4,
+  actual: 1,
+  depth: 0.33214735984802246,
+  ruts: 351,
+  peak: 14.025111198425293,
+  seconds: 112.02803802490234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Regent_L8 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5439453125 0.013540875166654587 5182.453125
+{
+  branch: 1,
+  x: 1198.8492431640625,
+  y: 0.027541156858205795,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 380,
+  peak: 14.0137300491333,
+  seconds: 114.16085052490234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8494873046875,
+  y: 0.02750115841627121,
+  gates: 4,
+  actual: 1,
+  depth: 0.33219456672668457,
+  ruts: 584,
+  peak: 14.0137300491333,
+  seconds: 113.66097259521484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Regent_L8 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.52392578125 0.013540875166654587 5726.333984375
+{
+  branch: 1,
+  x: 1198.769775390625,
+  y: -0.030385594815015793,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 330,
+  peak: 13.84395694732666,
+  seconds: 115.46053314208984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.71875,
+  y: -0.030927877873182297,
+  gates: 4,
+  actual: 1,
+  depth: 0.3321404457092285,
+  ruts: 536,
+  peak: 13.84395694732666,
+  seconds: 114.39412689208984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Dune_G8 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5235595703125 0.013540875166654587 5473.462890625
+{
+  branch: 1,
+  x: 1198.8096923828125,
+  y: 0.03792019560933113,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 147,
+  peak: 14.028973579406738,
+  seconds: 112.76119232177734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7886962890625,
+  y: 0.038135793060064316,
+  gates: 4,
+  actual: 1,
+  depth: 0.3321967124938965,
+  ruts: 351,
+  peak: 14.024890899658203,
+  seconds: 111.89473724365234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Dune_G8 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5235595703125 0.013540875166654587 5473.4619140625
+{
+  branch: 1,
+  x: 1198.73876953125,
+  y: 0.026540355756878853,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.0186185836792,
+  seconds: 114.02754974365234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7471923828125,
+  y: 0.026393679901957512,
+  gates: 4,
+  actual: 1,
+  depth: 0.3321874141693115,
+  ruts: 585,
+  peak: 14.0186185836792,
+  seconds: 113.62764739990234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Dune_G8 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.5030212402344 0.013540875166654587 6066.33984375
+{
+  branch: 1,
+  x: 1198.6580810546875,
+  y: -0.029036125168204308,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 330,
+  peak: 13.89464282989502,
+  seconds: 115.29390716552734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.65966796875,
+  y: -0.028984803706407547,
+  gates: 4,
+  actual: 1,
+  depth: 0.3321106433868408,
+  ruts: 536,
+  peak: 13.89464282989502,
+  seconds: 114.26082611083984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Summit_K4 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5701599121094 0.013540875166654587 4988.4990234375
+{
+  branch: 1,
+  x: 1198.708984375,
+  y: 0.03274000808596611,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 148,
+  peak: 14.015872955322266,
+  seconds: 112.96114349365234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.692626953125,
+  y: 0.03285672888159752,
+  gates: 4,
+  actual: 1,
+  depth: 0.33196496963500977,
+  ruts: 352,
+  peak: 14.018584251403809,
+  seconds: 112.09468841552734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Summit_K4 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5701599121094 0.013540875166654587 4988.505859375
+{
+  branch: 1,
+  x: 1198.8599853515625,
+  y: 0.021607134491205215,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.019083976745605,
+  seconds: 114.22750091552734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8612060546875,
+  y: 0.021603919565677643,
+  gates: 4,
+  actual: 1,
+  depth: 0.33209943771362305,
+  ruts: 585,
+  peak: 14.019083976745605,
+  seconds: 113.72762298583984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Summit_K4 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.5506591796875 0.013540875166654587 5449.2451171875
+{
+  branch: 1,
+  x: 1198.7042236328125,
+  y: -0.023748571053147316,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 331,
+  peak: 13.783652305603027,
+  seconds: 115.39388275146484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7105712890625,
+  y: -0.023702213540673256,
+  gates: 4,
+  actual: 1,
+  depth: 0.3319563865661621,
+  ruts: 537,
+  peak: 13.783652305603027,
+  seconds: 114.46077728271484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Skarn_I2 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.60931396484375 0.013540875166654587 4724.5927734375
+{
+  branch: 1,
+  x: 1198.8154296875,
+  y: 0.021087059751152992,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 148,
+  peak: 14.010749816894531,
+  seconds: 113.29439544677734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.706787109375,
+  y: 0.021571509540081024,
+  gates: 4,
+  actual: 1,
+  depth: 0.3318312168121338,
+  ruts: 352,
+  peak: 14.016721725463867,
+  seconds: 112.32796478271484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Skarn_I2 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.60931396484375 0.013540875166654587 4724.591796875
+{
+  branch: 1,
+  x: 1198.7445068359375,
+  y: 0.014406188391149044,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 381,
+  peak: 14.013503074645996,
+  seconds: 114.36080169677734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7701416015625,
+  y: 0.014322013594210148,
+  gates: 4,
+  actual: 1,
+  depth: 0.3319053649902344,
+  ruts: 586,
+  peak: 14.013503074645996,
+  seconds: 114.02754974365234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Skarn_I2 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.58953857421875 0.013540875166654587 5152.400390625
+{
+  branch: 1,
+  x: 1198.8153076171875,
+  y: -0.014307753182947636,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 332,
+  peak: 13.69189739227295,
+  seconds: 115.79378509521484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.81396484375,
+  y: -0.014333782717585564,
+  gates: 4,
+  actual: 1,
+  depth: 0.33190298080444336,
+  ruts: 538,
+  peak: 13.69189739227295,
+  seconds: 114.82735443115234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Larch_U2 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5615539550781 0.013540875166654587 5006.966796875
+{
+  branch: 1,
+  x: 1198.768310546875,
+  y: 0.04835034906864166,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 148,
+  peak: 14.010905265808105,
+  seconds: 112.89449310302734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7564697265625,
+  y: 0.04864942282438278,
+  gates: 4,
+  actual: 1,
+  depth: 0.33223652839660645,
+  ruts: 352,
+  peak: 14.026883125305176,
+  seconds: 112.02803802490234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Larch_U2 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5615539550781 0.013540875166654587 5006.966796875
+{
+  branch: 1,
+  x: 1198.7615966796875,
+  y: 0.03361789509654045,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 380,
+  peak: 14.018503189086914,
+  seconds: 114.16085052490234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.853759765625,
+  y: 0.03285185247659683,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322303295135498,
+  ruts: 584,
+  peak: 14.018503189086914,
+  seconds: 113.66097259521484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Larch_U2 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.5413513183594 0.013540875166654587 5535.646484375
+{
+  branch: 1,
+  x: 1198.6947021484375,
+  y: -0.037663090974092484,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 331,
+  peak: 13.806705474853516,
+  seconds: 115.32723236083984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7752685546875,
+  y: -0.036830585449934006,
+  gates: 4,
+  actual: 1,
+  depth: 0.3322451114654541,
+  ruts: 537,
+  peak: 13.806705474853516,
+  seconds: 114.39412689208984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Timber_C4 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5928649902344 0.013540875166654587 23308.3359375
+{
+  branch: 1,
+  x: 1198.864501953125,
+  y: 0.07280233502388,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 143,
+  peak: 14.033318519592285,
+  seconds: 114.36080169677734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7730712890625,
+  y: 0.07447044551372528,
+  gates: 4,
+  actual: 1,
+  depth: 0.3327007293701172,
+  ruts: 347,
+  peak: 14.024834632873535,
+  seconds: 113.62764739990234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Timber_C4 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5928649902344 0.013540875166654587 23308.330078125
+{
+  branch: 1,
+  x: 1198.7945556640625,
+  y: 0.04387040063738823,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 376,
+  peak: 14.022381782531738,
+  seconds: 116.22701263427734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.828369140625,
+  y: 0.04361466318368912,
+  gates: 4,
+  actual: 1,
+  depth: 0.33268094062805176,
+  ruts: 580,
+  peak: 14.022381782531738,
+  seconds: 116.02706146240234,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Timber_C4 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.57171630859375 0.013540875166654587 25480.34375
+{
+  branch: 1,
+  x: 1198.7550048828125,
+  y: -0.058760304003953934,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 319,
+  peak: 14.003177642822266,
+  seconds: 117.19344329833984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7342529296875,
+  y: -0.05914131924510002,
+  gates: 4,
+  actual: 1,
+  depth: 0.3325951099395752,
+  ruts: 525,
+  peak: 14.003177642822266,
+  seconds: 116.52693939208984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cistern_F4 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.5455017089844 0.013540875166654587 26657.171875
+{
+  branch: 1,
+  x: 1198.8924560546875,
+  y: 0.11161036044359207,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 144,
+  peak: 14.032257080078125,
+  seconds: 114.16085052490234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.8663330078125,
+  y: 0.112455815076828,
+  gates: 4,
+  actual: 1,
+  depth: 0.33304786682128906,
+  ruts: 348,
+  peak: 14.027671813964844,
+  seconds: 113.42769622802734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cistern_F4 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.5455017089844 0.013540875166654587 26657.17578125
+{
+  branch: 1,
+  x: 1198.7869873046875,
+  y: 0.06985986977815628,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 377,
+  peak: 14.017440795898438,
+  seconds: 115.92708587646484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.854248046875,
+  y: 0.06863811612129211,
+  gates: 4,
+  actual: 1,
+  depth: 0.3330514430999756,
+  ruts: 581,
+  peak: 14.017440795898438,
+  seconds: 115.72713470458984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Cistern_F4 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.52593994140625 0.013540875166654587 29156.759765625
+{
+  branch: 1,
+  x: 1198.802490234375,
+  y: -0.09046254307031631,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 320,
+  peak: 14.013848304748535,
+  seconds: 116.89351654052734,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7119140625,
+  y: -0.09178633987903595,
+  gates: 4,
+  actual: 1,
+  depth: 0.33292365074157715,
+  ruts: 526,
+  peak: 14.013848304748535,
+  seconds: 116.22701263427734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Talus_D4 / Blackpine
+Geometry triangles (one wheel) 371796
+Rescue after reload 503.54296875 0.013540875166654587 27069.662109375
+{
+  branch: 1,
+  x: 1198.76220703125,
+  y: 0.06923479586839676,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 143,
+  peak: 14.022237777709961,
+  seconds: 113.49434661865234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7425537109375,
+  y: 0.0695255845785141,
+  gates: 4,
+  actual: 1,
+  depth: 0.33255457878112793,
+  ruts: 347,
+  peak: 14.02595329284668,
+  seconds: 112.79451751708984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Talus_D4 / Whitefall
+Geometry triangles (one wheel) 329863
+Rescue after reload 503.54296875 0.013540875166654587 27069.65625
+{
+  branch: 1,
+  x: 1198.775146484375,
+  y: 0.0441732183098793,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 379,
+  peak: 14.021068572998047,
+  seconds: 114.99398040771484,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.7288818359375,
+  y: 0.04446617513895035,
+  gates: 4,
+  actual: 1,
+  depth: 0.33252620697021484,
+  ruts: 583,
+  peak: 14.021068572998047,
+  seconds: 114.72737884521484,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
+
+Talus_D4 / Red Mesa
+Geometry triangles (one wheel) 188931
+Rescue after reload 503.523681640625 0.013540875166654587 29520.546875
+{
+  branch: 1,
+  x: 1198.64013671875,
+  y: -0.05565671995282173,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 328,
+  peak: 14.011375427246094,
+  seconds: 116.02706146240234,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.671142578125,
+  y: -0.05520559847354889,
+  gates: 4,
+  actual: 1,
+  depth: 0.3325836658477783,
+  ruts: 534,
+  peak: 14.011375427246094,
+  seconds: 115.32723236083984,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.
