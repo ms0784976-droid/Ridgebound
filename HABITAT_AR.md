@@ -65,3 +65,29 @@ python Tests/habitat_assets.py
 ## حدود التحقق
 
 الفحص هنا يشمل Blender والمحاكاة وWebGL والملفات المحلية. لم يتوفر Unreal Engine 5.8 على جهاز التطوير، لذلك لم يُختبر البناء أو الاستيراد والتحزيم داخله. قبل اعتماد إصدار بيع، يلزم قياس الأداء على مواصفات مستهدفة، واختبار التوافق البصري والاصطدامات خارج الطرق ومراجعة النسخة المحزّمة. بعض الحصى والنباتات عناصر بصرية دون تصادم مستقل.
+
+## Habitat 2 | S0
+
+راجع [التدقيق](AUDIT_HABITAT2.md) و[سجل القياسات](Ridgebound_UE/Evidence/Habitat2). الفحص من Ridgebound_UE.
+
+**مُختبَر** على Windows. نجح بناء RidgeboundEditor عبر MSVC وUE 5.8.4. في نسخة الاختبار على D شغّلنا Tools/prepare_material.py ثم Tools/ue_verify_habitat.py مع UnrealEditor-Cmd وNullRHI. حفظ المستورد 96 مادة و80 Texture2D، ولا StaticMesh أو Nanite في الجرد. نجح Ridgebound.Blackpine.Acceptance مع تحذير مهلة اتصال HTTP واحد. يُعاد الجرد بتشغيل الأمر التالي من PowerShell بعد تعيين $ue لمسار UnrealEditor-Cmd.exe وبناء المشروع وتشغيل المستورد. الناتج Saved/Habitat2.json.
+
+~~~powershell
+& $ue "$PWD\Ridgebound.uproject" -run=pythonscript "-script=$PWD\Tools\ue_verify_habitat.py" -unattended -nop4 -nullrhi
+node Tests/habitat2.cjs
+python Tests/world_assets.py
+python Tests/habitat_assets.py
+~~~
+
+اختبارات route وperimeter تشمل 14 مركبة × 4 خرائط، وcoupling للمقطورات. يعيد habitat2.cjs قياس 281601 عينة شريط لكل خريطة من WASM مقابل R16. أعلى خطأ 1.17684 سم. يفحص أيضاً 1000 نقطة داخل مثلثات التوصيل غير الصخرية لكل خريطة. الخيار --strict يفشل عند تجاوز 3 سم. هذا الاختبار يفشل في النسخة القديمة. لا تشمل هذه العينة التجوّل.
+
+في x64 Native Tools شغّل الأمر التالي. يأخذ الاختبار مثلثات pine::land كاملة للقطاعات 0–11 بما فيها الأطراف الصخرية، ويقارن نفس نقاط XY قبل التقسيم وبعده. تختلف العينة عن WASM. الاختيار عشوائي منتظم بين المثلثات ثم داخل المثلث، وليس بحسب المساحة.
+
+~~~bat
+cl /O2 /std:c++17 /EHsc /ISource\Ridgebound\Sim Tests\ground_probe.cpp /Fo:Intermediate\probe.obj /Fe:Intermediate\probe.exe
+Intermediate\probe.exe
+~~~
+
+في Blackpine تجاوزت 378 نقطة حد 3 سم. بلغ العدد صفرًا في تجربة عتبة 1.5 سم مع ارتفاع المثلثات من 119198 إلى 1882962. عتبة 0.8 سم رفعتها إلى 3136947 بنفس أقصى خطأ للعينة 2.033 سم. التجربة حسابية فقط. الأرض الفيزيائية لم تتغير.
+
+**غير مُختبَر** تجميع GPU النهائي، الإضاءة والقيادة المرئية داخل المحرك، الذاكرة المقيمة، الأداء على RTX 3060، التحزيم. لا تعني قيمة editorInstances أعداد التشغيل. لقياس جلسة فعلية استخدم -game -ResX=2560 -ResY=1440 -trace=cpu,gpu,frame,bookmark -tracefile=Habitat.utrace وفعّل stat unit وstat gpu وstat streaming ثم افتح الأثر في Unreal Insights.

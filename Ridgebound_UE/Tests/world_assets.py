@@ -41,6 +41,14 @@ for i,name in enumerate(['Blackpine','Whitefall','RedMesa','Tidewater']):
             assert im.size==(dim,dim)
             im.verify()
     meta['ue_payload_sha256']=hashlib.sha256(packed).hexdigest()
+    paths=list(d.glob('*.png'))+list((u/'Worlds/PBR'/meta['pbr']).glob('*.jpg'))
+    paths+=list((u/'Worlds/Habitat').glob('*.jpg'))+list((u/'SurfaceSource').glob('*.jpg'))
+    paths+=[u/'Worlds/Habitat'/n for n in ['Botany.png','Flow_N.png']]
+    paths+=list((u/'Evidence/Habitat/UHD').glob(f'M{i}-*.png'))
+    meta['imageDimensions']={}
+    for path in sorted(paths):
+        with Image.open(path) as image:
+            meta['imageDimensions'][path.relative_to(u).as_posix()]=list(image.size)
     items.append(meta)
     print('PASS',name,n,'stations',meta['strip_error_cm'],'cm',flush=True)
 (u/'Evidence/Worlds/Assets.json').write_text(json.dumps(items,indent=2))

@@ -21,7 +21,217 @@
     "ring_m": 8804,
     "design_grade_pct": 12.94,
     "candidates": 40755,
-    "ue_payload_sha256": "b8d6126f017a30d5d80b6aee4f194b60c1bb381ed41accfea3fe218fefa8ea21"
+    "ue_payload_sha256": "b8d6126f017a30d5d80b6aee4f194b60c1bb381ed41accfea3fe218fefa8ea21",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M0-192.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M0-472.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M0-495.png": [
+        3840,
+        2160
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Blackpine/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Blackpine/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Blackpine/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Water.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_rough_4k.jpg": [
+        4096,
+        4096
+      ]
+    }
   },
   {
     "id": 1,
@@ -45,7 +255,213 @@
     "ring_m": 9273,
     "design_grade_pct": 12.94,
     "candidates": 18937,
-    "ue_payload_sha256": "2b704a2f9eeaaf20e1a9f1562442c964ab837b76b7fbedc825f28871ca6cfb7d"
+    "ue_payload_sha256": "2b704a2f9eeaaf20e1a9f1562442c964ab837b76b7fbedc825f28871ca6cfb7d",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M1-230.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M1-458.png": [
+        3840,
+        2160
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/snow_02/snow_02_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/snow_02/snow_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/snow_02/snow_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Whitefall/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Whitefall/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Whitefall/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Water.png": [
+        4033,
+        4033
+      ]
+    }
   },
   {
     "id": 2,
@@ -69,7 +485,213 @@
     "ring_m": 8614,
     "design_grade_pct": 12.93,
     "candidates": 10757,
-    "ue_payload_sha256": "eeb1873842cd09f53badf1ada7315bf54638df2ee11d648f5f6692b4e078f7c2"
+    "ue_payload_sha256": "eeb1873842cd09f53badf1ada7315bf54638df2ee11d648f5f6692b4e078f7c2",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M2-208.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M2-464.png": [
+        3840,
+        2160
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/red_sand/red_sand_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/red_sand/red_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/red_sand/red_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/RedMesa/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/RedMesa/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/RedMesa/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Water.png": [
+        4033,
+        4033
+      ]
+    }
   },
   {
     "id": 3,
@@ -93,6 +715,212 @@
     "ring_m": 10252,
     "design_grade_pct": 1.24,
     "candidates": 38845,
-    "ue_payload_sha256": "849d5a7314fcc6afd3e84105319f752cc4c86225cc9db3d9cce03ea696727ce5"
+    "ue_payload_sha256": "849d5a7314fcc6afd3e84105319f752cc4c86225cc9db3d9cce03ea696727ce5",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M3-134.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M3-472.png": [
+        3840,
+        2160
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Tidewater/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Tidewater/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Tidewater/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Water.png": [
+        4033,
+        4033
+      ]
+    }
   }
 ]

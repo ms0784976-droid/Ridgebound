@@ -1,0 +1,800 @@
+{
+  "scope": "Editor level, /Game/Ridgebound",
+  "classes": {
+    "Material": 96,
+    "Texture2D": 80
+  },
+  "materials": [
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/M_RB_Dirt.M_RB_Dirt",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/M_RB_Moss.M_RB_Moss",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_01/M_RB_Dirt.M_RB_Dirt",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_01/M_RB_Moss.M_RB_Moss",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_02/M_RB_Dirt.M_RB_Dirt",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_02/M_RB_Moss.M_RB_Moss",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_03/M_RB_Dirt.M_RB_Dirt",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_03/M_RB_Moss.M_RB_Moss",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_AlloyMetal.M_RB_AlloyMetal",
+      "expressions": 9
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Deck.M_RB_Deck",
+      "expressions": 7
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Dirt.M_RB_Dirt",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Granite.M_RB_Granite",
+      "expressions": 7
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Gravel.M_RB_Gravel",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_HeadLamp.M_RB_HeadLamp",
+      "expressions": 3
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Lacquer.M_RB_Lacquer",
+      "expressions": 9
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Moss.M_RB_Moss",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Needles.M_RB_Needles",
+      "expressions": 5
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Plain.M_RB_Plain",
+      "expressions": 2
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Rubber.M_RB_Rubber",
+      "expressions": 8
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Rut.M_RB_Rut",
+      "expressions": 7
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Sludge.M_RB_Sludge",
+      "expressions": 11
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Stream.M_RB_Stream",
+      "expressions": 14
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_TailLamp.M_RB_TailLamp",
+      "expressions": 3
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Windshield.M_RB_Windshield",
+      "expressions": 3
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/M_RB_Wood.M_RB_Wood",
+      "expressions": 7
+    },
+    {
+      "path": "/Game/Ridgebound/M_Trail.M_Trail",
+      "expressions": 1
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/M_S5_Body.M_S5_Body",
+      "expressions": 33
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/M_S5_Front.M_S5_Front",
+      "expressions": 35
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/M_S5_Glass.M_S5_Glass",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/M_S5_Lens.M_S5_Lens",
+      "expressions": 26
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/M_S5_Rear.M_S5_Rear",
+      "expressions": 35
+    }
+  ],
+  "materialGpuCompile": null,
+  "meshes": [],
+  "naniteMeshes": 0,
+  "textures": [
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Brink/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cirque/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Cistern/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Drift/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Dune/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Larch/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Regent/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Roam/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Skarn/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Summit/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Talus/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Timber/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Fleet/Vale/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_01_diff.T_RB_01_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_01_nor_dx.T_RB_01_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_01_rough.T_RB_01_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_02_diff.T_RB_02_diff",
+      "width": 8192,
+      "height": 8192
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_02_nor_dx.T_RB_02_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_00/T_RB_02_rough.T_RB_02_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_01/T_RB_02_diff.T_RB_02_diff",
+      "width": 8192,
+      "height": 8192
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_01/T_RB_02_nor_dx.T_RB_02_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_01/T_RB_02_rough.T_RB_02_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_02/T_RB_02_diff.T_RB_02_diff",
+      "width": 8192,
+      "height": 8192
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_02/T_RB_02_nor_dx.T_RB_02_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_02/T_RB_02_rough.T_RB_02_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_03/T_RB_02_diff.T_RB_02_diff",
+      "width": 8192,
+      "height": 8192
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_03/T_RB_02_nor_dx.T_RB_02_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Habitat06_03/T_RB_02_rough.T_RB_02_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_01_diff.T_RB_01_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_01_nor_dx.T_RB_01_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_01_rough.T_RB_01_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_02_diff.T_RB_02_diff",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_02_nor_dx.T_RB_02_nor_dx",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_02_rough.T_RB_02_rough",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_03_diff.T_RB_03_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_03_nor_dx.T_RB_03_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_03_rough.T_RB_03_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_04_diff.T_RB_04_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_04_nor_dx.T_RB_04_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_04_rough.T_RB_04_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_05_diff.T_RB_05_diff",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_05_nor_dx.T_RB_05_nor_dx",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_05_rough.T_RB_05_rough",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_06_diff.T_RB_06_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_06_nor_dx.T_RB_06_nor_dx",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_06_rough.T_RB_06_rough",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_07_diff.T_RB_07_diff",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_07_nor_dx.T_RB_07_nor_dx",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_07_rough.T_RB_07_rough",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_08_diff.T_RB_08_diff",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "/Game/Ridgebound/Look06/T_RB_09_nor_dx.T_RB_09_nor_dx",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/T_S5_BaseColor.T_S5_BaseColor",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/T_S5_DustMudWet.T_S5_DustMudWet",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "path": "/Game/Ridgebound/S5_02/T_S5_ORM.T_S5_ORM",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "residentTextureBytes": null,
+  "editorInstances": 0
+}

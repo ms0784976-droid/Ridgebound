@@ -1,0 +1,8 @@
+{
+  "fullTestPath": "Ridgebound.Blackpine.Acceptance",
+  "state": "Success",
+  "warnings": 1,
+  "errors": 0,
+  "duration": 14.144848823547363,
+  "messages": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204"
+}
