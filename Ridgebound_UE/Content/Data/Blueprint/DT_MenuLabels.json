@@ -1,0 +1,522 @@
+[
+  {
+    "Arabic": "رجوع",
+    "English": "Back",
+    "Name": "Action_back"
+  },
+  {
+    "Arabic": "للأسفل",
+    "English": "Navigate down",
+    "Name": "Action_down"
+  },
+  {
+    "Arabic": "تقليل / يسار",
+    "English": "Decrease / left",
+    "Name": "Action_left"
+  },
+  {
+    "Arabic": "التبويب أو المشهد التالي",
+    "English": "Next tab / scene",
+    "Name": "Action_next"
+  },
+  {
+    "Arabic": "التبويب أو المشهد السابق",
+    "English": "Previous tab / scene",
+    "Name": "Action_previous"
+  },
+  {
+    "Arabic": "زيادة / يمين",
+    "English": "Increase / right",
+    "Name": "Action_right"
+  },
+  {
+    "Arabic": "اختيار",
+    "English": "Select",
+    "Name": "Action_select"
+  },
+  {
+    "Arabic": "للأعلى",
+    "English": "Navigate up",
+    "Name": "Action_up"
+  },
+  {
+    "Arabic": "سهل",
+    "English": "Easy",
+    "Name": "Difficulty_1"
+  },
+  {
+    "Arabic": "متوسط",
+    "English": "Medium",
+    "Name": "Difficulty_2"
+  },
+  {
+    "Arabic": "صعب",
+    "English": "Hard",
+    "Name": "Difficulty_3"
+  },
+  {
+    "Arabic": "قاسٍ",
+    "English": "Extreme",
+    "Name": "Difficulty_4"
+  },
+  {
+    "Arabic": "خصوصية الغرفة",
+    "English": "Visibility",
+    "Name": "access"
+  },
+  {
+    "Arabic": "مختارة",
+    "English": "Selected",
+    "Name": "active"
+  },
+  {
+    "Arabic": "إضافة مركبة",
+    "English": "Add vehicle",
+    "Name": "add"
+  },
+  {
+    "Arabic": "الارتفاع",
+    "English": "Elevation",
+    "Name": "altitude"
+  },
+  {
+    "Arabic": "الصوت",
+    "English": "Audio",
+    "Name": "audio"
+  },
+  {
+    "Arabic": "رجوع",
+    "English": "Back",
+    "Name": "back"
+  },
+  {
+    "Arabic": "مفاتيح التحكم",
+    "English": "Keyboard controls",
+    "Name": "bindings"
+  },
+  {
+    "Arabic": "إحاطة المهمة",
+    "English": "Mission briefing",
+    "Name": "briefing"
+  },
+  {
+    "Arabic": "إلغاء",
+    "English": "Cancel",
+    "Name": "cancel"
+  },
+  {
+    "Arabic": "حجم الفريق",
+    "English": "Crew limit",
+    "Name": "capacity"
+  },
+  {
+    "Arabic": "نقل حمولة ثقيلة",
+    "English": "Heavy cargo transport",
+    "Name": "cargo"
+  },
+  {
+    "Arabic": "سباق مع الوقت",
+    "English": "Time trial",
+    "Name": "challenge"
+  },
+  {
+    "Arabic": "تغيير المركبة",
+    "English": "Change vehicle",
+    "Name": "change"
+  },
+  {
+    "Arabic": "انضمام برمز",
+    "English": "Join with code",
+    "Name": "code"
+  },
+  {
+    "Arabic": "متابعة",
+    "English": "Continue",
+    "Name": "continue"
+  },
+  {
+    "Arabic": "دعم يد التحكّم",
+    "English": "Controller support",
+    "Name": "controller"
+  },
+  {
+    "Arabic": "التحكّم",
+    "English": "Controls",
+    "Name": "controls"
+  },
+  {
+    "Arabic": "تجهيز القافلة",
+    "English": "Convoy setup",
+    "Name": "convoy"
+  },
+  {
+    "Arabic": "إنشاء غرفة",
+    "English": "Create room",
+    "Name": "create"
+  },
+  {
+    "Arabic": "إنشاء ملف حفظ",
+    "English": "Create save",
+    "Name": "createSave"
+  },
+  {
+    "Arabic": "الاعتمادات",
+    "English": "Credits",
+    "Name": "credits"
+  },
+  {
+    "Arabic": "نطاق تجاهل العصا",
+    "English": "Stick dead zone",
+    "Name": "deadzone"
+  },
+  {
+    "Arabic": "حذف",
+    "English": "Delete",
+    "Name": "delete"
+  },
+  {
+    "Arabic": "ابدأ الرحلة",
+    "English": "Start journey",
+    "Name": "depart"
+  },
+  {
+    "Arabic": "وضع العرض",
+    "English": "Display mode",
+    "Name": "display"
+  },
+  {
+    "Arabic": "المسافة",
+    "English": "Distance",
+    "Name": "distance"
+  },
+  {
+    "Arabic": "ملف محلّي",
+    "English": "Local profile",
+    "Name": "driver"
+  },
+  {
+    "Arabic": "الزمن المقدّر",
+    "English": "Est. time",
+    "Name": "duration"
+  },
+  {
+    "Arabic": "تعديل",
+    "English": "Edit",
+    "Name": "edit"
+  },
+  {
+    "Arabic": "المؤثرات الصوتية",
+    "English": "SFX volume",
+    "Name": "effects"
+  },
+  {
+    "Arabic": "خانة فارغة",
+    "English": "Empty slot",
+    "Name": "empty"
+  },
+  {
+    "Arabic": "خروج من اللعبة",
+    "English": "Exit game",
+    "Name": "exit"
+  },
+  {
+    "Arabic": "رحلة استكشاف",
+    "English": "Expedition",
+    "Name": "expedition"
+  },
+  {
+    "Arabic": "استكشاف",
+    "English": "Exploration",
+    "Name": "exploration"
+  },
+  {
+    "Arabic": "البحث عن خادم",
+    "English": "Find server",
+    "Name": "find"
+  },
+  {
+    "Arabic": "تجوّل حرّ",
+    "English": "Free roam",
+    "Name": "freeroam"
+  },
+  {
+    "Arabic": "اللعب",
+    "English": "Gameplay",
+    "Name": "gameplay"
+  },
+  {
+    "Arabic": "المرآب",
+    "English": "Garage",
+    "Name": "garage"
+  },
+  {
+    "Arabic": "الرسومات",
+    "English": "Graphics",
+    "Name": "graphics"
+  },
+  {
+    "Arabic": "القائمة الرئيسية",
+    "English": "Main menu",
+    "Name": "home"
+  },
+  {
+    "Arabic": "ملف غير قابل للقراءة",
+    "English": "Unreadable save",
+    "Name": "incompatible"
+  },
+  {
+    "Arabic": "انضم للغرفة",
+    "English": "Join room",
+    "Name": "join"
+  },
+  {
+    "Arabic": "اللغة",
+    "English": "Language",
+    "Name": "language"
+  },
+  {
+    "Arabic": "مركبة القيادة",
+    "English": "Lead vehicle",
+    "Name": "lead"
+  },
+  {
+    "Arabic": "مغادرة الغرفة",
+    "English": "Leave room",
+    "Name": "leave"
+  },
+  {
+    "Arabic": "تحميل رحلة",
+    "English": "Load game",
+    "Name": "load"
+  },
+  {
+    "Arabic": "غرفة الفريق",
+    "English": "Convoy lobby",
+    "Name": "lobby"
+  },
+  {
+    "Arabic": "اختيار الخريطة",
+    "English": "Map selection",
+    "Name": "maps"
+  },
+  {
+    "Arabic": "الصوت العام",
+    "English": "Master volume",
+    "Name": "master"
+  },
+  {
+    "Arabic": "اختيار المهمة",
+    "English": "Mission selection",
+    "Name": "missions"
+  },
+  {
+    "Arabic": "النشاط",
+    "English": "Activity",
+    "Name": "mode"
+  },
+  {
+    "Arabic": "حركة الكاميرا",
+    "English": "Camera motion",
+    "Name": "motion"
+  },
+  {
+    "Arabic": "اللعب الجماعي",
+    "English": "Multiplayer",
+    "Name": "multiplayer"
+  },
+  {
+    "Arabic": "الموسيقى",
+    "English": "Music volume",
+    "Name": "music"
+  },
+  {
+    "Arabic": "كتم الكل",
+    "English": "Mute all",
+    "Name": "muted"
+  },
+  {
+    "Arabic": "تنقّل",
+    "English": "Navigate",
+    "Name": "navigate"
+  },
+  {
+    "Arabic": "رحلة جديدة",
+    "English": "New game",
+    "Name": "newGame"
+  },
+  {
+    "Arabic": "محاكاة محليّة",
+    "English": "Local simulation",
+    "Name": "online"
+  },
+  {
+    "Arabic": "قائمة المركبات",
+    "English": "Vehicle roster",
+    "Name": "picker"
+  },
+  {
+    "Arabic": "معاينة المسار",
+    "English": "Trail preview",
+    "Name": "preview"
+  },
+  {
+    "Arabic": "اسم السائق",
+    "English": "Driver name",
+    "Name": "profile"
+  },
+  {
+    "Arabic": "جودة الرسومات",
+    "English": "Graphics quality",
+    "Name": "quality"
+  },
+  {
+    "Arabic": "انضمام سريع",
+    "English": "Quick join",
+    "Name": "quick"
+  },
+  {
+    "Arabic": "جاهز",
+    "English": "Ready",
+    "Name": "ready"
+  },
+  {
+    "Arabic": "المركبات الموصى بها",
+    "English": "Recommended vehicles",
+    "Name": "recommended"
+  },
+  {
+    "Arabic": "انتشال مركبة",
+    "English": "Vehicle recovery",
+    "Name": "recovery"
+  },
+  {
+    "Arabic": "المنطقة",
+    "English": "Region",
+    "Name": "region"
+  },
+  {
+    "Arabic": "تفاصيل المنطقة",
+    "English": "Region details",
+    "Name": "regionDetails"
+  },
+  {
+    "Arabic": "إزالة المركبة",
+    "English": "Remove vehicle",
+    "Name": "remove"
+  },
+  {
+    "Arabic": "تغيير الاسم",
+    "English": "Rename",
+    "Name": "rename"
+  },
+  {
+    "Arabic": "مهمة إنقاذ",
+    "English": "Rescue mission",
+    "Name": "rescue"
+  },
+  {
+    "Arabic": "استعادة إعدادات التبويب",
+    "English": "Reset tab",
+    "Name": "reset"
+  },
+  {
+    "Arabic": "دقّة العرض",
+    "English": "Resolution",
+    "Name": "resolution"
+  },
+  {
+    "Arabic": "تحميل",
+    "English": "Load",
+    "Name": "resume"
+  },
+  {
+    "Arabic": "المكافأة",
+    "English": "Reward",
+    "Name": "reward"
+  },
+  {
+    "Arabic": "الاهتزاز",
+    "English": "Vibration",
+    "Name": "rumble"
+  },
+  {
+    "Arabic": "اسم ملف الحفظ",
+    "English": "Save name",
+    "Name": "saveName"
+  },
+  {
+    "Arabic": "حفظ الآن",
+    "English": "Save now",
+    "Name": "saveNow"
+  },
+  {
+    "Arabic": "اختيار",
+    "English": "Select",
+    "Name": "select"
+  },
+  {
+    "Arabic": "حساسية الماوس",
+    "English": "Mouse sensitivity",
+    "Name": "sensitivity"
+  },
+  {
+    "Arabic": "الإعدادات",
+    "English": "Settings",
+    "Name": "settings"
+  },
+  {
+    "Arabic": "معرض المركبات",
+    "English": "Vehicle showcase",
+    "Name": "showcase"
+  },
+  {
+    "Arabic": "خانة حفظ",
+    "English": "Save slot",
+    "Name": "slot"
+  },
+  {
+    "Arabic": "ابدأ المعاينة",
+    "English": "Start preview",
+    "Name": "start"
+  },
+  {
+    "Arabic": "توصيل المؤن",
+    "English": "Supply delivery",
+    "Name": "supply"
+  },
+  {
+    "Arabic": "مركبة مرافقة",
+    "English": "Support vehicle",
+    "Name": "support"
+  },
+  {
+    "Arabic": "التضاريس",
+    "English": "Terrain",
+    "Name": "terrain"
+  },
+  {
+    "Arabic": "وحدات القياس",
+    "English": "Units",
+    "Name": "units"
+  },
+  {
+    "Arabic": "غير جاهز",
+    "English": "Not ready",
+    "Name": "unready"
+  },
+  {
+    "Arabic": "المركبة",
+    "English": "Vehicle",
+    "Name": "vehicle"
+  },
+  {
+    "Arabic": "المزامنة العمودية",
+    "English": "V-Sync",
+    "Name": "vsync"
+  },
+  {
+    "Arabic": "الطقس",
+    "English": "Weather",
+    "Name": "weather"
+  }
+]
