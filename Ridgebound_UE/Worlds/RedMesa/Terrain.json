@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "name": "RedMesa",
+  "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w110/USGS_13_n39w110.tif",
+  "pbr": "red_sand",
+  "scale": [
+    100,
+    100,
+    100
+  ],
+  "first_vertex_cm": [
+    -141600,
+    -201600,
+    0
+  ],
+  "size": 4033,
+  "min_m": 0.8,
+  "max_m": 200.35,
+  "strip_error_cm": 0.3922,
+  "ring_m": 8614,
+  "design_grade_pct": 12.93,
+  "candidates": 10757
+}
