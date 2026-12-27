@@ -1,0 +1,21 @@
+# Unreal and local tool output
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+__pycache__/
+*.pyc
+*.sln
+*.VC.db
+*.user
+*.log
+*.sav
+*.blend[0-9]*
+*.zip
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db

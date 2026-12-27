@@ -1,0 +1,71 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound S5 | تشغيل بلاك باين على Unreal Engine 5.8</title>
+<style>
+@font-face{font-family:Trail;src:url(../Ridgebound_Final/assets/fonts/barlow-condensed/BarlowCondensed_700Bold.ttf)}
+@font-face{font-family:Guide;src:url(../Ridgebound_Final/assets/fonts/noto/NotoSansArabic-Regular.ttf)}
+@font-face{font-family:Guide;src:url(../Ridgebound_Final/assets/fonts/noto/NotoSansArabic-Bold.ttf);font-weight:bold}
+*{box-sizing:border-box}body{margin:0;background:#101816;color:#ebecdf;font:17px/1.95 Guide,Tahoma,sans-serif}main{max-width:960px;padding:0 5vw 4em;margin:auto}
+header{padding:2.6em 0 1.5em;border-bottom:2px solid #ef993f}header img{width:210px;max-width:42%}
+small{display:block;direction:ltr;text-align:right;font:24px Trail,Arial;letter-spacing:2px;color:#eea24f}
+h1{font-size:clamp(26px,4.2vw,46px);margin:.24em 0;line-height:1.45}
+h2{margin-top:1.8em;font-size:1.45em}b,h2,th{color:#ffbc75}strong{color:white}
+code,kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#28352e;padding:.11em .58em;color:#faf0c9;font: .95em/1.6 Consolas,monospace;overflow-wrap:anywhere;max-width:100%}
+ol,ul{padding-right:1.45em}li{margin:.65em 0}li::marker{color:#f19c4e;font-weight:bold}
+p,figcaption,li,td{color:#d2dbd2}aside{border-right:4px solid #f69f40;background:#1d2924;padding:.8em 1.25em;margin:1.3em 0}
+table{border-collapse:collapse;font-size:.93em;width:100%}td,th{border-bottom:1px solid #36473e;text-align:right;padding:.65em;vertical-align:top}th{background:#1b2621}
+figure{margin:1.6em 0 1em}figure img{width:100%;display:block}figcaption{font-size:.85em;color:#aab8ad}
+a{color:#fdc588}a:hover{color:white}@media print{body,main,aside,th,td,p,li,h2,b,code,small,kbd,strong,a,figcaption{background:white;color:#111}body{font-size:10pt}main{padding:0}h2{break-after:avoid}figure,li,tr{break-inside:avoid}header img{display:none}}
+</style></head><body><main>
+<header><img src="../Ridgebound_Final/assets/ui/ridgebound.svg" alt="Ridgebound">
+<small>BLACKPINE &nbsp; / &nbsp; S5 / 02 &nbsp; / &nbsp; WINDOWS 64</small>
+<h1>شغّل الرحلة على Unreal Engine 5.8</h1>
+<p>تبدأ عند المنشرة بمركبة Asterion S5. ستنقل 350 كغ إلى مخيم المراقبة عبر مخاضة موحلة أو ممر مرتفع. النسخة الثانية للمركبة الأولى تستخدم محاكاة Blackpine الخاصة باللعبة.</p></header>
+<aside><strong>الطريق الأسرع</strong><br>بعد توفير أدوات C++، افتح مجلد <code>Ridgebound_UE</code> وانقر مرتين على <code>START_UE_5_8.cmd</code> ثم اختر <kbd>1</kbd>. لا تحتاج إلى Codex أو حساب للمحادثة أو Python خارجي على جهاز اللعب.</aside>
+<p>تضم الحزمة المصدر والخامات والاختبارات. ينجز جهازك أول تجميع لوحدات Unreal وأول استيراد للخامات. شُغّلت نواة القيادة في Windows والنسخة المصاحبة في المتصفح. ما زال تشغيل المحرك والتغليف بحاجة إلى تحقق على جهازك.</p>
+<p><a href="Play/index.html">قد السيارة الآن في المتصفح</a> · <a href="../Vehicles/01_Asterion/VIEW.html">تفاصيل البودي والجنوط</a> · <a href="../Vehicles/01_Asterion/ORBIT.html">تدوير السيارة</a></p>
+<aside>يقرأ المحرك نسخة جاهزة من هندسة FBX عبر Content/S5Drive/Asterion.rbm. لا تحتاج لاستيراد المجسّم يدويًا أو تثبيت Blender على جهاز اللعب. خانات الرحلة منفصلة عن Summit. جرّب الخيار 3 لفحص هندسة S5 والخامات بعد البناء. هذا المشروع يستخدم نظام القيادة الخاص به ولم يُشغّل على محرر 5.8 بعد.</aside>
+<h2>١. انسخ الحزمة وفك الضغط</h2>
+<ol><li>انسخ ملف ZIP كاملاً إلى الجهاز الثاني. من مستكشف الملفات اختر <bdi>Extract All</bdi> وفكّه إلى مسار محلي قصير قابل للكتابة مثل <code>D:\RB_S5</code>. لا تشغّل الملف من داخل النافذة المضغوطة.</li>
+<li>احتفظ بالمجلدات الأربعة معاً. يحتوي Vehicles على المجسّم ومعاينة المتصفح. يضم <code>Ridgebound_Final</code> القوائم الأصلية، و<code>Ridgebound_Master</code> التصميم والجداول، و<code>Ridgebound_UE</code> مشروع المحرك وأدواته. حافظ على نسختك السابقة في مكان منفصل.</li>
+<li>افتح <code>Ridgebound_UE</code> وتأكد من وجود <code>Ridgebound.uproject</code> و<code>Source</code> و<code>SurfaceSource</code> و<code>Tools</code>. أظهر امتدادات الملفات من قائمة العرض إذا كانت مخفية.</li></ol>
+<h2>٢. افحص المحرك والمترجم مرة واحدة</h2>
+<ol><li>من مكتبة Epic Games Launcher تأكد من تثبيت إصدار <bdi>Unreal Engine 5.8.x</bdi> ودعم Windows. افتحه مرة حتى تظهر نافذة المشاريع، ثم أغلقه. إذا كان مثبتاً مسبقاً فلا داعي لتنزيله مجدداً.</li>
+<li>افتح <bdi>Visual Studio Installer</bdi> ثم اختر <bdi>Modify</bdi> لإصدار <bdi>Visual Studio 2026</bdi> أو <bdi>Visual Studio 2022</bdi> من الإصدار 17.14 فأحدث. إذا لم يكن مثبّتاً فثبّته مع حزمة <bdi>Game development with C++</bdi>. توصي Epic بإصدار 2026 للتطوير العام. وجود VS Code وحده لا يوفّر مترجم المشروع.</li>
+<li>تأكد من وجود <bdi>MSVC x64/x86</bdi> بإصدار متوافق مع UE 5.8 و<bdi>Windows 10/11 SDK</bdi>، بإصدار <bdi>10.0.22621</bdi> على الأقل، ويفضّل <bdi>10.0.26100</bdi> أو أحدث متوافق. ثبّت المكوّنات الناقصة وأعد التشغيل إذا طُلب ذلك. راجع <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?application_version=5.8">جدول Epic للتوافق</a>.</li>
+<li>حدّث تعريف بطاقة الرسومات، وشغّل المشروع على البطاقة المنفصلة إن توفرت. يستخدم الإعداد الافتراضي DirectX 12. اترك مساحة لتجميع الشيفرة وملفات الظلال وبيانات المحرك المؤقتة.</li></ol>
+<h2>٣. شغّل المشروع للمرة الأولى</h2>
+<ol><li>أغلق المحرر وأي جلسة Live Coding للمشروع. شغّل <code>START_UE_5_8.cmd</code> من المستكشف بحسابك العادي. يقرأ المشغّل مسارات التثبيت المعتادة. إذا طلب المسار أدخل مجلد الإصدار، مثل <code>D:\Epic Games\UE_5.8</code>، الذي يحتوي مجلد <code>Engine</code>. لا تُدخل مسار الملف التنفيذي.</li>
+<li>اختر <kbd>1</kbd> لتشغيل اللعبة في نافذة. يمرّ المشغّل بثلاث خطوات معروضة بالترتيب. يبني وحدة <code>RidgeboundEditor</code>، ويستورد الخامات محلياً عبر Python المدمج في Unreal، ثم يفتح نافذة اللعب. لا يحتاج تنزيل خامات من الإنترنت.</li>
+<li>انتظر حتى نهاية التجميع الأول. قد يبقى النص ثابتاً أثناء كتابة السجل. إذا أردت متابعة التقدم افتح <code>Saved\Transfer\Build.log</code> ثم <code>Saved\Transfer\Surfaces.log</code>. اترك النافذة مفتوحة. ظهور <bdi>Compiling Shaders</bdi> متوقع في البداية.</li>
+<li>عند ظهور السيارة والبوابة انقر داخل نافذة اللعبة. جرّب <kbd>B</kbd> لتبديل الشعاع الأمامي، ثم <kbd>E</kbd> للتحميل. اضغط مطولاً على زر الفأرة الأيمن وحرّكها لتفحص الهيكل. إذا احتجت اللعب مجدداً يكفي تشغيل المشغّل واختيار <kbd>1</kbd>.</li></ol>
+<aside>يفتح الخيار <kbd>2</kbd> المحرر. اضغط <bdi>Play</bdi> في الشريط العلوي واختر <bdi>Selected Viewport</bdi> إذا لزم. خريطة <code>Entry</code> تبدو فارغة قبل اللعب، لأن اللعبة تبني الأشجار والطريق والمركبة عند البدء. لا تحفظ تعديلات على خريطة المحرك نفسها.</aside>
+<figure><img src="Evidence/01-Sawmill.png" alt="مركبة أستيريون عند منشرة الغابة"><figcaption>مرجع لموقع الانطلاق من نسخة المتصفح. تختلف إضاءة Unreal وواجهته، وتظهر تعليمات المحرك بالإنجليزية.</figcaption></figure>
+<h2>٤. اختبر المهمة والحفظ</h2>
+<table><tr><th>الإجراء</th><th>المفاتيح</th></tr>
+<tr><td>تثبيت المؤن ثم التفريغ بعد الوقوف عند المخيم</td><td><kbd>E</kbd></td></tr>
+<tr><td>القيادة والكبح وفرامل التثبيت</td><td><kbd>W A S D</kbd> و<kbd>Space</kbd> و<kbd>H</kbd></td></tr>
+<tr><td>النسبة المنخفضة والوضع المحايد</td><td><kbd>L</kbd> و<kbd>N</kbd></td></tr>
+<tr><td>تبديل بُعد الكاميرا وشعاع المصابيح</td><td><kbd>V</kbd> و<kbd>B</kbd></td></tr>
+<tr><td>الربط بأقرب مرساة مناسبة أو الفصل، واختيار التالية</td><td><kbd>F</kbd> و<kbd>C</kbd></td></tr>
+<tr><td>سحب الحبل وإرخاؤه بالضغط المستمر</td><td><kbd>Q</kbd> و<kbd>Z</kbd></td></tr>
+<tr><td>آخر موقع آمن، أو دخول تدريب الونش والخروج منه</td><td><kbd>R</kbd> و<kbd>F8</kbd></td></tr>
+<tr><td>حفظ واستعادة وانتقال إلى الخانة التالية</td><td><kbd>F5</kbd> و<kbd>F9</kbd> و<kbd>F6</kbd></td></tr>
+<tr><td>إيقاف مؤقت ومتابعة</td><td><kbd>P</kbd></td></tr></table>
+<p>عند التفرّع، اتجه يساراً للممر المرتفع أو يميناً للمخاضة. اعبر أربع نقاط ثم توقف عند المخيم على بعد أقل من 10 أمتار واضغط E. يفترض ظهور مكافأة 180 رصيداً تجريبياً مرة واحدة. احفظ وانتظر التأكيد ثم أغلق النافذة وأعد التشغيل لاختبار الاستئناف. يتطلب التحرك بعد الاستعادة استخدام دواسة الوقود.</p>
+<p>داخل المحرر قد يحجز Unreal مفتاح F8 لفصل الكاميرا. استخدم الخيار 1 لاختبار تدريب الإنقاذ. أثناء التدريب اضغط F ثم استمر بالضغط على Q قرب الأعمدة الصفراء. بعد الخروج بـ F8 تستعيد الرحلة. لا تستخدم Backspace مطولاً أثناء الإيقاف إلا إذا أردت إعادة الخانة من البداية.</p>
+<h2>٥. اختبارات المحرك ونسخة Windows</h2>
+<p>بعد إغلاق المحرر اختر <kbd>3</kbd> لتشغيل اختبارات المحرك. افتح أحدث <code>index.json</code> في <code>Saved\Acceptance</code> وتحقق من وجود اختبار ناجح على الأقل ومن أن عدد الإخفاقات صفر. هذا الفحص لا يقيّم جودة الإضاءة أو أداء البطاقة.</p>
+<p>بعد تجربة الرحلة بنجاح اختر <kbd>4</kbd> لإنشاء حزمة تطوير Windows. ابحث في <code>Saved\Packages\Win_…\Windows</code> عن <code>Ridgebound.exe</code>. احتفظ بمجلد Windows كاملاً عند النقل. هذه حزمة تطوير للاختبار المحلي.</p>
+<h2>٦. إذا تعثّر التشغيل</h2>
+<table><tr><th>العلامة</th><th>الإجراء</th></tr>
+<tr><td>المشغّل لا يجد المحرك</td><td>تحقق من أن المسار يحتوي <code>Engine\Binaries\Win64\UnrealEditor.exe</code> وأن رقم الإصدار 5.8. لا توافق على تحويل المشروع إلى إصدار مختلف دون نسخة احتياطية.</td></tr>
+<tr><td>رسالة Missing Modules أو فشل البناء</td><td>أغلق المحرر. راجع الخطأ الأول في Build.log. إذا ذُكر MSVC أو SDK أكمل المكونات في الخطوة الثانية، ثم أعد الخيار 1.</td></tr>
+<tr><td>سطح رمادي أو فشل استيراد</td><td>افحص Surfaces.log وتأكد من استخراج مجلد SurfaceSource كاملاً وتوفر PythonScriptPlugin وProceduralMeshComponent ضمن المحرك. لا تحذف عملك الفني لمعالجة التعارضات.</td></tr>
+<tr><td>بطء الرسم</td><td>جرّب <bdi>Engine Scalability Settings</bdi> على Medium من إعدادات المحرر. خفّض جودة الظلال والضباب والدقة قبل اختبار معدل الإطارات. انتظر اكتمال تجميع الظلال.</td></tr>
+<tr><td>فشل التغليف</td><td>افحص <code>Saved\Transfer\Package.log</code> وابحث عن أول خطأ. لا تنقل ناتجاً جزئياً.</td></tr>
+</table>
+<p>إذا احتجت نقلي الخطأ إلى هذا الجهاز، انسخ سجل المرحلة الفاشلة وآخر سجل من <code>Saved\Logs</code> وصورة الخطأ. راجع السجلات لإخفاء مساراتك الشخصية قبل مشاركتها. لا حاجة لتثبيت Codex على الجهاز الآخر.</p>
+<p><a href="Play/index.html">تجربة المتصفح</a> · <a href="Play/menu.html">القوائم</a> · <a href="Evidence/Blackpine.webm">مقطع لعب من المتصفح</a> · <a href="SurfaceSource/CREDITS.md">مصادر الخامات</a></p>
+</main></body></html>

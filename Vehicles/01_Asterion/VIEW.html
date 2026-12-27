@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound • Asterion S5 — مراجعة المركبة</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#121714;color:#f4f1e7;font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;width:min(96%,1320px);padding:22px 0}
+header,nav,footer,#controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+b{color:#ed9e66;font:700 13px Consolas,monospace;letter-spacing:.14em}h1{margin:0;letter-spacing:-1px;font:700 clamp(23px,4vw,38px) Arial}h1 i{color:#bfcab7}
+nav{justify-content:flex-start;gap:3px;margin:14px 0}button,a{font:inherit;font-size:15px;background:#202924;border:0;padding:8px 15px;color:#e2e7e1;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#3b473c}button[aria-pressed=true]{background:#e8e2cd;color:#111613}
+#frame{position:relative;margin:auto;overflow:hidden;max-width:1140px;width:min(100%,113vh);background:#252d2c}
+img{display:block;width:100%;height:auto}#second{position:absolute;inset:0}#line{position:absolute;top:0;bottom:0;width:2px;background:#ffc28f;pointer-events:none}
+#controls{margin:10px auto 16px;width:min(100%,113vh)}input{flex:1;min-width:90px;accent-color:#ed9e66}
+#controls[hidden],img[hidden]{display:none}p{color:#c4cabb;margin:10px 0}
+footer{border-top:1px solid #374239;padding-top:13px}#label{font-size:17px}small{color:#a9b4a7}
+</style>
+<header><div><b>RIDGEBOUND &nbsp; / &nbsp; 01 — 36</b><h1 dir="ltr">ASTERION <i>S5</i></h1></div><div dir="ltr"><b>AWD &nbsp;/&nbsp; 2,950 MM</b><br><small>LOD 0 &nbsp; · &nbsp; 287,152 TRI &nbsp; · &nbsp; 4 SLOTS</small></div></header>
+<nav id="nav"></nav>
+<div id="frame" dir="ltr"><img id="first" alt=""><img id="second" alt=""><div id="line"></div></div>
+<div id="controls" dir="ltr"><span id="left"></span><input aria-label="مقارنة" type="range" id="wipe" min="0" max="100" value="50"><span id="right"></span></div>
+<p id="label"></p>
+<footer><small>الرندرات من Blender 4.5.17. استخدم الأسهم لتغيير الزاوية واسحب المؤشر للمقارنة.</small>
+<div><a href="../../Ridgebound_UE/Play/index.html">قد السيارة</a> <a href="ORBIT.html">معاينة 360°</a> <a href="Asterion_S5.blend">Blender</a> <a href="Game/SK_Asterion_S5.fbx">FBX</a> <a href="README_AR.md">دليل الفحص</a></div></footer>
+<script>
+const el=id=>document.getElementById(id),frames=[
+['نظيفة','Studio/01_Clean','مقدمة السيارة مع الفوانيس المطفأة وفتحات التبريد.'],
+['الفوانيس','Studio/05_Optics','مكوّنات الفانوس الأمامي والعدسات مع الإضاءة مطفأة.'],
+['الجنوط','Studio/06_Rim','أذرع متفرعة وحواف مشغولة وقرص فرامل وملقط مستقل.'],
+['الرذاذ','Studio/07_Spray','انتشار قطرات الطين على العتبات والرفرف الخلفي.'],
+['من اللعبة','../../Ridgebound_UE/Evidence/06-Rut','لقطة فعلية من تدريب الونش في المتصفح.'],
+['الطين','Studio/02_TailClean','نفس الكاميرا والإضاءة. راقب رذاذ الرفرفين والعتبات والزجاج.','Studio/03_TailMud','نظيفة','متّسخة'],
+['الطريق','Studio/04_Blackpine','تقدير كاميرا اللعب على أرض ترابية في Blender.'],
+['التوجيه','Review/Steer','اختبار توجيه أمامي مع انضغاط العجلات 80 مم في اللقطة الثانية.','Review/Bump','+28°','−28° / 80 mm'],
+['خلفية قريبة','Review/ChaseBump','العجلات مرفوعة 80 مم نسبةً إلى البدن. افحص حدود الرفرف وأعلى الإطار.'],
+...[['الجانب','Side'],['المقدمة','Front'],['الخلف','Rear'],['السقف','Roof'],['أمامي مائل','Front34'],['خلفي مائل','Rear34'],['الرفرف','Haunch']].map(([k,n])=>[k,'Review/Before/'+n,'مقارنة الإصدار الأول بالإصدار الثاني قبل تركيب التجهيزات. راقب مسار الانعكاس الطويل.','Review/After/'+n,'قبل','بعد'])];
+let current=0;
+function drag(){const x=el('wipe').value;el('second').style.clipPath='inset(0 0 0 '+x+'%)';el('line').style.left=x+'%'}
+function show(i){
+current=(i+frames.length)%frames.length;
+const [title,a,caption,b,l,r]=frames[current];
+el('first').src=a+'.png';el('first').alt=title;el('second').hidden=el('controls').hidden=el('line').hidden=!b;
+if(b){el('second').src=b+'.png';el('second').alt=r;el('left').textContent=l;el('right').textContent=r;el('wipe').value=50;drag()}
+el('label').textContent=caption;
+[...el('nav').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===current))
+}
+frames.forEach(([name],i)=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>show(i);el('nav').appendChild(btn)})
+el('wipe').oninput=drag;
+document.addEventListener('keydown',e=>{if(e.target===el('wipe'))return;if(e.key==='ArrowLeft')show(current+1);if(e.key==='ArrowRight')show(current-1)})
+show(0)
+</script></html>
+

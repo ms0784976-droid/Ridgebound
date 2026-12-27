@@ -1,0 +1,24 @@
+# Preserve source bytes across platforms, including embedded browser payloads.
+* -text
+*.jpg binary
+*.png binary
+*.hdr binary
+*.blend binary
+*.fbx binary
+*.rbm binary
+*.r16 binary
+*.bin binary
+*.npz binary
+*.uasset binary
+*.umap binary
+*.pdf binary
+*.docx binary
+*.webm binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+**/Surface.js binary
+**/Traverse.js binary
+**/mesh.js binary
+**/Biomes.js binary
+**/Detail.js binary

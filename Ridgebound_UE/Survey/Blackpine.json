@@ -1,0 +1,20 @@
+[
+  {
+    "lane": "Ford",
+    "metres": 1213.2,
+    "ascent_m": 34.1,
+    "height_m": [
+      2,
+      12.76
+    ]
+  },
+  {
+    "lane": "Ridge",
+    "metres": 1233.7,
+    "ascent_m": 36.7,
+    "height_m": [
+      2,
+      12.76
+    ]
+  }
+]

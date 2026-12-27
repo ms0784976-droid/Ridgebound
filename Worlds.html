@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound • تضاريس الرحلات</title><link rel="icon" href="Ridgebound_Final/assets/ui/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111715;color:#eeeae1;font:16px/1.6 "Segoe UI",Tahoma,sans-serif}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0}a:hover,button:hover{color:#ffc282}header,footer,.tools,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:72px;padding:0 4vw;border-bottom:1px solid #a3b7a733}header b,small,dt,#seq,.label,footer{font:600 12px/1.5 Consolas,monospace;letter-spacing:2px;color:#b4c1b5}header b{letter-spacing:4px;color:white}header img{height:26px;vertical-align:middle;margin-right:15px}header span{color:#efad6e}main{display:grid;grid-template-columns:minmax(315px,26vw) 1fr;min-height:calc(100dvh - 125px)}aside{display:flex;flex-direction:column;padding:3.3vh 2.4vw 3vh;border-left:1px solid #333d39;background:linear-gradient(155deg,#28312b,#151b18 67%)}
+#seq{color:#ffb36b}h1{font:900 clamp(33px,3.4vw,76px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:-.5px;margin:14px 0 4px;text-align:right}h2{font-size:19px;margin:3px 0}p{color:#c4cbc1;min-height:4.9em;margin:8px 0 16px}dl{margin:0 0 16px}dt{font:14px "Segoe UI";letter-spacing:0}dd{font:bold 17px Consolas;margin:0;direction:ltr}.row{border-top:1px solid #67736766;padding:9px 0}.btn{display:block;text-align:center;padding:11px 6px;background:#e79f5a;color:#141811;font-weight:700}.btn:hover{background:#ffc488;color:#111}.alt{padding:7px;text-align:center;color:#f0c696;border:1px solid #70604c;margin-top:9px}
+label{display:flex;align-items:center;gap:9px;font-size:14px;padding:12px 0;margin-top:auto}input{accent-color:#eba966}
+section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 32%,#3a4944,#192321 64%,#111716);min-height:480px}
+section:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#e9ffd007 1px,transparent 1px),linear-gradient(90deg,#e9ffd007 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav{position:absolute;bottom:20px;left:3%;right:3%;gap:5px}nav button{flex:1;background:#101613ec;padding:12px 2px;font-weight:bold;border-top:2px solid #606754}nav button[aria-pressed=true]{color:#ffbd80;border-color:#eda363;background:#282a20}
+.tools{position:absolute;top:20px;left:3%;direction:ltr;gap:4px}.tools button,.tools a{background:#101513df;padding:6px 14px;border:1px solid #ffffff24}.label{position:absolute;top:31px;right:3%;color:#f2ddbf;text-shadow:0 1px 5px black;pointer-events:none}
+footer{padding:0 4vw;height:53px;border-top:1px solid #a3b7a733}footer span{font:14px "Segoe UI";letter-spacing:0}#tip{position:absolute;bottom:90px;width:100%;text-align:center;pointer-events:none;color:#fffc;text-shadow:1px 1px 4px #000}
+@media(max-width:910px){main{display:flex;flex-direction:column-reverse}aside{padding:22px}section{min-height:60vh}.label{top:75px}footer small,header span{display:none}p{min-height:auto}nav button{font-size:14px}header{height:54px}header b{letter-spacing:2px}#tip{font-size:13px}}
+</style>
+<header><a id="back">عودة إلى الأسطول ←</a><a id="review" style="color:#efb676">مقارنة البيئة</a><b dir="ltr"><img src="Ridgebound_Final/assets/ui/mark.svg">RIDGEBOUND <span> / FIELD ATLAS</span></b></header>
+<main><aside>
+<div id="seq"></div><h1 id="name" dir="ltr"></h1><h2 id="title"></h2><p id="desc"></p>
+<dl><div class="row"><dt>المساحة المجهزة</dt><dd>16.26 km²</dd></div><div class="row"><dt>مدى الارتفاع المحلي</dt><dd id="range"></dd></div>
+<div class="row"><dt>مهمة التوصيل</dt><dd id="dist"></dd></div><div class="row"><dt>حلقة التجوّل الحر</dt><dd id="km"></dd></div></dl>
+<label><input type="checkbox" id="hq" checked>خامات الأرض بدقة 4K أثناء القيادة</label>
+<a id="drive" class="btn">ابدأ قيادة مسار التوصيل</a>
+<a id="explore" class="alt">تجوّل حر على الحلقة الخارجية</a>
+<a id="atlas" class="alt">افحص المعبر والممر المرتفع</a></aside>
+<section><canvas id="gl" aria-label="نموذج تضاريس ثلاثي الأبعاد"></canvas><div class="label" id="height"></div>
+<div class="tools"><button id="minus">−</button><button id="plus">+</button><button id="reset">إعادة الضبط</button><a id="full" target="_blank" rel="noopener">4K ↗</a></div>
+<div id="tip">اسحب للتدوير واستخدم العجلة للتقريب</div>
+<nav><button>بلاكباين</button><button>وايتفول</button><button>ريد ميسا</button><button>تايد ووتر</button></nav>
+</section></main>
+<footer><span>التجوّل الحر تجريبي في المتصفح. اضغط R للرجوع إلى أقرب نقطة على الحلقة.</span><small dir="ltr">USGS 3DEP  /  4033 × 4033  /  16 BIT</small></footer>
+<script src="Ridgebound_UE/Worlds/orbit.js"></script></html>

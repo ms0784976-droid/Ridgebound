@@ -1,0 +1,144 @@
+<!doctype html><html dir="rtl" lang="ar"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound | Timber C4 • 360°</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151a19;color:#f0efe6;font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,section{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 3vw}
+header{justify-content:space-between}b{letter-spacing:.09em}i,output{color:#ffad72}a,button{color:inherit;background:#2c3632;font:inherit;padding:6px 16px;text-decoration:none;border:0;cursor:pointer}
+button:hover,a:hover{background:#47544f}label{display:grid;grid-template-columns:1fr auto;gap:6px;flex:auto;min-width:100px}
+input{display:block;grid-column:span 2;width:100%;accent-color:#ea985f}small{color:#c5cac1}
+main{position:relative;flex:1;min-height:50vh;background:radial-gradient(ellipse at 45% 56%,#bbc3c5 2%,#7d8a90 58%,#37434b)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#info{position:absolute;bottom:3%;left:3%;font-size:14px;color:white;text-shadow:0 0 6px #111;pointer-events:none}
+</style><header><b dir="ltr">12 / TIMBER <i>C4</i></b><small>اسحب للدوران · عجلة الفأرة للتقريب · الزر الأيمن لتحريك المشهد</small><a href="../../index.html?car=11">معرض المركبات</a></header>
+<main><canvas></canvas><div id="info">جارٍ فتح المجسّم…</div></main>
+<section id="sliders"><button id="reset">إعادة الضبط</button></section>
+<script src="Review/mesh.js"></script><script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true}),info=document.querySelector('#info')
+async function init(){
+if(!gl)throw Error('WebGL 2 غير متاح. افتح معرض المركبات أو ملف Blender.')
+const program=gl.createProgram()
+function shader(t,src){
+ const s=gl.createShader(t);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)
+}
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 norm;
+layout(location=2) in vec2 code;
+layout(location=3) in vec2 coords;
+uniform vec3 hubs[16],eye,look;
+uniform vec3 movement;
+uniform float aspect;
+uniform bool shadow;
+out vec3 N,P;
+out vec2 uv;
+flat out float m;
+void main(){
+ m=code.x;int k=int(code.y);
+ vec3 p=pos*.0005;N=norm;uv=coords;
+ if(k!=0 && k!=9){
+  float a=(k<3||k==5||k==6)?movement.x:0.;
+  if(k<=4 || k>=10){
+    float spin=movement.z;mat2 rolling=mat2(cos(spin),-sin(spin),sin(spin),cos(spin));
+    p.xz=hubs[k].xz+rolling*(p.xz-hubs[k].xz);N.xz=rolling*N.xz;
+  }
+  mat2 r=mat2(cos(a),sin(a),-sin(a),cos(a));
+  p.xy=hubs[k].xy+r*(p.xy-hubs[k].xy);p.z+=movement.y;N.xy=r*N.xy;
+ }
+ if(shadow){
+  vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
+  p=vec3(q*vec2(3.4,1.91),0.);
+  uv=q;
+ }
+ P=p;vec3 v=p-eye,f=normalize(look-eye),right=normalize(cross(f,vec3(0.,0.,1.))),up=cross(right,f);
+ float z=dot(v,f);
+ gl_Position=vec4(3.2*dot(v,right)/aspect,3.2*dot(v,up),1.002*z-.1,z);
+}`)
+shader(gl.FRAGMENT_SHADER,`
+in vec3 P,N;
+in vec2 uv;
+flat in float m;
+uniform vec3 eye,weather;
+uniform bool shadow;
+uniform sampler2D baseMap,ormMap,spray;
+out vec4 frag;
+void main(){
+ if(shadow){
+  vec2 q=abs(uv);
+  float a=1.-smoothstep(.51,.98,length(q*q));
+  if(max(q.x,q.y)>1.)discard;
+  frag=vec4(.04,.052,.068,a*.59);return;
+ }
+ vec2 st=(vec2(mod(m,4.),floor(m/4.))+.5)*.25;
+ vec3 orm=texture(ormMap,st).rgb;
+ vec3 base=pow(texture(baseMap,st).rgb,vec3(2.2));
+ bool glass=m==3.||m==14.;
+ vec3 w=texture(spray,uv).rgb*weather*vec3(.43,.83,.95)*(glass?.24:1.);
+ base=mix(base,vec3(.47,.36,.24),w.r);base=mix(base,vec3(.096,.047,.021),w.g);
+ base*=mix(vec3(1.),vec3(.27,.23,.205),w.b);
+ float rough=mix(mix(mix(orm.g,.79,w.r),.88,w.g),.155,w.b);
+ float metal=orm.b*(1.-w.g);
+ vec3 n=normalize(N),v=normalize(eye-P);
+ if(dot(n,v)<0.)n=-n;
+ vec3 r=reflect(-v,n);
+ float stripe=exp(-pow(abs(r.z-.48)/(.026+rough*rough*.31),2.));
+ float rim=exp(-pow(abs(r.z-.09)/(.061+rough*rough*.22),2.));
+ float key=max(dot(n,normalize(vec3(.48,.28,.91))),0.);
+ float fres=pow(1.-max(0.,dot(n,v)),5.);
+ vec3 lighting=(.49+.25*n.z)*vec3(.93,.97,1.04)+vec3(.79,.74,.68)*key;
+ vec3 env=mix(vec3(.07,.08,.1),vec3(.73,.79,.84),smoothstep(-.05,.55,r.z));
+ env+=(stripe*vec3(2.2,2.35,2.5)+rim*vec3(.67,.63,.59))*(1.-rough);
+ vec3 spec=mix(vec3(.043),base,metal);
+ vec3 c=base*lighting*(1.-.68*metal)+env*mix(spec,vec3(.79),fres)*(1.-rough*.51);
+ c*=mix(.54,1.,smoothstep(.04,.73,P.z));
+ c=pow(c/(.88+.41*c),vec3(.4545));
+ frag=vec4(c,glass?(m==3.?.65:.27)+.24*fres:1.);
+}`)
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+const u=k=>gl.getUniformLocation(program,k)
+gl.uniform3fv(u('hubs[0]'),S5.hubs)
+const data=Uint8Array.from(atob(S5.mesh),v=>v.charCodeAt(0))
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+;[[3,gl.SHORT,false,0],[3,gl.BYTE,true,6],[2,gl.UNSIGNED_BYTE,false,9],[2,gl.UNSIGNED_SHORT,true,12]].forEach(([n,t,b,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,b,16,o)})
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+for (const [i,k] of ['BaseColor','ORM','DustMudWet'].entries()){
+ const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error(k));img.src=S5[k]})
+ gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+ gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(u(['baseMap','ormMap','spray'][i]),i)
+}
+let az,el,dist,x,y,z
+const sliders=['توجيه °','انضغاط مم','غبار','طين','بلل','دوران °'].map((k,i)=>{
+ const box=document.createElement('label');box.textContent=k
+ const s=document.createElement('input'),v=document.createElement('output');s.type='range';s.min=i===0?-28:0;s.max=[28,80,100,100,100,360][i]
+ box.append(v,s);document.querySelector('#sliders').appendChild(box);s.oninput=draw;return s
+})
+function draw(){
+ const w=canvas.width=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.6)),h=canvas.height=Math.round(canvas.clientHeight*Math.min(devicePixelRatio,1.6))
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ const d=dist*Math.max(1,1.53*h/w)
+ gl.uniform3f(u('eye'),x+d*Math.cos(el)*Math.cos(az),y+d*Math.cos(el)*Math.sin(az),z+d*Math.sin(el));gl.uniform3f(u('look'),x,y,z)
+ gl.uniform1f(u('aspect'),w/h)
+ const [a,b,r,g,l,spin]=sliders.map(s=>+(s.previousElementSibling.value=s.value))
+ gl.uniform3f(u('movement'),a*Math.PI/180,b/1000,spin*Math.PI/180);gl.uniform3f(u('weather'),r/100,g/100,l/100)
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+ gl.disable(gl.DEPTH_TEST);gl.uniform1i(u('shadow'),1);gl.drawArrays(gl.TRIANGLES,0,3)
+ gl.enable(gl.DEPTH_TEST);gl.uniform1i(u('shadow'),0);gl.drawArrays(gl.TRIANGLES,0,S5.count)
+ gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,S5.count,data.length/16-S5.count);gl.depthMask(true)
+}
+function reset(){az=2.42;el=.268;dist=18;x=-3.21;y=0;z=1.7;sliders.forEach(s=>s.value=0);draw()}
+let pan=false
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pan=e.button===2||e.shiftKey}
+canvas.onpointermove=e=>{if(!canvas.hasPointerCapture(e.pointerId))return
+if(pan){const t=dist*.0014;x+=Math.sin(az)*t*e.movementX;y-=Math.cos(az)*t*e.movementX;z+=t*e.movementY}
+else{az-=e.movementX*.009;el=Math.max(-1.54,Math.min(1.54,el+e.movementY*.009))}draw()}
+canvas.onwheel=e=>{e.preventDefault();dist=Math.min(35,Math.max(.92,dist*Math.exp(e.deltaY*.001)));draw()}
+document.querySelector('#reset').onclick=reset;window.onresize=draw;reset()
+if(gl.getError())throw Error('WebGL error')
+info.textContent='FBX   /   215,400 TRI   •   WebGL 2'
+}
+init().catch(e=>info.textContent=e.message)
+</script></html>
+
+

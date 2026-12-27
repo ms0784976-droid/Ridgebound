@@ -1,0 +1,288 @@
+#pragma once
+#include "MathRB.h"
+#include "Catalog.h"
+#include "Forest.h"
+#include "Fleet.h"
+
+namespace rb {
+// Units: metres, newtons, kilograms and seconds. One authoritative 120 Hz simulation.
+// UI actions use rising edges. Continuous axes are sampled by the owning client.
+enum Action {Interact=1,Hook,LowGear,Recover,Drill,Handbrake,NextAnchor,Neutral};
+enum Notice {Quiet,Loaded,StopFirst,AtMill,AtCamp,Paid,Attached,Released,OutOfReach,
+ Repositioned,WinchHint,TooHot,Cleared,NoShortcut,AtLimit};
+constexpr float dt=1.f/120.f;
+// One vehicle per simulation instance. Configure before beginning the trial.
+inline float axisX(int i){return i<2?HalfBase:-HalfBase;}
+inline float axisY(int i){return (i%2)?HalfTrack:-HalfTrack;}
+constexpr int RutCells=768;
+struct Track {float x=0,y=0,yaw=0,depth=0;};
+struct State {
+ float x=0,y=0,yaw=0,speed=0,steer=0,z=0,pitch=0,roll=0,spin=0;
+ float slip=0,soft=0,sink=0,ford=0,rpm=800,elapsed=0;
+ float checkpoint=0,winchLength=0,heat=0,tension=0,stuck=0;
+ float grime=0,wetness=0,dust=0,stopLight=0;
+ float heaveRate=0,pitchRate=0,rollRate=0,accel=0,rotation[4]={};
+ float wheelZ[4]={},travel[4]={},loads[4]={};
+ int stage=0,credits=6000,branch=0,passed=0,low=0,hand=1,anchor=-1,hot=0,hinted=0;
+ int gear=1,neutral=0,rutNext=0,rutCount=0,route=0;
+ Track ruts[RutCells]={};
+};
+// Test runs have their own wallet. Completing the sample cannot pay a campaign contract.
+constexpr int SlicePay=180;
+constexpr int AnchorCount=16;
+inline Vec hookPoint(int i){
+ const float x=382.f+19.f*float(i);
+ const float y=road(x)+((i%2)?4.45f:-4.45f);
+ return {x,y,ground(x,y)+.84f};
+}
+inline float torqueNm(float rpm){
+ if(rpm<800)return 0;
+ if(rpm<2000)return 390.f+(rpm-800.f)*.20f;
+ if(rpm<3600)return 630.f-(rpm-2000.f)*.045f;
+ return maxr(0,558.f-(rpm-3600.f)*.93f);
+}
+inline float nearRoad(float x,float y){
+ return minr(absr(y-road(x)),absr(y-bypass(x)));
+}
+inline bool validState(const State& q){
+ if(!((tour::grid?tour::inside(q.x,q.y):(q.x>=-15 && q.x<=1218 && absr(q.y)<=110)) && absr(q.yaw)<=3.142f && absr(q.speed)<=31 &&
+ absr(q.pitch)<2 && absr(q.roll)<2 && q.sink>=0 && q.sink<=.5f && q.elapsed>=0 && q.heat>=0 && q.heat<=1.1f))return false;
+ if(!(q.grime>=0 && q.grime<=1 && q.wetness>=0 && q.wetness<=1 && q.dust>=0 && q.dust<=1))return false;
+ if(!(absr(q.heaveRate)<100 && absr(q.pitchRate)<100 && absr(q.rollRate)<100 && absr(q.accel)<100 && q.stopLight>=0 && q.stopLight<=1))return false;
+ if(!(absr(q.spin)<3.15f))return false;
+ for(float angle:q.rotation)if(!(absr(angle)<=3.142f))return false;
+ if(q.stage<0 || q.stage>2 || q.credits!=6000+(q.stage==2?SlicePay:0) || q.anchor< -1 || q.anchor>=AnchorCount ||
+ q.rutNext<0 || q.rutNext>=RutCells || q.rutCount<0 || q.rutCount>RutCells || q.gear<1 || q.gear>4 ||
+ q.passed<0 || q.passed>4 || q.branch<0 || q.branch>2 || q.route<0 || q.route>2 ||
+ !(q.checkpoint>=0 && q.checkpoint<=1200) || !(q.winchLength>=0 && q.winchLength<=35))return false;
+ for(int i=0;i<q.rutCount;i++){
+  const Track& t=q.ruts[i];
+  if(!((tour::grid?(absr(t.x)<2620 && absr(t.y)<2020):(absr(t.x)<1300 && absr(t.y)<120)) && absr(t.yaw)<3.15f && t.depth>=0 && t.depth<.5f))return false;
+ }
+ return true;
+}
+inline float wheelSteer(const State& s,int wheel){
+ if(wheel>=2)return 0;
+ const float k=s.steer*.458f/(1+.012f*s.speed*s.speed);
+ const float t=k/(1-axisY(wheel)*k/(2*HalfBase));
+ return clampr(t*(1-t*t*(.3333333f-.18f*t*t)),-28*deg,28*deg);
+}
+struct Drive {
+ State s{};
+ int notice=Quiet;
+ float noticeTime=0;
+ bool saveDue=false;
+ void tell(int id){notice=id;noticeTime=3.1f;}
+ float mass()const{return S5Mass+(s.stage==1?CargoMass:0);}
+ Vec nose()const{return Vec{s.x,s.y,s.z}+rotate({FleetSpecs[Selected].nose,0,.572f},s.yaw,s.pitch,s.roll);}
+ float anchorRange(int i)const{return (hookPoint(i)-nose()).length();}
+ bool usable(int i)const{
+  Vec a=nose(),v=hookPoint(i)-a;
+  if(v.length()>32 || v.length()<1.7f || v.x*cosr(s.yaw)+v.y*sinr(s.yaw)<1)return false;
+  for(int j=1;j<12;++j){
+   Vec p=a+v*(float(j)/12);
+   if(ground(p.x,p.y)>p.z || blocked(p.x,p.y))return false;
+  }
+  return true;
+ }
+ int candidate(int after=-1)const{
+  int best=-1;float score=1e6f;
+  for(int k=0;k<AnchorCount;++k){
+   int i=(k+after+1)%AnchorCount;
+   if(!usable(i))continue;
+   if(after>=0)return i;
+   Vec d=hookPoint(i)-nose();
+   float cost=absr(21.f-d.length())+2*absr(d.y*cosr(s.yaw)-d.x*sinr(s.yaw));
+   if(cost<score){best=i;score=cost;}
+  }
+  return best;
+ }
+ void letGo(){s.anchor=-1;s.tension=0;s.winchLength=0;}
+ void contacts(bool snap){
+  float h[4],mean=0;
+  for(int i=0;i<4;++i){
+   Vec v=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
+   h[i]=ground(s.x+v.x,s.y+v.y);mean+=.25f*h[i];
+  }
+  const float targetPitch=clampr((h[0]+h[1]-h[2]-h[3])/(4*HalfBase),-.53f,.53f);
+  const float targetRoll=clampr((h[1]+h[3]-h[0]-h[2])/(4*HalfTrack),-.55f,.55f);
+  // Damped body modes, with rear cargo sag and signed acceleration pitch.
+  if(snap)s.accel=0;
+  auto damp=[snap](float& x,float& rate,float goal,float omega){
+   if(snap){x=goal;rate=0;return;}
+   rate+=dt*((goal-x)*omega*omega-1.58f*omega*rate);
+   x+=dt*rate;
+  };
+  const float lateral=wheelSteer(s,0)*s.speed*s.speed/(2*HalfBase);
+  damp(s.pitch,s.pitchRate,targetPitch+(s.stage==1?.006f:0.f)+.0042f*s.accel,13.5f);
+  damp(s.roll,s.rollRate,targetRoll+clampr(lateral*.013f,-.118f,.118f),11.4f);
+  damp(s.z,s.heaveRate,mean-s.sink-(s.stage==1?.018f:0),15.2f);
+  for(int i=0;i<4;++i){
+   const float plane=s.z+axisX(i)*s.pitch+axisY(i)*s.roll;
+   const float compression=clampr(h[i]-s.sink-plane,-.105f,.08f);
+   const float rate=snap?0.f:(compression-s.travel[i])/dt;
+   s.loads[i]=maxr(0,mass()*2.4525f+compression*34200.f+rate*(rate>0?2600.f:1800.f));
+   s.wheelZ[i]=Radius+compression;s.travel[i]=compression;
+  }
+ }
+ void place(float x,int path){
+  const int nearest=tour::grid?tour::nearest(s.x,s.y):0;
+  s.x=x;s.y=path==2?bypass(x):road(x);
+  s.yaw=((path==2?bypass(x+1):road(x+1))-s.y);
+  if(tour::grid){
+   const auto& p=tour::route[nearest];
+   s.x=p.x;s.y=p.y;s.yaw=p.yaw;
+  }
+  s.spin=0;s.speed=0;s.steer=0;s.sink=0;s.slip=0;s.stuck=0;s.hand=1;s.neutral=0;s.gear=1;
+  letGo();contacts(true);
+ }
+ void begin(){s=State{};if(tour::grid){s.x=tour::route[0].x;s.y=tour::route[0].y;}place(0,0);notice=Quiet;noticeTime=0;saveDue=false;}
+ bool restore(const State& q){
+  if(!validState(q))return false;
+  s=q;s.speed=0;s.hand=1;s.steer=0;s.tension=0;
+  if(blocked(s.x,s.y)){place(s.checkpoint,s.route);tell(Repositioned);}
+  if(s.anchor>=0 && (!usable(s.anchor) || anchorRange(s.anchor)>s.winchLength+1.25f))letGo();
+  contacts(true);saveDue=false;return true;
+ }
+ void act(int action){
+  if(tour::grid && (action==Hook || action==NextAnchor || action==Interact || action==Drill))return;
+  if(action==Interact){
+   if(absr(s.speed)>.44f){tell(StopFirst);return;}
+   if(s.stage==0){
+    if(hypot2(s.x,s.y-road(0))>8){tell(AtMill);return;}
+    s.stage=1;s.hand=1;tell(Loaded);saveDue=true;
+   }else if(s.stage==1){
+    if(hypot2(s.x-1200,s.y-road(1200))>10){tell(AtCamp);return;}
+    if(s.passed<4){tell(NoShortcut);return;}
+    s.stage=2;s.speed=0;s.hand=1;s.credits+=SlicePay;letGo();tell(Paid);saveDue=true;
+   }
+  }else if(action==Hook || action==NextAnchor){
+   if(action==Hook && s.anchor>=0){letGo();tell(Released);return;}
+   int n=candidate(action==NextAnchor?s.anchor:-1);
+   if(n<0){tell(OutOfReach);return;}
+   s.anchor=n;s.winchLength=anchorRange(n)+.08f;tell(Attached);
+  }else if(action==Handbrake)s.hand=!s.hand;
+  else if(action==Neutral)s.neutral=!s.neutral;
+  else if(action==LowGear){s.low=!s.low;s.gear=1;s.neutral=0;}
+  else if(action==Recover){
+   place(s.stage==0?0:s.checkpoint,s.route);tell(Repositioned);saveDue=true;
+  }else if(action==Drill){
+   // Caller owns a separate sandbox. No mission state or autosave is carried over.
+   begin();place(495,1);s.sink=.29f;s.grime=.92f;s.wetness=.88f;s.dust=.14f;s.stage=1;s.low=1;s.checkpoint=410;
+   s.branch=1;s.route=1;s.passed=2;contacts(true);tell(WinchHint);
+  }
+ }
+ float pull(float reel){
+  s.heat=approach(s.heat,0,dt*.027f);
+  if(s.hot && s.heat<.45f){s.hot=0;tell(Cleared);}
+  s.tension=0;if(s.anchor<0)return 0;
+  Vec d=hookPoint(s.anchor)-nose();const float len=d.length();
+  if(len>33 || len<1.65f || !usable(s.anchor)){letGo();tell(Released);return 0;}
+  if(reel>0&&!s.hot){
+   s.winchLength=maxr(1.8f,s.winchLength-dt*1.48f);
+   s.heat=minr(1,s.heat+dt*.092f);
+   if(s.heat>=1){s.hot=1;tell(TooHot);}
+  }else if(reel<0)s.winchLength=minr(32,s.winchLength+dt*1.8f);
+  const float ux=d.x/len,uy=d.y/len;
+  const float front=ux*cosr(s.yaw)+uy*sinr(s.yaw);
+  const float extension=len-s.winchLength;
+  if(extension>0)s.tension=clampr(48000*extension-6600*s.speed*front,0,29500)*(articulated()?mass()/2600.f:1.f);
+  s.yaw=wrap(s.yaw+dt*(uy*cosr(s.yaw)-ux*sinr(s.yaw))*s.tension/(articulated()?214000.f:42000.f));
+  return s.tension*front;
+ }
+ float rutDepth()const{
+  float prev=0;
+  for(int j=0;j<s.rutCount;++j){
+   const auto& v=s.ruts[j];
+   if(absr(v.x-s.x)<.46f && absr(v.y-s.y)<.48f)prev=maxr(prev,v.depth);
+  }
+  return prev;
+ }
+ void stamp(){
+  if(s.soft<.08f)return;
+  Track& last=s.ruts[(s.rutNext+RutCells-1)%RutCells];
+  if(s.rutCount && hypot2(last.x-s.x,last.y-s.y)<.40f){last.depth=maxr(last.depth,s.sink);return;}
+  s.ruts[s.rutNext]={s.x,s.y,s.yaw,s.sink};
+  s.rutNext=(s.rutNext+1)%RutCells;
+  if(s.rutCount<RutCells)++s.rutCount;
+ }
+ void progress(){
+  if(s.stage!=1)return;
+  const float gates[4]={275,442,693,1030};
+  if(s.passed<4 && absr(s.x-gates[s.passed])<8 && nearRoad(s.x,s.y)<9){
+   if(s.passed==1)s.branch=absr(s.y-road(s.x))<absr(s.y-bypass(s.x))?1:2;
+   ++s.passed;saveDue=true;
+  }
+  // Never record a recovery point beyond a gate the player has missed.
+  if((s.passed==4 || s.x<gates[s.passed]) && s.x>s.checkpoint+65 && s.x<1180 && s.soft<.19f && nearRoad(s.x,s.y)<2.7f){
+   s.route=absr(s.y-road(s.x))<absr(s.y-bypass(s.x))?1:2;
+   s.checkpoint=s.x;
+  }
+ }
+ void step(float pedal,float steer,float brake,float reel){
+  noticeTime=maxr(0,noticeTime-dt);s.elapsed+=dt;
+  s.steer=approach(s.steer,clampr(steer,-1,1),dt*3.4f);
+  s.soft=mud(s.x,s.y);s.ford=water(s.x,s.y);
+  if(absr(pedal)>.08f || reel>0)s.hand=0;
+  if(pedal*s.speed<0 && absr(s.speed)>.25f){brake=1;pedal=0;}
+  if(s.hand)brake=1;
+  if(s.neutral || brake>.1f)pedal=0;
+  const float previousSpeed=s.speed;
+  const float v=absr(s.speed),weight=mass()*9.81f;
+  const float gears[4]={4.15f,2.49f,1.62f,1.12f};
+  if(s.low || pedal<0)s.gear=1;
+  else if(s.rpm>3150 && s.gear<4 && v>7)++s.gear;
+  else if(s.rpm<1450 && s.gear>1)--s.gear;
+  const float ratio=gears[s.gear-1]*(articulated()?5.21f:4.12f)*(s.low?2.32f:1.f);
+  s.rpm=approach(s.rpm,clampr(v*ratio*(9.5492966f/Radius)+absr(pedal)*(450+750*s.slip),800,4200),dt*4800);
+  const float force=absr(pedal)*minr(torqueNm(s.rpm)*(FleetSpecs[Selected].peak/630.f),FleetSpecs[Selected].hp*7121.f/maxr(1.f,s.rpm))*ratio*.84f/Radius;
+  float grip=0;
+  for(int i=0;i<4;i++)grip+=minr(weight*.25f,s.loads[i]);
+  const float wet=s.soft*s.soft;
+  grip*=maxr(.08f,.85f-.69f*wet-.5f*s.sink+(s.low?.10f*s.soft:0.f));
+  if(Region==3)grip*=.94f;
+  if(Region==1)grip*=.84f;
+  const float side=clampr(v*v*absr(s.steer)*.0032f,0,.8f);
+  grip*=sqrtr(1-side*side);
+  s.slip=approach(s.slip,clampr((force-grip)/maxr(1,force),0,1),dt*4);
+  const float pullN=pull(reel);
+  const float bed=s.soft>.1f?rutDepth():0;
+  const float digging=wet*(.023f+s.slip*.27f)*absr(pedal)*(s.low?.4f:1.f);
+  s.sink=clampr(s.sink+dt*(digging-(v*.055f+.014f+pullN*.000005f)),0,.34f*s.soft);
+  s.sink=maxr(s.sink,minr(.34f*s.soft,bed*.87f));
+  stamp();
+  const float drag=weight*((Region==2?.041f:.021f)+.16f*wet+.87f*s.sink+.095f*s.ford)+v*v*3.7f;
+  const float motor=(pedal<0?-1.f:1.f)*minr(force,grip);
+  const float applied=motor+pullN-weight*sinr(s.pitch);
+  const float resist=drag+brake*weight*(s.hand?1.15f:.68f);
+  s.speed=approach(s.speed+dt*applied/mass(),0,dt*resist/mass());
+  s.speed=clampr(s.speed,-5.4f,articulated()?16.f:22.f);
+  const float turn=s.steer*.458f/(1+.012f*v*v);
+  s.stopLight=brake>.1f?1.f:0.f;
+  // Film adheres with rotation and slip. Ford water washes it off. Persist in the trial slot.
+  const float wash=s.ford*(.08f+.038f*v);
+  s.grime=clampr(s.grime+dt*(s.soft*(v+.7f*s.slip)*.016f-wash),0,1);
+  s.dust=clampr(s.dust+dt*(v*.0014f*(1-s.soft)-wash-s.soft*.035f),0,1);
+  s.wetness=clampr(s.wetness+dt*(s.ford*1.15f+s.soft*.21f-.015f),0,1);
+  s.yaw=wrap(s.yaw+s.speed*dt*turn/(2*HalfBase)*(1-.4f*s.slip));
+  float nx=s.x+dt*s.speed*cosr(s.yaw),ny=s.y+dt*s.speed*sinr(s.yaw);
+  if((!tour::grid && (nx< -12 || nx>1214 || absr(ny)>90)) || blocked(nx,ny)){
+   s.speed=0;if(noticeTime<.2f)tell(AtLimit);
+  }else{s.x=nx;s.y=ny;}
+  s.accel+=dt*12.f*(clampr((s.speed-previousSpeed)/dt,-9,6)-s.accel);
+  for(int i=0;i<4;i++){
+   float vLocal=s.speed*(1-axisY(i)*turn/(2*HalfBase))/cosr(wheelSteer(s,i));
+   s.rotation[i]=wrap(s.rotation[i]+dt*(vLocal+pedal*s.slip*4)/Radius);
+  }
+  // The legacy spare angle now stores the trailer hinge for tractors. Wheel roll is already per corner.
+  if(articulated()){
+   const float yawRate=s.speed*turn/(2*HalfBase)*(1-.4f*s.slip);
+   const float kingSpeed=(.105f-HalfBase)*yawRate;
+   s.spin=clampr(s.spin+dt*((kingSpeed*cosr(s.spin)-s.speed*sinr(s.spin))/5.52f-yawRate),-1.04f,1.04f);
+  }else s.spin=s.rotation[0];
+  if(s.soft>.45f && v<.45f && absr(pedal)>.4f)s.stuck+=dt;else s.stuck=0;
+  if(!tour::grid && s.stuck>1.6f && !s.hinted){tell(WinchHint);s.hinted=1;}
+  contacts(false);if(!tour::grid)progress();
+ }
+};
+}

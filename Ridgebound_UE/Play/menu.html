@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="../../Ridgebound_Final/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c0d" />
+    <title>RIDGEBOUND — Off-Road Convoy Simulator</title>
+    <link rel="icon" href="assets/ui/mark.svg" />
+    <link rel="preload" href="assets/ui/ridgebound.svg" as="image" />
+    <link rel="preload" href="assets/art/blackpine.png" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="expedition.css" />
+    <!-- Classic deferred scripts keep the UI runnable directly from file://. -->
+    <script src="js/vehicles.js" defer></script>
+    <script src="js/regions.js" defer></script>
+    <script src="js/missions.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/saves.js" defer></script>
+
+    <script src="js/icons.js" defer></script>
+    <script src="js/media.js" defer></script>
+    <script src="js/journey.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="js/input.js" defer></script>
+      <script defer src="../Ridgebound_UE/Play/connect.js"></script></head>
+  <body>
+    <div id="world" aria-hidden="true">
+      <div id="camera"><div id="pictures"></div></div>
+      <div id="shade"></div>
+      <div id="contours"></div>
+      <canvas id="air"></canvas>
+    </div>
+    <div id="stage">
+      <main id="screen"></main>
+      <div id="overlay" hidden></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <audio id="music" src="assets/audio/timber.mp3" preload="auto" loop></audio>
+    <noscript>Enable JavaScript to start RIDGEBOUND.</noscript>
+  </body>
+</html>
+

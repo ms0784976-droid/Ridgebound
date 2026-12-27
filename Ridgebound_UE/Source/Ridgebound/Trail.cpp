@@ -1,0 +1,511 @@
+#include "Trail.h"
+#include "FleetAssets.h"
+#include "Sim/Geometry.h"
+#include "Sim/Snapshot.h"
+#include "Sim/S5Stream.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Paths.h"
+#include "Camera/CameraComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/SkyLight.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerStart.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Components/SpotLightComponent.h"
+#include "ProceduralMeshComponent.h"
+#include "InputCoreTypes.h"
+#include "Misc/ConfigCacheIni.h"
+
+// Owned by the terrain pawn for the duration of one standalone game.
+struct FRidgeTerrainData
+{
+ TArray<uint16> Elevation;
+ TArray<uint8> SurfaceMask;
+ TArray<rb::tour::Point> Path;
+ bool Open(int32 Area)
+ {
+  const FString SourcePath=FPaths::Combine(FPaths::ProjectContentDir(),TEXT("Traverse"),FString::Printf(TEXT("Area%d.bin"),Area));
+  TArray<uint8> File;
+  if(!FFileHelper::LoadFileToArray(File,*SourcePath)||File.Num()<16)return false;
+  uint32 Header[4];FMemory::Memcpy(Header,File.GetData(),16);
+  constexpr int32 N=rb::tour::Count;
+  static_assert(sizeof(rb::tour::Point)==12);
+  if(Header[0]!=0x52425431u||Header[1]!=uint32(Area)||!Header[2]||Header[2]>400u||
+     Header[3]<2u||Header[3]>uint32(rb::tour::MaxPoints)||File.Num()!=16+3*N+12*int32(Header[3]))return false;
+  Elevation.SetNumUninitialized(N);SurfaceMask.SetNumUninitialized(N);Path.SetNumUninitialized(int32(Header[3]));
+  FMemory::Memcpy(Elevation.GetData(),File.GetData()+16,N*2);
+  FMemory::Memcpy(SurfaceMask.GetData(),File.GetData()+16+2*N,N);
+  FMemory::Memcpy(Path.GetData(),File.GetData()+16+3*N,Path.Num()*12);
+  for(const rb::tour::Point& P:Path)if(!rb::tour::inside(P.x,P.y)||!(rb::absr(P.yaw)<=3.142f))return false;
+  rb::tour::grid=Elevation.GetData();rb::tour::roadMask=SurfaceMask.GetData();
+  rb::tour::route=Path.GetData();rb::tour::count=Path.Num();rb::tour::unit=float(Header[2])/12800.f;
+  return true;
+ }
+ ~FRidgeTerrainData(){
+  if(rb::tour::grid==Elevation.GetData()){
+   rb::tour::grid=nullptr;rb::tour::roadMask=nullptr;rb::tour::route=nullptr;rb::tour::count=0;
+  }
+ }
+};
+
+namespace TrailRuntime
+{
+ FVector Unit(rb::Vec V){return FVector(V.x,V.y,V.z);}
+ FVector WorldPos(rb::Vec V){return 100.0*Unit(V);}
+ using Palette=TArray<TObjectPtr<UMaterialInterface>>;
+ struct Section
+ {
+  TArray<FVector> Points,Normals;
+  TArray<FVector2D> UV;
+  TArray<FProcMeshTangent> Tangents;
+  TArray<FColor> Colors;
+  TArray<int32> Indices;
+ };
+ struct Batch
+ {
+  Section Set[rb::FinishCount];
+  void emit(rb::Vec A,rb::Vec B,rb::Vec C,rb::Vec N,unsigned Color,int Surface,int Corner)
+  {
+   Section& S=Set[Surface];
+   const int32 First=S.Points.Num();
+   S.Indices.Add(First);S.Indices.Add(First+2);S.Indices.Add(First+1);
+   const FLinearColor Source=FLinearColor::FromSRGBColor(FColor(uint8(Color>>16),uint8(Color>>8),uint8(Color)));
+   const FVector Normal=Unit(N);
+   const bool IsFlat=rb::absr(N.z)>.57f || Surface==rb::Dirt || Surface==rb::Sludge || Surface==rb::Rut || Surface==rb::Gravel || Surface==rb::Moss;
+   const FVector U=IsFlat || rb::absr(N.x)<=rb::absr(N.y)?FVector::ForwardVector:FVector::RightVector;
+   const FVector V=IsFlat?FVector::RightVector:-FVector::UpVector;
+   const FVector T=(U-Normal*FVector::DotProduct(U,Normal)).GetSafeNormal();
+   const bool bFlip=FVector::DotProduct(FVector::CrossProduct(Normal,T),V)<0.;
+   const rb::Vec Points[3]={A,B,C};
+   for(rb::Vec P:Points){
+    const rb::Vec ST=rb::coords(P,N,Surface,Corner++);
+    S.Points.Add(WorldPos(P));S.Normals.Add(Normal);
+    S.Tangents.Emplace(T,bFlip);S.UV.Emplace(ST.x,ST.y);
+    FLinearColor Tone=Source;
+    if(Surface>=rb::Dirt && Surface<=rb::Sludge){
+     Tone=FLinearColor::White*.69f+Source*.31f;
+     if(!rb::tour::grid && (Surface==rb::Sludge||Surface==rb::Dirt||Surface==rb::Gravel)){
+      const float Track=rb::absr(rb::nearRoad(P.x,P.y)-.91f);
+      Tone*=.60f+.40f*rb::clampr((Track-.16f)*3.6f,0.f,1.f);
+     }
+    }
+    Tone.A=Surface==rb::Rubber?1.f:rb::clampr(1.65f-P.z*1.23f,0.f,1.f);
+    // Environment alpha carries water saturation, independent of the chassis masks.
+    if(Surface==rb::Dirt || Surface==rb::Gravel || Surface==rb::Sludge || Surface==rb::Moss){
+     const float Soil=rb::mud(P.x,P.y);
+     const float Swale=rb::Region==3?rb::clampr((5.45f-P.z)*.64f,0.f,1.f):0.f;
+     const float Film=rb::Region==0?.18f:rb::Region==3?.24f:.03f;
+     const float Breakup=.081f*rb::sinr(P.x*.63f+P.y*.27f)+.094f*rb::sinr(P.y*.75f-P.x*.19f);
+     Tone.A=rb::clampr(Film+Breakup+Swale+Soil*.84f,0.f,1.f);
+    }
+    S.Colors.Add(Tone.ToFColor(false));
+   }
+  }
+  void Apply(UProceduralMeshComponent* Component,const Palette& Materials)
+  {
+   Component->ClearAllMeshSections();
+   int32 Index=0;
+   for(int32 I=0;I<rb::FinishCount;++I){
+    Section& S=Set[I];
+    if(S.Points.IsEmpty())continue;
+    Component->CreateMeshSection(Index,S.Points,S.Indices,S.Normals,S.UV,S.Colors,S.Tangents,false);
+    Component->SetMaterial(Index,Materials[I]);++Index;
+   }
+  }
+ };
+ // A component per rigid body; the wheel rotates locally, the caliper only steers.
+ struct S5Upload
+ {
+  const TArray<TObjectPtr<UProceduralMeshComponent>>& Rig;
+  const TArray<TObjectPtr<UMaterialInstanceDynamic>>& Materials;
+  Section S;
+  TArray<FVector2D> Mask,Empty;
+  int32 Part=0,Layer=0;
+  S5Upload(const TArray<TObjectPtr<UProceduralMeshComponent>>& InRig,
+           const TArray<TObjectPtr<UMaterialInstanceDynamic>>& InMaterials):Rig(InRig),Materials(InMaterials){}
+  void start(unsigned InPart,unsigned InLayer,unsigned Count,unsigned Indices){
+   Part=int32(InPart);Layer=int32(InLayer);
+   S.Points.Reset(Count);S.Normals.Reset(Count);S.Tangents.Reset(Count);
+   S.UV.Reset(Count);Mask.Reset(Count);S.Indices.Reset(Indices);
+  }
+  void push(const rb::S5Vertex& V){
+   FVector N=Unit(V.n);
+   FVector Direction=FMath::Abs(N.Z)>.96 ? FVector::ForwardVector:FVector::UpVector;
+   S.Points.Add(WorldPos(V.p));S.Normals.Add(N);
+   S.Tangents.Emplace(FVector::CrossProduct(Direction,N).GetSafeNormal(),false);
+   S.UV.Emplace(V.u,V.v);Mask.Emplace(V.maskU,V.maskV);
+  }
+  void index(unsigned Id){S.Indices.Add(int32(Id));}
+  void finish(){
+   Rig[Part]->CreateMeshSection(Layer,S.Points,S.Indices,S.Normals,S.UV,Mask,Empty,Empty,S.Colors,S.Tangents,false);
+   Rig[Part]->SetMaterial(Layer,Materials[Layer]);
+  }
+ };
+ FString SlotName(int32 Index,int32 Number){
+  if(rb::tour::grid)return FString::Printf(TEXT("RB_Tour_%s_%d_%d_%c"),TrailFleet::Name(),rb::Region,Index,(Number%2==0)?'A':'B');
+  if(rb::Region)return FString::Printf(TEXT("RB14_%s_%d_%d_%c"),TrailFleet::Name(),rb::Region,Index,(Number%2==0)?'A':'B');
+  if(rb::Selected)return FString::Printf(TEXT("RB_Fleet_%s_%d_%c"),TrailFleet::Name(),Index,(Number%2==0)?'A':'B');
+  return FString::Printf(TEXT("RB_S5_Blackpine_v2_%d_%c"),Index,(Number%2==0)?'A':'B');
+ }
+ bool Read(const FString& Key,rb::Record& Data)
+ {
+  if(!UGameplayStatics::DoesSaveGameExist(Key,0))return false;
+  auto* Entry=Cast<UTrailSlot>(UGameplayStatics::LoadGameFromSlot(Key,0));
+  if(!Entry || Entry->Bytes.Num()!=int32(sizeof(Data)))return false;
+  FMemory::Memcpy(&Data,Entry->Bytes.GetData(),sizeof(Data));
+  return Data.ok();
+ }
+}
+ATrailGameMode::ATrailGameMode()
+{
+ DefaultPawnClass=ATrailRig::StaticClass();
+ HUDClass=ATrailHUD::StaticClass();
+}
+AActor* ATrailGameMode::ChoosePlayerStart_Implementation(AController* Player)
+{
+ if(AActor* Spot=Super::ChoosePlayerStart_Implementation(Player))return Spot;
+ return GetWorld()->SpawnActor<APlayerStart>(FVector(0,0,300),FRotator::ZeroRotator);
+}
+ATrailRig::ATrailRig()
+{
+ PrimaryActorTick.bCanEverTick=true;
+ SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Frame")));
+ Follow=CreateDefaultSubobject<UCameraComponent>(TEXT("Chase"));
+ Follow->SetupAttachment(GetRootComponent());
+ Follow->FieldOfView=73;
+ Follow->PostProcessSettings.bOverride_VignetteIntensity=true;
+ Follow->PostProcessSettings.VignetteIntensity=.28f;
+ Follow->PostProcessSettings.bOverride_BloomIntensity=true;
+ Follow->PostProcessSettings.BloomIntensity=.31f;
+ Follow->PostProcessSettings.bOverride_AutoExposureBias=true;
+ Follow->PostProcessSettings.AutoExposureBias=.35f;
+ Follow->bUsePawnControlRotation=false;
+ bUseControllerRotationYaw=false;
+ bFindCameraComponentWhenViewTarget=true;
+}
+UProceduralMeshComponent* ATrailRig::NewMesh()
+{
+ UProceduralMeshComponent* C=NewObject<UProceduralMeshComponent>(this);
+ C->SetupAttachment(GetRootComponent());
+ C->SetAbsolute(true,true,true);
+ C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ C->SetCanEverAffectNavigation(false);
+ C->RegisterComponent();
+ if(Paint)C->SetMaterial(0,Paint);
+ return C;
+}
+void ATrailRig::Scene()
+{
+ UWorld* W=GetWorld();
+ Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridgebound/M_Trail.M_Trail"));
+ bMissingPaint=!Paint;
+ if(!Paint)Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/EngineDebugMaterials/VertexColorViewMode_ColorOnly.VertexColorViewMode_ColorOnly"));
+ const TCHAR* Labels[]={TEXT("Plain"),TEXT("Dirt"),TEXT("Moss"),TEXT("Wood"),TEXT("Granite"),TEXT("Deck"),TEXT("Gravel"),TEXT("Sludge"),TEXT("Needles"),TEXT("Stream"),TEXT("Lacquer"),TEXT("Windshield"),TEXT("AlloyMetal"),TEXT("Rubber"),TEXT("HeadLamp"),TEXT("TailLamp"),TEXT("Rut")};
+ static_assert(UE_ARRAY_COUNT(Labels)==rb::FinishCount);
+ for(int32 I=0;I<rb::FinishCount;++I){
+  const FString Path=FString::Printf(TEXT("/Game/Ridgebound/Look06/M_RB_%s.M_RB_%s"),Labels[I],Labels[I]);
+  auto* Base=LoadObject<UMaterialInterface>(nullptr,*Path);
+  if(I==rb::Dirt || I==rb::Moss){
+   const FString Regional=FString::Printf(TEXT("/Game/Ridgebound/Habitat06_%02d/M_RB_%s.M_RB_%s"),rb::Region,Labels[I],Labels[I]);
+   if(auto* Surface=LoadObject<UMaterialInterface>(nullptr,*Regional))Base=Surface;
+  }
+  if(!Base)bMissingPaint=true;
+
+  Palette.Add(Base?Base:Paint.Get());
+ }
+ if(ADirectionalLight* Sun=W->SpawnActor<ADirectionalLight>(FVector::ZeroVector,FRotator(rb::Region==3?-23.f:rb::Region==1?-37.f:-31.f,141.f,0.f))){
+  auto* Light=CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
+  Light->SetMobility(EComponentMobility::Movable);
+  Light->SetIntensity(rb::Region==2?19.f:rb::Region==3?8.5f:13.5f);
+  Light->SetLightColor(rb::Region==1?FLinearColor(.97f,.96f,1.f):rb::Region==3?FLinearColor(1.f,.932f,.83f):FLinearColor(1.f,.847f,.691f));
+  Light->SetAtmosphereSunLight(true);
+  Light->SetLightSourceAngle(rb::Region==3?2.45f:rb::Region==1?1.8f:.92f);
+ }
+ W->SpawnActor<ASkyAtmosphere>();
+ if(AExponentialHeightFog* Haze=W->SpawnActor<AExponentialHeightFog>()){
+  Haze->GetComponent()->SetMobility(EComponentMobility::Movable);
+  Haze->GetComponent()->SetFogDensity(rb::Region==1?.087f:rb::Region==2?.023f:rb::Region==3?.072f:.045f);
+  Haze->GetComponent()->SetStartDistance(1150.f);
+  Haze->GetComponent()->SetVolumetricFog(true);
+  Haze->GetComponent()->SetFogInscatteringColor(rb::Region==2?FLinearColor(.74f,.57f,.39f):rb::Region==3?FLinearColor(.50f,.57f,.52f):FLinearColor(.45f,.58f,.66f));
+ }
+ if(!Exploration)for(int32 K=-1;K<=12;K++){
+  TrailRuntime::Batch Chunk;rb::Builder<TrailRuntime::Batch> G{Chunk};
+  G.landscape(K);
+  UProceduralMeshComponent* C=NewMesh();Chunk.Apply(C,Palette);
+ }
+ for(int32 I=0;I<17;++I)Parts.Add(NewMesh());
+ for(const TCHAR* Kind:{TEXT("Body"),TEXT("Glass"),TEXT("Lens"),TEXT("Rear"),TEXT("Front")}){
+  FString Name=TrailFleet::MaterialPath(Kind);
+  auto* Base=LoadObject<UMaterialInterface>(nullptr,*Name);
+  if(!Base)bMissingPaint=true;
+  DirtMaterials.Add(UMaterialInstanceDynamic::Create(Base?Base:Paint.Get(),this));
+ }
+ TArray<uint8> File;
+ const FString Filename=FPaths::Combine(FPaths::ProjectContentDir(),TrailFleet::MeshPath());
+ if(FFileHelper::LoadFileToArray(File,*Filename)){
+  rb::S5Stream Stream{File.GetData(),unsigned(File.Num())};
+  rb::S5Verify Verify;
+  TrailRuntime::S5Upload Upload(Parts,DirtMaterials);
+  bS5Loaded=Stream.read(Verify)&&Stream.read(Upload);
+ }
+ if(!bS5Loaded){
+  UE_LOG(LogTemp,Error,TEXT("Fleet geometry missing or invalid. Extract the entire package."));
+  bMissingPaint=true;
+ }
+ // Three strapped cases in the luggage area. Keep the existing 350 kg delivery.
+ {
+  TrailRuntime::Batch Cargo;rb::Builder<TrailRuntime::Batch> G{Cargo};
+  for(int32 I=-1;I<=1;I++){
+   const float Y=I*.43f;
+   G.box(-1.65f,Y,1.31f,.62f,.405f,.23f,0x575840);
+   G.box(-1.65f,Y,1.428f,.64f,.414f,.025f,0x858779);
+   G.box(-1.65f,Y,1.321f,.65f,.044f,.252f,0xce7120);
+  }
+  Cargo.Apply(Parts[16],Palette);
+ }
+ Lines=NewMesh();
+ Lines->SetCastShadow(false);
+ for(int32 I=0;I<2;I++){
+  USpotLightComponent* Beam=NewObject<USpotLightComponent>(this);
+  Beam->SetupAttachment(Parts[0]);
+  Beam->SetMobility(EComponentMobility::Movable);
+  Beam->SetRelativeLocation(FVector(100.f*rb::FleetSpecs[rb::Selected].nose,I?60:-60,94));
+  Beam->SetRelativeRotation(FRotator(-6,I?4:-4,0));
+  Beam->SetLightColor(FLinearColor(1.f,.80f,.56f));
+  Beam->SetIntensity(26000.f);
+  Beam->SetAttenuationRadius(4700.f);
+  Beam->SetInnerConeAngle(15.f);Beam->SetOuterConeAngle(28.f);
+  Beam->SetCastShadows(false);Beam->RegisterComponent();
+  Headlights.Add(Beam);
+ }
+ if(ASkyLight* Sky=W->SpawnActor<ASkyLight>()){
+  Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+  Sky->GetLightComponent()->SetIntensity(rb::Region==1?1.29f:rb::Region==3?1.57f:1.35f);
+  Sky->GetLightComponent()->RecaptureSky();
+ }
+}
+void ATrailRig::StreamWorld(float X,float Y)
+{
+ const int32 Key=FMath::FloorToInt((X+1536.f)/128.f)+40*FMath::FloorToInt((Y+2048.f)/128.f);
+ if(Key==LastTile)return;
+ LastTile=Key;
+ TArray<int32> Required;
+ for(int32 J=-2;J<=2;++J)for(int32 I=-2;I<=2;++I){
+  if(FMath::Abs(I)+FMath::Abs(J)<=3)Required.Add(Key+40*J+I);
+ }
+ for(int32 K=0;K<TileIDs.Num();++K)if(!Required.Contains(TileIDs[K]))TileIDs[K]=-1;
+ for(int32 ID:Required){
+  if(TileIDs.Contains(ID))continue;
+  int32 SlotID=TileIDs.IndexOfByKey(-1);
+  if(SlotID==INDEX_NONE){SlotID=TileIDs.Add(ID);Tiles.Add(NewMesh());}
+  TileIDs[SlotID]=ID;
+  TrailRuntime::Batch Data;
+  rb::Builder<TrailRuntime::Batch> Builder{Data};
+  Builder.sector(ID);
+  Data.Apply(Tiles[SlotID].Get(),Palette);
+ }
+}
+void ATrailRig::Refresh()
+{
+ const auto& S=Drive->s;
+ if(Exploration)StreamWorld(S.x,S.y);
+ for(auto& M:DirtMaterials)if(M){
+  M->SetScalarParameterValue(TEXT("Mud"),S.grime);
+  M->SetScalarParameterValue(TEXT("Wet"),S.wetness);
+  M->SetScalarParameterValue(TEXT("Dust"),S.dust);
+ }
+ const bool bLamps=Headlights[0]->IsVisible();
+ if(DirtMaterials[3])DirtMaterials[3]->SetScalarParameterValue(TEXT("Power"),(bLamps?.55f:0.f)+S.stopLight*4.5f);
+ if(DirtMaterials[4])DirtMaterials[4]->SetScalarParameterValue(TEXT("Power"),bLamps?3.f:0.f);
+ const FVector Location=TrailRuntime::WorldPos({S.x,S.y,S.z});
+ const FQuat Body=FRotator(S.pitch/rb::deg,S.yaw/rb::deg,-S.roll/rb::deg).Quaternion();
+ SetActorLocation(Location);
+ Parts[0]->SetWorldLocationAndRotation(Location,Body);
+ for(int32 I=0;I<4;I++){
+  const FVector Center=Location+Body.RotateVector(TrailRuntime::WorldPos({rb::axisX(I),rb::axisY(I),S.wheelZ[I]}));
+  const FQuat Carrier=Body*FQuat(FVector::UpVector,rb::wheelSteer(S,I));
+  Parts[I+1]->SetWorldLocationAndRotation(Center,Carrier*FQuat(FVector::RightVector,S.rotation[I]));
+  Parts[I+5]->SetWorldLocationAndRotation(Center,Carrier);
+ }
+ Parts[16]->SetWorldLocationAndRotation(Location,Body);
+ Parts[16]->SetVisibility(S.stage==1&&!rb::articulated());
+ if(rb::Selected==10) Parts[16]->SetWorldLocation(Location+Body.RotateVector(FVector(0,0,-34.7)));
+ if(rb::articulated()){
+  const rb::Pose T=rb::semitrailer(S);
+  const FQuat Swing=FRotator(T.pitch/rb::deg,T.yaw/rb::deg,-T.roll/rb::deg).Quaternion();
+  Parts[9]->SetWorldLocationAndRotation(TrailRuntime::WorldPos(T.point),Swing);
+  for(int32 J=0;J<6;++J){
+   Parts[10+J]->SetWorldLocationAndRotation(TrailRuntime::WorldPos(rb::trailerHub(T,J)),Swing*FQuat(FVector::RightVector,S.rotation[2+J%2]));
+  }
+ }
+ if(Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
+  TrailRuntime::Batch Cable;rb::Builder<TrailRuntime::Batch> G{Cable};
+  G.dynamic(*Drive);Cable.Apply(Lines,Palette);Rebuild=0;
+ }
+ const FVector Eye=TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+.24f*Distance+(rb::articulated()?3.25f:0.f)));
+ const FVector Aim=GetActorLocation()+FVector((rb::articulated()?-350:75)*rb::cosr(S.yaw),(rb::articulated()?-350:75)*rb::sinr(S.yaw),rb::articulated()?178:119);
+ Follow->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
+}
+void ATrailRig::BeginPlay()
+{
+ Super::BeginPlay();
+ int32 FleetIndex=0;
+ FParse::Value(FCommandLine::Get(),TEXT("Fleet="),FleetIndex);
+ rb::selectVehicle(FleetIndex);
+ int32 MapIndex=0;
+ FParse::Value(FCommandLine::Get(),TEXT("TerrainID="),MapIndex);
+ rb::setRegion(MapIndex);
+ if(FParse::Param(FCommandLine::Get(),TEXT("Explore"))){
+  Exploration=new FRidgeTerrainData();
+  if(!Exploration->Open(rb::Region)){
+   delete Exploration;Exploration=nullptr;
+   UE_LOG(LogTemp,Error,TEXT("Ridgebound terrain data unavailable. Starting delivery instead."));
+  }
+ }
+ Drive=new rb::Drive();Drive->begin();
+ int32 Recent=1;
+ GConfig->GetInt(*TrailFleet::Settings(),TEXT("Slot"),Recent,GGameUserSettingsIni);
+ Scene();Load(FMath::Clamp(Recent,1,5),true);Refresh();
+}
+void ATrailRig::Status(const FString& Value){Message=Value;MessageSeconds=3;}
+bool ATrailRig::Load(int32 Index,bool bInitialize)
+{
+ using namespace TrailRuntime;
+ if(bWriting){Status(TEXT("Saving..."));return false;}
+ rb::Record A,B;
+ const bool HasA=Read(SlotName(Index,0),A),HasB=Read(SlotName(Index,1),B);
+ if(!HasA && !HasB && !bInitialize){Status(TEXT("No valid save in this slot"));return false;}
+ Slot=Index;
+ if(HasA || HasB){
+  const rb::Record& Best=(HasA && (!HasB || A.serial>B.serial))?A:B;
+  Drive->begin();Drive->restore(Best.data);Generation=int32(Best.serial);
+  Status(TEXT("Trail restored  /  Brake on"));
+ }else{
+  Drive->begin();Generation=0;Status(Exploration?TEXT("Free exploration  /  Perimeter"):TEXT("Delivery  /  Sawmill"));
+ }
+ bExercise=false;SaveClock=0;Accum=0;Rebuild=1;
+ return true;
+}
+void ATrailRig::Save(bool bFinal)
+{
+ if(!Drive || bExercise)return;
+ if(bWriting && !bFinal){bQueued=true;return;}
+ if(!rb::validState(Drive->s)){Status(TEXT("Invalid state  /  Save kept"));return;}
+ rb::Record R;
+ // If exiting with a write pending, close into the opposite generation.
+ const int32 Next=Generation+(bWriting?2:1);
+ R.capture(*Drive,unsigned(Next));
+ auto* Data=CastChecked<UTrailSlot>(UGameplayStatics::CreateSaveGameObject(UTrailSlot::StaticClass()));
+ Data->Bytes.SetNumUninitialized(int32(sizeof(R)));FMemory::Memcpy(Data->Bytes.GetData(),&R,sizeof(R));
+ const FString Key=TrailRuntime::SlotName(Slot,Next);
+ Drive->saveDue=false;SaveClock=0;
+ if(bFinal){
+  if(!UGameplayStatics::SaveGameToSlot(Data,Key,0))UE_LOG(LogTemp,Error,TEXT("Blackpine: failed closing %s"),*Key);
+  return;
+ }
+ Pending=Data;bWriting=true;
+ FAsyncSaveGameToSlotDelegate OnWrite;
+ OnWrite.BindUObject(this,&ATrailRig::Written);
+ UGameplayStatics::AsyncSaveGameToSlot(Pending,Key,0,OnWrite);
+}
+void ATrailRig::Written(const FString& Name,int32 UserIndex,bool bSuccess)
+{
+ bWriting=false;Pending=nullptr;
+ if(!Drive)return;
+ rb::Record File;
+ if(bSuccess && TrailRuntime::Read(Name,File) && File.serial==unsigned(Generation+1)){
+  Generation++;Status(TEXT("Saved and verified"));
+ }else Status(TEXT("Write failed  /  Previous save retained"));
+ if(bQueued){bQueued=false;Save();}
+}
+void ATrailRig::SwitchSlot()
+{
+ if(bWriting){Status(TEXT("Saving..."));return;}
+ if(!bExercise){
+  Save(true);rb::Record Check;
+  if(!TrailRuntime::Read(TrailRuntime::SlotName(Slot,Generation+1),Check) || Check.serial!=unsigned(Generation+1)){
+   Status(TEXT("Cannot switch  /  Save failed"));return;
+  }
+ }
+ if(Load(Slot%5+1,true)){
+  GConfig->SetInt(*TrailFleet::Settings(),TEXT("Slot"),Slot,GGameUserSettingsIni);
+  GConfig->Flush(false,GGameUserSettingsIni);
+ }
+}
+void ATrailRig::ReadControls(APlayerController* P,float Seconds)
+{
+ auto Held=[P](FKey K){return P->IsInputKeyDown(K);};
+ auto Tap=[P](FKey K){return P->WasInputKeyJustPressed(K);};
+ auto Axis=[P](FKey K){return P->GetInputAnalogKeyState(K);};
+ if(Tap(EKeys::P)||Tap(EKeys::Gamepad_Special_Right))bStopped=!bStopped;
+ if(!Held(EKeys::BackSpace))ResetHeld=0;
+ if(bStopped && !bExercise && !bWriting && Held(EKeys::BackSpace) && ResetHeld<2){
+  ResetHeld+=Seconds;
+  Status(FString::Printf(TEXT("Hold to restart this slot   %d%%"),FMath::Min(100,int32(ResetHeld*50))));
+  if(ResetHeld>=2){Drive->begin();Rebuild=1;Save();Status(TEXT("New journey"));}
+ }
+ if(Tap(EKeys::F5))Save();
+ if(Tap(EKeys::F9))Load(Slot,false);
+ if(Tap(EKeys::F6))SwitchSlot();
+ if(!Exploration && Tap(EKeys::F8) && !bWriting){
+  if(bExercise)Load(Slot,true);
+  else {Save();bExercise=true;Drive->act(rb::Drill);}
+ }
+ if(bStopped || !bS5Loaded)return;
+ if(Tap(EKeys::E)||Tap(EKeys::Gamepad_FaceButton_Bottom))Drive->act(rb::Interact);
+ if(Tap(EKeys::F)||Tap(EKeys::Gamepad_FaceButton_Left))Drive->act(rb::Hook);
+ if(Tap(EKeys::C)||Tap(EKeys::Gamepad_DPad_Right))Drive->act(rb::NextAnchor);
+ if(Tap(EKeys::L)||Tap(EKeys::Gamepad_FaceButton_Top))Drive->act(rb::LowGear);
+ if(Tap(EKeys::H)||Tap(EKeys::Gamepad_DPad_Down))Drive->act(rb::Handbrake);
+ if(Tap(EKeys::N))Drive->act(rb::Neutral);
+ if(Tap(EKeys::R)||Tap(EKeys::Gamepad_DPad_Up))Drive->act(rb::Recover);
+ if(Tap(EKeys::B)||Tap(EKeys::Gamepad_DPad_Left)){
+  for(auto& Lamp:Headlights)Lamp->SetVisibility(!Lamp->IsVisible());
+ }
+ if(Tap(EKeys::V)||Tap(EKeys::Gamepad_RightThumbstick))Distance=Distance<8?9.8f:6.45f;
+ float DX=0,DY=0;P->GetInputMouseDelta(DX,DY);
+ const float Stick=Axis(EKeys::Gamepad_RightX);
+ if(Held(EKeys::RightMouseButton)||FMath::Abs(Stick)>.15f)Orbit=rb::wrap(Orbit+DX*.006f+Stick*Seconds*2);
+ else Orbit=rb::approach(Orbit,0,Seconds*1.8f);
+ const float Gas=(Held(EKeys::W)||Held(EKeys::Up)?1.f:0.f)-(Held(EKeys::S)||Held(EKeys::Down)?1.f:0.f)
+    +Axis(EKeys::Gamepad_RightTriggerAxis)-Axis(EKeys::Gamepad_LeftTriggerAxis);
+ const float Wheel=Axis(EKeys::Gamepad_LeftX);
+ const float Steering=(Held(EKeys::D)||Held(EKeys::Right)?1.f:0.f)-(Held(EKeys::A)||Held(EKeys::Left)?1.f:0.f)
+    +(FMath::Abs(Wheel)>.14f?Wheel:0.f);
+ const float Brake=Held(EKeys::SpaceBar)||Held(EKeys::Gamepad_FaceButton_Right)?1.f:0.f;
+ const float Reel=Held(EKeys::Q)||Held(EKeys::Gamepad_RightShoulder)?1.f:
+    (Held(EKeys::Z)||Held(EKeys::Gamepad_LeftShoulder)?-1.f:0.f);
+ Accum+=Seconds;
+ while(Accum>=rb::dt){Drive->step(rb::clampr(Gas,-1,1),Steering,Brake,Reel);Accum-=rb::dt;}
+}
+void ATrailRig::Tick(float DeltaSeconds)
+{
+ Super::Tick(DeltaSeconds);
+ if(!Drive)return;
+ const float Seconds=FMath::Min(DeltaSeconds,.125f);
+ MessageSeconds-=Seconds;
+ if(auto* PC=Cast<APlayerController>(GetController()))ReadControls(PC,Seconds);
+ if(!bStopped){Rebuild+=Seconds;SaveClock+=Seconds;}
+ if(!bStopped || Rebuild>=1)Refresh();
+ if(!bExercise && (Drive->saveDue || SaveClock>=25.f)){
+  Drive->saveDue=false;SaveClock=0;Save();
+ }
+}
+void ATrailRig::EndPlay(const EEndPlayReason::Type Reason)
+{
+ if(Reason==EEndPlayReason::Quit || Reason==EEndPlayReason::EndPlayInEditor || Reason==EEndPlayReason::LevelTransition)Save(true);
+ delete Drive;Drive=nullptr;
+ delete Exploration;Exploration=nullptr;
+ Super::EndPlay(Reason);
+}

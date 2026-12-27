@@ -1,0 +1,85 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/SaveGame.h"
+#include "Trail.generated.h"
+
+class UCameraComponent;
+class UProceduralMeshComponent;
+class UMaterialInterface;
+class UMaterialInstanceDynamic;
+class USpotLightComponent;
+namespace rb { struct Drive; }
+struct FRidgeTerrainData;
+
+// The test wallet is independent of profiles and preview time in the menu.
+UCLASS()
+class UTrailSlot : public USaveGame
+{
+ GENERATED_BODY()
+public:
+ UPROPERTY(SaveGame) TArray<uint8> Bytes;
+};
+
+UCLASS()
+class ATrailGameMode : public AGameModeBase
+{
+ GENERATED_BODY()
+public:
+ ATrailGameMode();
+ virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
+};
+
+UCLASS()
+class ATrailRig : public APawn
+{
+ GENERATED_BODY()
+public:
+ ATrailRig();
+ virtual void BeginPlay() override;
+ virtual void Tick(float DeltaSeconds) override;
+ virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+ rb::Drive* Drive=nullptr;
+ bool bExercise=false, bStopped=false, bMissingPaint=false;
+ int32 Slot=1;
+ FString Message;
+ float MessageSeconds=0;
+private:
+ UPROPERTY() TObjectPtr<UCameraComponent> Follow;
+ UPROPERTY() TObjectPtr<UMaterialInterface> Paint;
+ UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> Palette;
+ UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> DirtMaterials;
+ UPROPERTY() TArray<TObjectPtr<USpotLightComponent>> Headlights;
+ bool bS5Loaded=false;
+ UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Parts;
+ UPROPERTY() TObjectPtr<UProceduralMeshComponent> Lines;
+ UPROPERTY() TObjectPtr<UTrailSlot> Pending;
+ bool bWriting=false,bQueued=false;
+ int32 Generation=0;
+ float Accum=0, SaveClock=0, Orbit=0, Distance=6.45f, Rebuild=1, ResetHeld=0;
+ FRidgeTerrainData* Exploration=nullptr;
+ UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Tiles;
+ TArray<int32> TileIDs;
+ int32 LastTile=-1;
+ void StreamWorld(float X,float Y);
+ void Scene();
+ UProceduralMeshComponent* NewMesh();
+ void Refresh();
+ void ReadControls(APlayerController* P,float DeltaSeconds);
+ void Status(const FString& Value);
+ void Save(bool bFinal=false);
+ void Written(const FString& Name,int32 UserIndex,bool bSuccess);
+ bool Load(int32 Index,bool bInitialize);
+ void SwitchSlot();
+};
+
+UCLASS()
+class ATrailHUD : public AHUD
+{
+ GENERATED_BODY()
+public:
+ virtual void DrawHUD() override;
+};

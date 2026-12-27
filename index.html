@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ridgebound  /  أسطول الرحلات</title><link rel="icon" href="Ridgebound_Final/assets/ui/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111614;color:#f6f4e8;font:16px/1.45 "Segoe UI",Tahoma,sans-serif;--sand:#efb273;--edge:#ffffff26}body>div{max-width:1760px;margin:auto;padding:0 4.1vw 24px}
+header,.line,.brand,nav,footer,section{display:flex;align-items:center;gap:16px}header,.line,footer{justify-content:space-between}header{height:clamp(60px,9vh,99px);margin-bottom:2.4vh;border-bottom:1px solid var(--edge)}.brand{font:900 18px Arial;letter-spacing:3px}.brand img{height:34px;width:40px}small,footer,header>a{color:#b3bdb7;font-size:14px}header b{color:#859489;font-size:12px;letter-spacing:2px}a,button{color:inherit;font:inherit;border:0;background:none;text-decoration:none;cursor:pointer;transition:.18s}button:hover,a:hover{color:var(--sand)}:focus-visible{outline:2px solid #f2b572;outline-offset:3px}
+main{display:grid;grid-template-columns:.92fr 2.11fr;gap:3vw;align-items:center;min-height:54vh}article{padding:1vh 0}aside{position:relative;background:#303537;overflow:hidden}aside img{display:block;width:100%;aspect-ratio:5/3;object-fit:contain}aside>span{position:absolute;top:4%;left:3%;font:600 11px Consolas,monospace;color:#eef1e6;letter-spacing:2px}nav{position:absolute;right:2%;top:3%;gap:0;background:#111714c9}nav button{padding:6px 15px;font-size:14px}nav [aria-pressed=true]{background:#e1e1cf;color:#121815}
+h1{font:italic 900 clamp(32px,3.64vw,72px)/1 Arial;margin:12px 0 17px;letter-spacing:-.05em;text-transform:uppercase;text-align:right}strong{color:var(--sand)}h1 strong{font-weight:inherit}.line{font-weight:bold;color:var(--sand)}.line span{font:bold 13px Consolas,monospace;letter-spacing:.13em;color:#aab6a9}p{color:#c8d1c8;margin:0 0 1.8vh;line-height:1.68;min-height:3.36em}dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:1.6vh 0 2.7vh}dl div{border-top:1px solid var(--edge);padding-top:6px}dt{color:#aeb9b0;font-size:14px}dd{margin:0;direction:ltr;text-align:right;font:bold clamp(20px,1.7vw,32px) Arial}dd small{font:bold 12px Arial;letter-spacing:1px;color:#9daa9e}
+section{gap:8px}section a{padding:13px 8px;background:#2a332e;flex:1;text-align:center;font-weight:700}section a:first-child{background:#f0ab64;color:#181c17;flex:1.45}section a:first-child:hover{background:#ffc995}
+#rail{display:grid;grid-template-columns:repeat(7,1fr);gap:1vw;margin:3vh auto 1.8vh;direction:ltr}#rail button{border-bottom:3px solid #3b463e;text-align:left;padding:0;background:#1d2421}#rail [aria-current=true]{border-color:var(--sand);color:var(--sand);background:#343931}#rail img{width:100%;display:block;aspect-ratio:2.09;object-fit:cover;object-position:50% 71%;opacity:.72}#rail button:is([aria-current=true],:hover) img{opacity:1}#rail b{display:block;font:700 clamp(12px,1.08vw,18px) Arial;padding:11px 8px}#rail i{font:12px Consolas,monospace;color:#b3bdb7;margin-right:8px}footer div{display:flex;gap:20px}footer a{border-bottom:1px solid #667568}footer{flex-wrap:wrap}
+@media(max-width:920px){main{grid-template-columns:1fr}aside{grid-row:1}.brand{font-size:14px}.brand b,footer span,aside>span{display:none}#rail{grid-template-columns:repeat(3,1fr)}dl{grid-template-columns:repeat(4,1fr);gap:7px}p{min-height:0}nav button{padding:4px 11px}dd{font-size:18px}dt{font-size:12px}dd small{font-size:10px}#rail i{display:none}}
+.maps{display:flex;gap:4px;margin:14px 0 8px}.maps button{flex:1;padding:7px 1px;border:1px solid #3c4843;background:#1c2420;font-size:14px}.maps small{display:block;margin-top:3px;letter-spacing:1px;font:11px Consolas,monospace;color:#b8c2bb}.maps [aria-pressed=true]{color:#f5be7f;border-color:#e2a863;background:#35291e}#rail{margin-top:1.8vh;gap:9px}#rail b{padding:6px 9px}#rail img{aspect-ratio:2.17}article{padding:0}dl{margin-bottom:10px}main{min-height:0}header{height:64px;margin-bottom:16px}aside img{object-fit:cover}#rail button{min-width:0}#rail [aria-current=true]{box-shadow:inset 0 0 0 1px var(--sand)}
+@media(min-width:921px) and (max-height:900px){body>div{padding:0 3vw 8px}header{height:52px;margin-bottom:10px}header img{height:25px}main{grid-template-columns:1.04fr 2.04fr;gap:2.4vw}p{font-size:14px;margin:6px 0}h1{margin:8px 0;font-size:clamp(27px,3.1vw,51px)}dl{display:flex;gap:10px;justify-content:space-between;margin:8px 0}dd{font-size:18px}dt{font-size:12px}dd small{font-size:10px}#rail img{aspect-ratio:2.43;object-position:50% 68%}#rail b{font-size:13px}#rail{margin:10px 0}aside img{max-height:53vh;object-fit:contain}.maps{margin:12px 0 9px}.maps button{padding:6px 0}}
+@media(max-width:920px){#rail{grid-template-columns:repeat(3,minmax(0,1fr))}#rail b{font-size:12px;padding:5px 3px}#rail img{aspect-ratio:1.78}section a{font-size:14px}}
+</style></head><body><div>
+<header><nav style="position:static;background:none;gap:18px"><a id="worlds" style="color:#b5cdaf">تضاريس 3D</a><a id="atlas" style="color:#efb273">أطلس المسارات ↗</a><a href="Ridgebound_UE/Play/menu.html">القائمة الأصلية</a></nav><div dir="ltr" class="brand"><img src="Ridgebound_Final/assets/ui/mark.svg" alt="">RIDGEBOUND <b> / &nbsp; EXPEDITION</b></div></header>
+<main><article><div class="line"><b id="role"></b><span dir="ltr" id="serial"></span></div><h1 dir="ltr" id="model"></h1><p id="caption"></p><dl id="specs"></dl>
+<div class="maps" aria-label="منطقة القيادة"><button>بلاكباين<small>FOREST</small></button><button>وايتفول<small>SNOW</small></button><button>ريد ميسا<small>DESERT</small></button><button>تايد ووتر<small>DELTA</small></button></div>
+<section><a id="drive">قيادة في بلاكباين</a><a id="orbit">فحص 360°</a></section></article>
+<aside><img id="hero" alt=""><span dir="ltr" id="shot"></span><nav><button>المقدمة</button><button>الخلفية</button><button>الطين</button></nav></aside></main>
+<div id="rail"></div><footer><div dir="ltr"><a id="blend" download>↓ BLEND</a><a id="fbx" download>↓ FBX</a><small id="poly"></small></div><span>← → &nbsp; تغيير المركبة &nbsp; · &nbsp; 1 — 3 &nbsp; تغيير اللقطة</span></footer>
+</div>
+<script src="Ridgebound_UE/Play/fleet.js"></script><script>
+const el=id=>document.getElementById(id), tabs=[...document.querySelectorAll('aside nav button')];
+const roles=['عبور الممرات','استطلاع الغابات','القوافل البعيدة','النقل السريع','الإنقاذ الشتوي','نقل الأجهزة','رحلات فاخرة','عبور الكثبان','استكشاف جبلي','دروب صخرية','بيك أب غمارة واحدة','نقل المعدات','صهريج طرق وعرة','نقل الركام'];
+const notes=['خط سقف مقوّس وكتف بارز فوق العجلات الخلفية. جرّبها على المنحدر مع الحمولة ثم قارنها بالطرازات الخمسة.','أخفّ مركبة في المجموعة وأقصرها بين المحورين. مصابيح دائرية في المقدمة وشرائط عمودية غائرة في الخلف.','قاعدة عجلات طويلة ومقصورة بثلاثة صفوف. يمتدّ الكروم على جانبي الهيكل الأزرق حتى الزجاج الخلفي العريض.','ينحدر السقف باتجاه الجناح الخلفي. فتحات جانبية وجنوط ملتوية وأربعة مخارج للعادم تميّز النسخة الرياضية.','حواف بارزة حول العجلات وحاجز أمامي مع شريط إضاءة. يحمل الإطار الخلفي زوجين من الزلاجات.','زجاج جانبي ضيّق وخط حماية على الأبواب. يحمل السقف صندوقين للمعدات فوق عوارض معدنية.','دهان لؤلؤي وسقف أسود وجنوط بخمسة عشر شعاعًا. أقراص الإضاءة المزدوجة محاطة بحواف معدنية مصقولة.','غطاء عريض وواجهة بعارضات أفقية عميقة. مصابيح ثلاثية وجوانب مرتفعة فوق الإطار الخلفي.','مدخل هواء مرتفع وحامل أمتعة، مع درع أمامي ورفارف عريضة فوق عجلات برونزية.','مفصلات خارجية وونش في الصدام واحتياطي مثبت على باب خلفي قصير. أصغر قاعدة عجلات في المجموعة.','مقصورة بمقعدين وصندوق مفتوح بخطافات ربط وأرضية مضلعة حول بطانات العجل.','كابينة فوق المحرك ومنصة خشبية بمرابط ومنحدرين، مع ثلاثة محاور تابعة للمقطورة.','غطاء محرك طويل وعادمان رأسيان. صهريج بيضوي بأحزمة فولاذية وسلّم وصول وفتحات علوية.','كابينة مرتفعة ومنخفضة المقاومة للهواء، وحوض مائل الجوانب محمّل بالصخور على مقطورة ثلاثية المحاور.'];
+const initial=Number(new URLSearchParams(location.search).get('car')??8);
+let active=fleet[initial]?initial:8,view=0;
+const base=i=>'Vehicles/'+fleet[i].folder+'/', photo=(i,v)=>base(i)+'Studio/'+(i?['Front','Rear','Mud']:['01_Clean','02_TailClean','03_TailMud'])[v]+'.png';
+function show(j){
+ view=j;el('hero').src=photo(active,j);el('hero').alt=fleet[active].name+' • '+tabs[j].textContent;
+ el('shot').textContent=['01 / FRONT','02 / REAR','03 / MUD'][j];
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',j===i))
+}
+const regions=[...document.querySelectorAll('.maps button')];
+let area=[0,1,2,3][Number(new URLSearchParams(location.search).get('map'))]||0;
+function selectArea(m){
+ area=m;regions.forEach((b,i)=>b.setAttribute('aria-pressed',m===i));
+ el('drive').href='Ridgebound_UE/Play/index.html?car='+active+'&map='+area;
+ el('worlds').href='Worlds.html?car='+active+'&map='+area;
+ el('atlas').href='Atlas.html?car='+active+'&map='+area;
+ el('drive').textContent='قيادة في '+['بلاكباين','وايتفول','ريد ميسا','تايد ووتر'][area];
+}
+regions.forEach((b,i)=>b.onclick=()=>selectArea(i));
+function choose(i){
+ active=(i+fleet.length)%fleet.length;let a=fleet[active];
+ const [name,code]=a.name.split(' ');el('model').innerHTML=name+' <strong>'+code+'</strong>';
+ el('role').textContent=roles[active];el('caption').textContent=notes[active];el('serial').textContent=String(active+1).padStart(2,'0')+' / 14  ·  '+(a.heavy?'4×4 + 3 AXLES':'4×4');
+ el('specs').innerHTML=[['القوة',a.hp,'HP'],['العزم',a.torque,'N·m'],['الكتلة',a.mass,'kg'],['قاعدة العجلات',a.wb.toFixed(2),'m']].map(([k,v,d])=>'<div><dt>'+k+'</dt><dd>'+v+' <small>'+d+'</small></dd></div>').join('');
+ selectArea(area);el('orbit').href=base(active)+'ORBIT.html';
+ el('fbx').href=base(active)+'Game/SK_'+a.model+'.fbx';el('blend').href=base(active)+a.model+'.blend';
+ el('poly').textContent=a.tri.toLocaleString('en')+' TRI';
+ cards.forEach((b,i)=>b.setAttribute('aria-current',i===active));show(view);
+}
+const cards=fleet.map((c,i)=>{const b=document.createElement('button');b.innerHTML='<img alt="" src="'+photo(i,0)+'"><b><i>'+String(i+1).padStart(2,'0')+'</i>'+c.name+'</b>';el('rail').append(b);b.onclick=()=>choose(i);return b});
+tabs.forEach((b,i)=>b.onclick=()=>show(i));choose(active);
+onkeydown=e=>{if(e.altKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(active+(e.key==='ArrowLeft'?-1:1));cards[active].focus({preventScroll:true})}else if(/^[1-3]$/.test(e.key))show(+e.key-1)};
+</script></body></html>

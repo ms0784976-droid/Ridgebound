@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound • Blackpine</title>
+<link rel="icon" href="../../Ridgebound_Final/assets/ui/mark.svg">
+<link rel="stylesheet" href="trail.css">
+<script src="../Worlds/Habitat/Biomes.js"></script><script src="fleet.js"></script><script>
+const requested=Number(new URLSearchParams(location.search).get('car'));
+const fleetID=Number.isInteger(requested)&&fleet[requested]?requested:0;
+const currentCar=fleet[fleetID];
+const regionID=[0,1,2,3][Number(new URLSearchParams(location.search).get('map'))]||0;
+const freeRide=new URLSearchParams(location.search).get('explore')==='1';
+if(freeRide){
+ const pack=['Blackpine','Whitefall','RedMesa','Tidewater'][regionID];
+ document.write('<script src="../Worlds/'+pack+'/Traverse.js"><\/script>');
+}
+const regionName=['BLACKPINE','WHITEFALL','RED MESA','TIDEWATER'][regionID];
+if(new URLSearchParams(location.search).get('quality')==='4k'){
+ document.write('<script src="../Worlds/Habitat/Detail.js"><\/script>');
+ const areaFile=['Blackpine','Whitefall','RedMesa','Tidewater'][regionID];
+ document.write('<script src="../Worlds/'+areaFile+'/Surface.js"><\/script>');
+}
+document.write('<script src="../../Vehicles/'+currentCar.folder+'/Review/mesh.js"><\/script>');
+</script><script defer src="engine.js"></script><script defer src="surfaces.js"></script><script defer src="render.js"></script><script defer src="trail.js"></script>
+</head><body>
+<canvas id="view"></canvas>
+<div id="shade"></div>
+<main id="hud">
+ <section id="task">
+  <header dir="ltr"><img src="../../Ridgebound_Final/assets/ui/mark.svg" alt=""> BLACKPINE <small>01 / 04</small></header>
+  <strong id="objective"></strong>
+  <div id="dist"><span id="left"></span><span id="gates"></span></div>
+  <div class="track"><i id="progress"></i></div>
+ </section>
+ <div id="top"><div class="tag" dir="ltr"><span id="vehicleName"></span> <em>4×4</em></div>
+  <div id="profile"></div>
+  <button id="pauseKey" title="Pause">Ⅱ</button>
+ </div>
+ <div id="notices"><span id="alert"></span><span id="save"></span></div>
+ <div id="compass"><canvas width="324" height="324" id="map"></canvas><div id="terrain"></div></div>
+ <div id="action"><button id="call"></button><span id="hint"></span></div>
+ <section id="dash" dir="ltr">
+  <div id="speed"><b id="kph"></b><div>KM/H<br><em id="gear"></em></div><span id="range"></span></div>
+  <div id="tach"><i></i></div>
+  <div id="status"><span id="rpm"></span><span id="load"></span></div>
+  <div id="cable"></div>
+ </section>
+ <footer id="shortcuts"></footer>
+</main>
+<div id="pause" hidden><div id="dialog">
+ <img class="logo" src="../../Ridgebound_Final/assets/ui/ridgebound.svg" alt="Ridgebound">
+ <h1 id="title"></h1>
+ <div id="buttons"></div>
+ <div id="keys"></div>
+ <p id="statusLine"></p>
+</div></div>
+<div id="loading">RIDGEBOUND &nbsp; / &nbsp; BLACKPINE</div>
+</body></html>
