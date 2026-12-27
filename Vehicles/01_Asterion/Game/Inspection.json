@@ -1,0 +1,110 @@
+{
+  "max_displacement_m_at_60deg": {
+    "root": 0,
+    "Wheel_FL": 0.41100023719045625,
+    "Wheel_FR": 0.41100023719045625,
+    "Wheel_RL": 0.41100018464780147,
+    "Wheel_RR": 0.41100018464780147,
+    "Brake_FL": 0,
+    "Brake_FR": 0,
+    "Brake_RL": 0,
+    "Brake_RR": 0
+  },
+  "Blender": "4.5.17 LTS",
+  "max_pose_error_m": 0.0,
+  "dimensions_m": [
+    5.035078525543213,
+    2.313542604446411,
+    1.8890846967697144
+  ],
+  "bones_m": {
+    "root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Wheel_FL": [
+      1.4749999046325684,
+      0.8450000882148743,
+      0.41100001335144043
+    ],
+    "Wheel_FR": [
+      1.4750001430511475,
+      -0.8449998497962952,
+      0.41100001335144043
+    ],
+    "Wheel_RL": [
+      -1.4750001430511475,
+      0.8449998497962952,
+      0.41100001335144043
+    ],
+    "Wheel_RR": [
+      -1.4749999046325684,
+      -0.8450000882148743,
+      0.41100001335144043
+    ],
+    "Brake_FL": [
+      1.4749999046325684,
+      0.8450000882148743,
+      0.41100001335144043
+    ],
+    "Brake_FR": [
+      1.4750001430511475,
+      -0.8449998497962952,
+      0.41100001335144043
+    ],
+    "Brake_RL": [
+      -1.4750001430511475,
+      0.8449998497962952,
+      0.41100001335144043
+    ],
+    "Brake_RR": [
+      -1.4749999046325684,
+      -0.8450000882148743,
+      0.41100001335144043
+    ]
+  },
+  "triangles": 287152,
+  "UV": [
+    "Finish",
+    "Weathering"
+  ],
+  "overlapping_triangles_pairs": {
+    "Wheel_FL 0deg +-0.105m": 0,
+    "Wheel_FL 0deg +0m": 0,
+    "Wheel_FL 0deg +0.08m": 0,
+    "Wheel_FL 14deg +-0.105m": 0,
+    "Wheel_FL 14deg +0m": 0,
+    "Wheel_FL 14deg +0.08m": 0,
+    "Wheel_FL -14deg +-0.105m": 0,
+    "Wheel_FL -14deg +0m": 0,
+    "Wheel_FL -14deg +0.08m": 0,
+    "Wheel_FL 28deg +-0.105m": 0,
+    "Wheel_FL 28deg +0m": 0,
+    "Wheel_FL 28deg +0.08m": 0,
+    "Wheel_FL -28deg +-0.105m": 0,
+    "Wheel_FL -28deg +0m": 0,
+    "Wheel_FL -28deg +0.08m": 0,
+    "Wheel_FR 0deg +-0.105m": 0,
+    "Wheel_FR 0deg +0m": 0,
+    "Wheel_FR 0deg +0.08m": 0,
+    "Wheel_FR 14deg +-0.105m": 0,
+    "Wheel_FR 14deg +0m": 0,
+    "Wheel_FR 14deg +0.08m": 0,
+    "Wheel_FR -14deg +-0.105m": 0,
+    "Wheel_FR -14deg +0m": 0,
+    "Wheel_FR -14deg +0.08m": 0,
+    "Wheel_FR 28deg +-0.105m": 0,
+    "Wheel_FR 28deg +0m": 0,
+    "Wheel_FR 28deg +0.08m": 0,
+    "Wheel_FR -28deg +-0.105m": 0,
+    "Wheel_FR -28deg +0m": 0,
+    "Wheel_FR -28deg +0.08m": 0,
+    "Wheel_RL 0deg +-0.105m": 0,
+    "Wheel_RL 0deg +0m": 0,
+    "Wheel_RL 0deg +0.08m": 0,
+    "Wheel_RR 0deg +-0.105m": 0,
+    "Wheel_RR 0deg +0m": 0,
+    "Wheel_RR 0deg +0.08m": 0
+  }
+}
