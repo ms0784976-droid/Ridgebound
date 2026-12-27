@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "name": "Whitefall",
+  "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n40w107/USGS_13_n40w107.tif",
+  "pbr": "snow_02",
+  "scale": [
+    100,
+    100,
+    300
+  ],
+  "first_vertex_cm": [
+    -141600,
+    -201600,
+    0
+  ],
+  "size": 4033,
+  "min_m": 1.24,
+  "max_m": 685.24,
+  "strip_error_cm": 1.1768,
+  "ring_m": 9273,
+  "design_grade_pct": 12.94,
+  "candidates": 18937
+}
