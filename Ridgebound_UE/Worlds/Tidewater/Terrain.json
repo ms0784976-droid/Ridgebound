@@ -1,0 +1,23 @@
+{
+  "id": 3,
+  "name": "Tidewater",
+  "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n49w123/USGS_13_n49w123.tif",
+  "pbr": "brown_mud_03",
+  "scale": [
+    100,
+    100,
+    12
+  ],
+  "first_vertex_cm": [
+    -141600,
+    -201600,
+    0
+  ],
+  "size": 4033,
+  "min_m": -0.5,
+  "max_m": 16.85,
+  "strip_error_cm": 0.0472,
+  "ring_m": 10252,
+  "design_grade_pct": 1.24,
+  "candidates": 38845
+}
