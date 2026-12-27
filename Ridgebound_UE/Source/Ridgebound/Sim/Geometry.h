@@ -142,8 +142,8 @@ template<class Sink> struct Builder {
    }
   }
  }
- void landscape(int chunk){
-  MakeForest(*this,chunk);
+ void landscape(int chunk,bool includeLand=true){
+  MakeForest(*this,chunk,includeLand);
   for(int i=0;i<AnchorCount;++i){
    const Vec p=hookPoint(i);
    if(int(p.x/100)!=chunk)continue;
@@ -153,7 +153,7 @@ template<class Sink> struct Builder {
    rod(p.x,p.y-.32f,p.z+.51f,p.x,p.y+.32f,p.z+.51f,.09f,0x2b3331);
   }
  }
- void dynamic(const Drive& sim){
+ void dynamic(const Drive& sim,bool fineSpray=false){
   const auto& s=sim.s;
   // The saved delivery receipt is also the source of truth for camp stock.
   if(s.stage==2){
@@ -189,7 +189,12 @@ template<class Sink> struct Builder {
     float side=j%2?1.f:-1.f;
     float width=.007f+.026f*pine::unit(pine::hash(seed+2u));
     Vec p=Vec{s.x,s.y,s.z}+rotate({(axisX(j%4))-age*(s.speed+1.f),side*(1.f+age*2.f*pine::unit(seed)),.13f+age*(1.1f+power*2.4f*pine::unit(seed))-4.905f*age*age},s.yaw,0,0);
-    if(p.z>ground(p.x,p.y))cone(p.x,p.y,p.z,width,width*.25f,width*2.4f,river?0xbfcac9:0x4b3422,4);
+    if(fineSpray && river){
+       const float radius=width*.35f;
+       if(p.z>4.f && water(p.x,p.y)>0.f){
+        cone(p.x,p.y,p.z,radius,radius*.65f,radius*1.5f,0x98b7af,4);
+       }
+      }else if(p.z>ground(p.x,p.y))cone(p.x,p.y,p.z,width,width*.25f,width*2.4f,river?0xbfcac9:0x4b3422,4);
    }
    layer=-1;
   }

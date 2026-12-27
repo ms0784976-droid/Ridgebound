@@ -1,6 +1,6 @@
 // Standalone probe of the same delivery triangles used by Trail.cpp.
 // Compare identical XY positions before and after a candidate edge refinement.
-#include "Forest.h"
+#include "LandDetail.h"
 #include <algorithm>
 #include <cstdio>
 #include <random>
@@ -22,17 +22,8 @@ struct Trial {
     float error[1000]={};
     void visit(Vec a,Vec b,Vec c,const Points& pts,int depth=0){
         Vec corners[]={a,b,c};
-        int split=-1;
-        float longest=0;
         Vec mid{};
-        if(tolerance>0 && depth<22)for(int i=0;i<3;i++){
-            Vec p=corners[i],q=corners[(i+1)%3],m=(p+q)*.5f;
-            float z=rb::ground(m.x,m.y);
-            float length=(p.x-q.x)*(p.x-q.x)+(p.y-q.y)*(p.y-q.y);
-            if(length>longest && length>.0001f && (length>16 || rb::absr(z-m.z)>tolerance)){
-                split=i; longest=length; mid={m.x,m.y,z};
-            }
-        }
+        int split=tolerance>0 && depth<22 ? rb::detail::splitEdge(a,b,c,mid,tolerance,true):-1;
         if(split>=0){
             Vec p=corners[split],q=corners[(split+1)%3],r=corners[(split+2)%3];
             Points l,h;

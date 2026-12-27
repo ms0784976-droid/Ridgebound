@@ -50,6 +50,7 @@ public:
 private:
  UPROPERTY() TObjectPtr<UCameraComponent> Follow;
  UPROPERTY() TObjectPtr<UMaterialInterface> Paint;
+ UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FordMaterial;
  UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> Palette;
  UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> DirtMaterials;
  UPROPERTY() TArray<TObjectPtr<USpotLightComponent>> Headlights;
@@ -65,6 +66,11 @@ private:
  TArray<int32> TileIDs;
  int32 LastTile=-1;
  void StreamWorld(float X,float Y);
+ UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> LandStrips;
+ int32 LandCenter=-10000;
+ void UpdateLand(float X);
+ int32 ReviewIndex=-1,ReviewFrame=0;
+ void ReviewFrameTick();
  void Scene();
  UProceduralMeshComponent* NewMesh();
  void Refresh();

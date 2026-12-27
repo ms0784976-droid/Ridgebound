@@ -8,6 +8,9 @@
 void ATrailHUD::DrawHUD()
 {
  Super::DrawHUD();
+#if WITH_EDITOR
+ if(FParse::Param(FCommandLine::Get(),TEXT("HabitatReview")))return;
+#endif
  ATrailRig* Rig=PlayerOwner ? Cast<ATrailRig>(PlayerOwner->GetPawn()) : nullptr;
  if(!Rig || !Rig->Drive || !Canvas)return;
  const auto& D=*Rig->Drive;

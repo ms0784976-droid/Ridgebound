@@ -45,6 +45,9 @@ for i,name in enumerate(['Blackpine','Whitefall','RedMesa','Tidewater']):
     paths+=list((u/'Worlds/Habitat').glob('*.jpg'))+list((u/'SurfaceSource').glob('*.jpg'))
     paths+=[u/'Worlds/Habitat'/n for n in ['Botany.png','Flow_N.png']]
     paths+=list((u/'Evidence/Habitat/UHD').glob(f'M{i}-*.png'))
+    paths+=list((u/'Evidence/Habitat2').glob(f'*/M{i}-*.png'))
+    if i==0:
+        paths+=list((u/'Evidence/Habitat2').glob('Compare.png'))
     meta['imageDimensions']={}
     for path in sorted(paths):
         with Image.open(path) as image:

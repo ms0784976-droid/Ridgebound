@@ -1,4 +1,6 @@
 #include "Trail.h"
+#include "UnrealClient.h"
+#include "Sim/LandDetail.h"
 #include "FleetAssets.h"
 #include "Sim/Geometry.h"
 #include "Sim/Snapshot.h"
@@ -60,6 +62,10 @@ struct FRidgeTerrainData
 
 namespace TrailRuntime
 {
+ bool BlackpineDetail(){
+  static const bool Baseline=FParse::Param(FCommandLine::Get(),TEXT("HabitatBaseline"));
+  return rb::Region==0 && !rb::tour::grid && !Baseline;
+ }
  FVector Unit(rb::Vec V){return FVector(V.x,V.y,V.z);}
  FVector WorldPos(rb::Vec V){return 100.0*Unit(V);}
  using Palette=TArray<TObjectPtr<UMaterialInterface>>;
@@ -76,6 +82,15 @@ namespace TrailRuntime
   Section Set[rb::FinishCount];
   void emit(rb::Vec A,rb::Vec B,rb::Vec C,rb::Vec N,unsigned Color,int Surface,int Corner)
   {
+   if(Surface==rb::Stream && BlackpineDetail() && A.z==4 && B.z==4 && C.z==4 &&
+      ((A-B).length()>1.2f || (B-C).length()>1.2f || (A-C).length()>1.2f)){
+    const rb::Vec AB=(A+B)*.5f,BC=(B+C)*.5f,CA=(C+A)*.5f;
+    emit(A,AB,CA,N,Color,Surface,Corner);
+    emit(AB,B,BC,N,Color,Surface,Corner);
+    emit(CA,BC,C,N,Color,Surface,Corner);
+    emit(AB,BC,CA,N,Color,Surface,Corner);
+    return;
+   }
    Section& S=Set[Surface];
    const int32 First=S.Points.Num();
    S.Indices.Add(First);S.Indices.Add(First+2);S.Indices.Add(First+1);
@@ -94,6 +109,13 @@ namespace TrailRuntime
     FLinearColor Tone=Source;
     if(Surface>=rb::Dirt && Surface<=rb::Sludge){
      Tone=FLinearColor::White*.69f+Source*.31f;
+     if(BlackpineDetail()){
+      if(Surface==rb::Moss){
+       const float Cover=.5f+.25f*rb::sinr(P.x*.16f+P.y*.27f)+.25f*rb::sinr(P.x*.41f-P.y*.18f);
+       const float Amount=Cover*rb::clampr((N.z-.52f)*2.5f,0.f,1.f);
+       Tone*=FLinearColor(.31f-.18f*Amount,.31f+.10f*Amount,.205f-.12f*Amount);
+      }else if(Surface==rb::Dirt || Surface==rb::Gravel)Tone*=FLinearColor(.69f,.54f,.41f);
+     }
      if(!rb::tour::grid && (Surface==rb::Sludge||Surface==rb::Dirt||Surface==rb::Gravel)){
       const float Track=rb::absr(rb::nearRoad(P.x,P.y)-.91f);
       Tone*=.60f+.40f*rb::clampr((Track-.16f)*3.6f,0.f,1.f);
@@ -108,10 +130,12 @@ namespace TrailRuntime
      const float Breakup=.081f*rb::sinr(P.x*.63f+P.y*.27f)+.094f*rb::sinr(P.y*.75f-P.x*.19f);
      Tone.A=rb::clampr(Film+Breakup+Swale+Soil*.84f,0.f,1.f);
     }
+    if(Surface==rb::Stream && BlackpineDetail() && P.z==4)
+     Tone.A=rb::clampr(4.5f-rb::ground(P.x,P.y),0.f,1.f);
     S.Colors.Add(Tone.ToFColor(false));
    }
   }
-  void Apply(UProceduralMeshComponent* Component,const Palette& Materials)
+  void Apply(UProceduralMeshComponent* Component,const Palette& Materials,UMaterialInterface* Spray=nullptr)
   {
    Component->ClearAllMeshSections();
    int32 Index=0;
@@ -119,7 +143,7 @@ namespace TrailRuntime
     Section& S=Set[I];
     if(S.Points.IsEmpty())continue;
     Component->CreateMeshSection(Index,S.Points,S.Indices,S.Normals,S.UV,S.Colors,S.Tangents,false);
-    Component->SetMaterial(Index,Materials[I]);++Index;
+    Component->SetMaterial(Index,Spray && I==rb::Stream?Spray:Materials[I].Get());++Index;
    }
   }
  };
@@ -219,6 +243,13 @@ void ATrailRig::Scene()
    const FString Regional=FString::Printf(TEXT("/Game/Ridgebound/Habitat06_%02d/M_RB_%s.M_RB_%s"),rb::Region,Labels[I],Labels[I]);
    if(auto* Surface=LoadObject<UMaterialInterface>(nullptr,*Regional))Base=Surface;
   }
+  if(I==rb::Stream && TrailRuntime::BlackpineDetail()){
+   const TCHAR* FordPath=TEXT("/Game/Ridgebound/Habitat2/Blackpine/M_Ford.M_Ford");
+   if(auto* Ford=LoadObject<UMaterialInterface>(nullptr,FordPath,nullptr,LOAD_NoWarn)){
+    FordMaterial=UMaterialInstanceDynamic::Create(Ford,this);
+    if(FordMaterial)Base=FordMaterial;
+   }
+  }
   if(!Base)bMissingPaint=true;
 
   Palette.Add(Base?Base:Paint.Get());
@@ -228,6 +259,12 @@ void ATrailRig::Scene()
   Light->SetMobility(EComponentMobility::Movable);
   Light->SetIntensity(rb::Region==2?19.f:rb::Region==3?8.5f:13.5f);
   Light->SetLightColor(rb::Region==1?FLinearColor(.97f,.96f,1.f):rb::Region==3?FLinearColor(1.f,.932f,.83f):FLinearColor(1.f,.847f,.691f));
+  if(TrailRuntime::BlackpineDetail()){
+   Sun->SetActorRotation(FRotator(-18.f,161.f,0.f));
+   Light->SetIntensity(7.6f);
+   Light->SetVolumetricScatteringIntensity(1.65f);
+   Follow->PostProcessSettings.AutoExposureBias=-.45f;
+  }
   Light->SetAtmosphereSunLight(true);
   Light->SetLightSourceAngle(rb::Region==3?2.45f:rb::Region==1?1.8f:.92f);
  }
@@ -235,13 +272,17 @@ void ATrailRig::Scene()
  if(AExponentialHeightFog* Haze=W->SpawnActor<AExponentialHeightFog>()){
   Haze->GetComponent()->SetMobility(EComponentMobility::Movable);
   Haze->GetComponent()->SetFogDensity(rb::Region==1?.087f:rb::Region==2?.023f:rb::Region==3?.072f:.045f);
+  if(TrailRuntime::BlackpineDetail()){
+   Haze->GetComponent()->SetFogDensity(.063f);
+   Haze->GetComponent()->SetFogHeightFalloff(.34f);
+  }
   Haze->GetComponent()->SetStartDistance(1150.f);
   Haze->GetComponent()->SetVolumetricFog(true);
   Haze->GetComponent()->SetFogInscatteringColor(rb::Region==2?FLinearColor(.74f,.57f,.39f):rb::Region==3?FLinearColor(.50f,.57f,.52f):FLinearColor(.45f,.58f,.66f));
  }
  if(!Exploration)for(int32 K=-1;K<=12;K++){
   TrailRuntime::Batch Chunk;rb::Builder<TrailRuntime::Batch> G{Chunk};
-  G.landscape(K);
+  G.landscape(K,!TrailRuntime::BlackpineDetail());
   UProceduralMeshComponent* C=NewMesh();Chunk.Apply(C,Palette);
  }
  for(int32 I=0;I<17;++I)Parts.Add(NewMesh());
@@ -316,10 +357,32 @@ void ATrailRig::StreamWorld(float X,float Y)
   Data.Apply(Tiles[SlotID].Get(),Palette);
  }
 }
+void ATrailRig::UpdateLand(float X)
+{
+ constexpr int32 Width=rb::detail::Width;
+ constexpr int32 Radius=rb::detail::Radius;
+ const int32 Center=FMath::FloorToInt(X/Width);
+ if(Center==LandCenter)return;
+ for(int32 Id=-100/Width;Id<1300/Width;Id++){
+  const bool Close=FMath::Abs(Id-Center)<=Radius;
+  const int32 Index=Id+100/Width;
+  if(!LandStrips.IsValidIndex(Index))LandStrips.Add(NewMesh());
+  else if(Close==(FMath::Abs(Id-LandCenter)<=Radius))continue;
+  TrailRuntime::Batch SectionData;
+  rb::Builder<TrailRuntime::Batch> Builder{SectionData};
+  rb::detail::Surface<decltype(Builder)> Strip{Builder,Close,Id};
+  const int32 ChunkIndex=FMath::FloorToInt(float(Id*Width)/100.f);
+  rb::pine::land(Strip,ChunkIndex,Id*Width-ChunkIndex*100,Width);
+  SectionData.Apply(LandStrips[Index],Palette);
+ }
+ LandCenter=Center;
+}
+
 void ATrailRig::Refresh()
 {
  const auto& S=Drive->s;
  if(Exploration)StreamWorld(S.x,S.y);
+ else if(TrailRuntime::BlackpineDetail())UpdateLand(S.x);
  for(auto& M:DirtMaterials)if(M){
   M->SetScalarParameterValue(TEXT("Mud"),S.grime);
   M->SetScalarParameterValue(TEXT("Wet"),S.wetness);
@@ -334,6 +397,13 @@ void ATrailRig::Refresh()
  Parts[0]->SetWorldLocationAndRotation(Location,Body);
  for(int32 I=0;I<4;I++){
   const FVector Center=Location+Body.RotateVector(TrailRuntime::WorldPos({rb::axisX(I),rb::axisY(I),S.wheelZ[I]}));
+  if(FordMaterial){
+   static const FName Hubs[]={TEXT("Hub0"),TEXT("Hub1"),TEXT("Hub2"),TEXT("Hub3")};
+   const float HubX=float(Center.X*.01),HubY=float(Center.Y*.01);
+   const float Submerged=FMath::Clamp(rb::water(HubX,HubY)*7.f,0.f,1.f);
+   FordMaterial->SetVectorParameterValue(Hubs[I],FLinearColor(HubX,HubY,Submerged));
+   if(I==0)FordMaterial->SetScalarParameterValue(TEXT("DrivePower"),FMath::Min(1.f,FMath::Abs(S.speed)*.16f+S.slip*.45f));
+  }
   const FQuat Carrier=Body*FQuat(FVector::UpVector,rb::wheelSteer(S,I));
   Parts[I+1]->SetWorldLocationAndRotation(Center,Carrier*FQuat(FVector::RightVector,S.rotation[I]));
   Parts[I+5]->SetWorldLocationAndRotation(Center,Carrier);
@@ -351,7 +421,9 @@ void ATrailRig::Refresh()
  }
  if(Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
   TrailRuntime::Batch Cable;rb::Builder<TrailRuntime::Batch> G{Cable};
-  G.dynamic(*Drive);Cable.Apply(Lines,Palette);Rebuild=0;
+  G.dynamic(*Drive,TrailRuntime::BlackpineDetail());
+  Cable.Apply(Lines,Palette,TrailRuntime::BlackpineDetail()?Paint.Get():nullptr);
+  Rebuild=0;
  }
  const FVector Eye=TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+.24f*Distance+(rb::articulated()?3.25f:0.f)));
  const FVector Aim=GetActorLocation()+FVector((rb::articulated()?-350:75)*rb::cosr(S.yaw),(rb::articulated()?-350:75)*rb::sinr(S.yaw),rb::articulated()?178:119);
@@ -376,7 +448,15 @@ void ATrailRig::BeginPlay()
  Drive=new rb::Drive();Drive->begin();
  int32 Recent=1;
  GConfig->GetInt(*TrailFleet::Settings(),TEXT("Slot"),Recent,GGameUserSettingsIni);
- Scene();Load(FMath::Clamp(Recent,1,5),true);Refresh();
+ Scene();
+#if WITH_EDITOR
+ if(!Exploration && FleetIndex==8 && FParse::Param(FCommandLine::Get(),TEXT("HabitatReview"))){
+  ReviewIndex=0;
+  Drive->act(rb::Interact);
+  return;
+ }
+#endif
+ Load(FMath::Clamp(Recent,1,5),true);Refresh();
 }
 void ATrailRig::Status(const FString& Value){Message=Value;MessageSeconds=3;}
 bool ATrailRig::Load(int32 Index,bool bInitialize)
@@ -489,9 +569,54 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  Accum+=Seconds;
  while(Accum>=rb::dt){Drive->step(rb::clampr(Gas,-1,1),Steering,Brake,Reel);Accum-=rb::dt;}
 }
+// Replay the driving inputs in Tests/scenery.py in an isolated, unsaved session.
+void ATrailRig::ReviewFrameTick()
+{
+ static constexpr int Stops[4][3]={{192,472,495},{230,458,0},{208,464,0},{134,472,0}};
+ if(ReviewIndex>=3 || !Stops[rb::Region][ReviewIndex]){
+  FPlatformMisc::RequestExit(false);return;
+ }
+ const int Stop=Stops[rb::Region][ReviewIndex];
+ const auto& S=Drive->s;
+ if(ReviewFrame==0){
+  for(int I=0;I<18000 && S.x<Stop;I++){
+   const float Look=FMath::Max(6.f,S.speed*.83f+3.f);
+   const float Angle=2.7f*(FMath::Atan2(rb::road(S.x+Look)-S.y,Look)-S.yaw);
+   const float Pace=S.x>305?9.f:13.f;
+   const float Gas=FMath::Clamp((Pace-S.speed)*.55f,0.f,1.f);
+   const float Brake=S.speed>Pace+1?1.f:0.f;
+   for(int J=0;J<6;J++)Drive->step(Gas,FMath::Clamp(Angle,-1.f,1.f),Brake,0);
+  }
+  if(S.x<Stop){
+   UE_LOG(LogTemp,Error,TEXT("Habitat review stopped at %.3f"),S.x);
+   FPlatformMisc::RequestExit(false);return;
+  }
+  const float Delta=ReviewIndex==0?.125f:0.f;
+  for(int J=0;J<int(Delta*120);J++)Drive->step(0,0,0,0);
+  Rebuild=1;Refresh();
+  const float Intro=1.f-.125f*1.35f;
+  const float Blend=Intro*Intro*(3.f-2.f*Intro);
+  const float Yaw=S.yaw-Blend*.55f;
+  const float Range=6.45f-Blend*.9f;
+  const float X=S.x-Range*rb::cosr(Yaw),Y=S.y-Range*rb::sinr(Yaw);
+  const float Z=FMath::Max(S.z+1.34f+6.45f*.245f-Blend*1.52f,rb::ground(X,Y)+1.1f);
+  Follow->SetFieldOfView(2.f*FMath::Atan(.456f*16.f/9.f)/rb::deg);
+  Follow->SetWorldLocationAndRotation(FVector(X,Y,Z)*100.,FRotator(FMath::Atan2(S.z+1.17f-Z,Range+.72f)/rb::deg,Yaw/rb::deg,0));
+  UE_LOG(LogTemp,Display,TEXT("Habitat M%d-%d vehicle %.4f %.4f %.4f"),rb::Region,Stop,S.x,S.y,S.z);
+ }
+ if(++ReviewFrame==100){
+  const TCHAR* Folder=FParse::Param(FCommandLine::Get(),TEXT("HabitatBaseline"))?TEXT("Before"):TEXT("After");
+  const FString Output=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Habitat2"),Folder);
+  IFileManager::Get().MakeDirectory(*Output,true);
+  FScreenshotRequest::RequestScreenshot(Output/FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop),false,false);
+ }
+ if(ReviewFrame>110 && !FScreenshotRequest::IsScreenshotRequested()){ReviewFrame=0;ReviewIndex++;}
+}
+
 void ATrailRig::Tick(float DeltaSeconds)
 {
  Super::Tick(DeltaSeconds);
+ if(ReviewIndex>=0){ReviewFrameTick();return;}
  if(!Drive)return;
  const float Seconds=FMath::Min(DeltaSeconds,.125f);
  MessageSeconds-=Seconds;
@@ -504,7 +629,7 @@ void ATrailRig::Tick(float DeltaSeconds)
 }
 void ATrailRig::EndPlay(const EEndPlayReason::Type Reason)
 {
- if(Reason==EEndPlayReason::Quit || Reason==EEndPlayReason::EndPlayInEditor || Reason==EEndPlayReason::LevelTransition)Save(true);
+ if(Reason==EEndPlayReason::Quit || Reason==EEndPlayReason::EndPlayInEditor || Reason==EEndPlayReason::LevelTransition) {if(ReviewIndex<0)Save(true);}
  delete Drive;Drive=nullptr;
  delete Exploration;Exploration=nullptr;
  Super::EndPlay(Reason);

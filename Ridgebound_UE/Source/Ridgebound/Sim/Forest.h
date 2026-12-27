@@ -215,12 +215,22 @@ inline unsigned tint(float x,float y,unsigned seed) {
     if (v>17.f) return shade?0x435237:0x394b31;
     return shade?0x66723c:0x5f7039;
 }
-template<class G> inline void land(G& g,int chunk) {
+template<class G> inline void land(G& g,int chunk,int first=0,int count=100) {
     Row rows[2];
     const float start=100.f*chunk;
-    rows[0].make(start);
+    rows[first&1].make(start+float(first));
     unsigned seed=hash(static_cast<unsigned>(39+chunk));
-    for (int slice=0;slice<100;++slice) {
+    // A row pair emits nA+nB-2 triangles. Advance the tint seed
+    // over skipped pairs without evaluating their materials.
+    if(first){
+        Row prev;
+        for(int i=0;i<first;i++){
+            prev.make(start+float(i));
+            seed+=unsigned((i?2:1)*prev.n-2);
+        }
+        seed+=unsigned(rows[first&1].n);
+    }
+    for (int slice=first;slice<first+count;++slice) {
         const Row& a=rows[slice&1];
         Row& b=rows[1-(slice&1)];
         b.make(start+float(slice+1));
@@ -548,8 +558,8 @@ template<class G> inline void skyline(G& g,int chunk) {
     }
 }
 } // namespace pine
-template<class G> inline void MakeForest(G& g,int chunk) {
-    pine::land(g,chunk);
+template<class G> inline void MakeForest(G& g,int chunk,bool includeLand=true) {
+    if(includeLand)pine::land(g,chunk);
     for (int ix=10*chunk;ix<10*chunk+10;++ix) for(int iy=-10;iy<10;++iy) {
         pine::Stand s;
         if (pine::stand(ix,iy,s)) pine::timber(g,s);
