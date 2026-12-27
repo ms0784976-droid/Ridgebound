@@ -1,0 +1,144 @@
+{
+  "designWidth": 1920,
+  "designHeight": 1080,
+  "safeLeft": 116,
+  "screenTop": 84,
+  "mainLogo": {
+    "x": 113,
+    "y": 79,
+    "width": 551
+  },
+  "menuItem": {
+    "width": 515,
+    "height": 76,
+    "gap": 6,
+    "iconSize": 35,
+    "fontSize": 41,
+    "fontSizeAR": 33,
+    "iconPadding": 29,
+    "focusWidth": 528,
+    "focusHeight": 76
+  },
+  "palette": {
+    "accent": "#ed903c",
+    "highlight": "#ffb560",
+    "ink": "#101513",
+    "type": "#f6f3e9",
+    "subtle": "#b6bdbb",
+    "sand": "#dcc8a3",
+    "olive": "#52634c",
+    "surface": "#151b19"
+  },
+  "fonts": {
+    "heading": "Barlow Condensed Bold",
+    "body": "Inter",
+    "arabic": "Noto Sans Arabic"
+  },
+  "seconds": {
+    "screenIn": 0.46,
+    "itemFocus": 0.24,
+    "artCrossfade": 0.7
+  },
+  "defaults": {
+    "language": "en",
+    "units": "metric",
+    "resolution": 1,
+    "quality": 2,
+    "vsync": true,
+    "motion": true,
+    "master": 72,
+    "music": 48,
+    "effects": 64,
+    "muted": false,
+    "sensitivity": 48,
+    "controller": true,
+    "deadzone": 20,
+    "rumble": true,
+    "bindings": {
+      "up": "ArrowUp",
+      "down": "ArrowDown",
+      "left": "ArrowLeft",
+      "right": "ArrowRight",
+      "select": "Enter",
+      "back": "Escape",
+      "previous": "KeyQ",
+      "next": "KeyE"
+    },
+    "name": "DRIVER_01",
+    "vehicle": 0,
+    "scene": 0,
+    "lastRoom": null
+  },
+  "header": {
+    "top": 64,
+    "height": 125,
+    "marginBottom": 39,
+    "endAboveFooter": 151,
+    "steps": [
+      "convoy",
+      "maps",
+      "missions",
+      "briefing"
+    ]
+  },
+  "cardGrid": {
+    "columns": 3,
+    "gap": 28,
+    "cutCorner": 24,
+    "border": 2,
+    "focusBorder": 3,
+    "vehicleHeight": 545,
+    "regionHeight": 688
+  },
+  "split": {
+    "missionListRatio": 0.43,
+    "saveListRatio": 0.41,
+    "gutter": 43,
+    "missionRowHeight": 91,
+    "fileRowHeight": 138
+  },
+  "journey": {
+    "maxVehicles": 3,
+    "minVehicles": 1,
+    "slotCount": 5,
+    "autoSaveSeconds": 15,
+    "schema": 1,
+    "progressUnit": "percent"
+  },
+  "audio": {
+    "sampleRateHz": 44100,
+    "music": "MUS_Timber",
+    "loopSeconds": 96,
+    "ui": [
+      "UI_step",
+      "UI_confirm",
+      "UI_back",
+      "UI_tab",
+      "UI_vehicle",
+      "UI_ignite"
+    ]
+  },
+  "mainOrder": [
+    "newGame",
+    "load",
+    "multiplayer",
+    "garage",
+    "settings",
+    "credits",
+    "exit"
+  ],
+  "shortcuts": {
+    "saveNow": [
+      "F5",
+      "X"
+    ],
+    "returnHome": [
+      "Home",
+      "Y"
+    ],
+    "profile": [
+      "Tab",
+      "Y"
+    ]
+  }
+}

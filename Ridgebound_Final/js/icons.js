@@ -1,0 +1,61 @@
+'use strict';
+// Original line icons. Assign the same keys to UMG brushes when porting.
+const pictograms = {
+  load: '<path d="M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-8h10v8M13 5v2"/>',
+  route: '<circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 1 1 0-6h10"/>',
+  rain: '<path d="M5 14a4 4 0 1 1 0-8 6 6 0 0 1 11.5 1A4 4 0 1 1 19 14H5Zm2 3-1 3m6-3-1 5m6-5-1 3"/>',
+  map: '<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/>',
+  supply: '<path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5m-10 5v10M7 5l10 5v4"/>',
+  cargo: '<path d="M2 5h12v12H8m-5 0H2V5m12 4h5l3 4v4h-1m-7 0h2"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/>',
+  rescue: '<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z"/>',
+  exploration: '<circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/>',
+  recovery: '<path d="M12 3v8a5 5 0 1 0 5 5l-2 1M8 2h8v5H8zM7 15l5-4"/>',
+  trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
+  swap: '<path d="M3 7h17l-4-4M21 17H4l4 4"/>',
+  play: '<path d="M6 3.4 21 12 6 20.6Z" fill="currentColor" stroke-width="1.3"/>',
+  multiplayer:
+    '<circle cx="9" cy="7" r="3.6"/><path d="M2 20v-2.1C2 15 4.4 13 9 13s7 2 7 4.9V20ZM15.6 4a3.3 3.3 0 0 1 0 6.1M18 13.5q4 1 4 4.7V20h-2.7"/>',
+  garage: '<path d="M2 21V8l10-5.4L22 8v13M5.8 21V10h12.4v11ZM6 13.6h12M6 17.3h12"/>',
+  settings:
+    '<path d="m9.9 2-.55 2.25-2 .87-2.15-1.2-2.75 3 1.28 1.97-.74 1.9L1.4 11v3l2.2.55.8 1.9-1.15 2L6 21l2-1.15 2 .74.5 1.9h3.3l.6-2.1 1.87-.8 2.05 1.03 2.55-2.63-1.17-2.1.8-1.78 2.05-.68v-3.38l-2.08-.55-.92-1.96 1.08-1.95-2.58-2.54-2 1.23-1.96-.78L13.5 2Z"/><circle cx="12" cy="12" r="3.6"/>',
+  credits: '<path d="M5 3h14v18H5ZM8.5 7H15M8.5 11H15M8.5 15H13"/>',
+  exit: '<path d="M10 3H3v18h7M8 12h13m-5-5 5 5-5 5"/>',
+  power: '<path d="M12 2v10M6.8 5a9 9 0 1 0 10.4 0"/>',
+  next: '<path d="m9 5 7 7-7 7" stroke-width="2.6"/>',
+  prev: '<path d="m15 5-7 7 7 7" stroke-width="2.6"/>',
+  go: '<path d="M3 12h17m-6-6 6 6-6 6" stroke-width="2.3"/>',
+  back: '<path d="M21 12H4m6-6-6 6 6 6" stroke-width="2.2"/>',
+  check: '<path d="m4 12 5 5L20 6" stroke-width="2.6"/>',
+  close: '<path d="m5 5 14 14M5 19 19 5"/>',
+  add: '<path d="M4 12h16M12 4v16" stroke-width="2.4"/>',
+  pin: '<path d="M19.5 9c0 5.2-7.5 13-7.5 13S4.5 14.2 4.5 9a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="9.5" r="2.7"/>',
+  peak: '<path d="M1 20 10 4l5 8 2.7-3L23 20H1Zm5-9 3 2 2-2 3 2"/>',
+  sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3M18 18l2.3 2.3m-.3-16-2.3 2.3M6 18l-2.3 2.3"/>',
+  cloud:
+    '<path d="M4 12.8A5 5 0 1 1 12.3 7M7 1v1M1 5l1 1M2 10H1m10-7 1-1M9 20a4 4 0 1 1 .5-8 5.6 5.6 0 0 1 10.8 1 3.5 3.5 0 0 1-1 7Z"/>',
+  snow: '<path d="M12 2v20M3 7l18 10M3 17 21 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M6 19l1-4-4-1m15-9-1 4 4 1"/>',
+  audio: '<path d="M2 9h4l5-5v16l-5-5H2ZM15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"/>',
+  mute: '<path d="M2 9h4l5-5v16l-5-5H2Zm14 0 6 6m-6 0 6-6"/>',
+  expand: '<path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/>',
+  shrink: '<path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>',
+  search: '<circle cx="10.2" cy="10.2" r="7.1"/><path d="m16 16 5 5"/>',
+  quick: '<path d="M14 2 4 14h7l-1 8 10-12h-7Z"/>',
+  code: '<path d="m10 3-4 18M18 3l-4 18M4 9h17M3 15h17"/>',
+  refresh: '<path d="M4 11a8 8 0 0 1 14-4l2 2V3m0 6h-6m6 4a8 8 0 0 1-14 4l-2-2v6m0-6h6"/>',
+  vehicle: '<path d="m3 11 2-6h14l2 6 1 2v5H2v-5Zm0 0h18M5 15h2m10 0h2M4 18v2h2v-2m12 0v2h2v-2"/>',
+  engine: '<path d="M5 8h3l2-3h5l2 3h2v3l3-2v9l-3-2v3H9l-2-3H5ZM2 9v7m0-4h3M10 2h5m-2.5 0v3"/>',
+  drive: '<path d="M5 4h3v5H5ZM16 4h3v5h-3ZM5 15h3v5H5ZM16 15h3v5h-3ZM8 6.5h8M8 17.5h8M12 6.5v11"/>',
+  gauge: '<path d="M4 18a10 10 0 1 1 16 0ZM12 14l5-6M5 12h1M8 8l1 1M12 6v1"/>',
+  graphics: '<rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8m-4-4v4"/>',
+  controls:
+    '<path d="M8 6h8q4-1 5 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/>',
+  gameplay: '<path d="M5 22V3q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/>',
+  user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2q0-6 8-6t8 6v2Z"/>',
+  edit: '<path d="m3 21 1-5L17 3l4 4L8 20Zm11-15 4 4"/>',
+  signal: '<path stroke-width="3" d="M4 20v-3m5 3v-7m5 7V9m5 11V4"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 2v3m0 3v5l3 2M18 7l2-2"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+};
+function icon(name, size = 28) {
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">${pictograms[name] || ''}</svg>`;
+}
