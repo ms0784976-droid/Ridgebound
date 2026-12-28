@@ -8,6 +8,9 @@ namespace rb {
 template<class Sink> struct Builder {
  Sink& dst;
  int layer=-1;
+ // Optional native instance sink. Portable builds keep the original geometry.
+ void* instanceContext=nullptr;
+ bool (*place)(void*,int,Vec,Vec,float)=nullptr;
  void face(Vec a,Vec b,Vec c,unsigned col) {
   Vec n=(b-a).cross(c-a).normal();
   dst.emit(a,b,c,n,col,finish(col,layer),0);
@@ -153,7 +156,7 @@ template<class Sink> struct Builder {
    rod(p.x,p.y-.32f,p.z+.51f,p.x,p.y+.32f,p.z+.51f,.09f,0x2b3331);
   }
  }
- void dynamic(const Drive& sim,bool fineSpray=false){
+ void dynamic(const Drive& sim,bool fineSpray=false,bool fieldRuts=false){
   const auto& s=sim.s;
   // The saved delivery receipt is also the source of truth for camp stock.
   if(s.stage==2){
@@ -189,15 +192,21 @@ template<class Sink> struct Builder {
     float side=j%2?1.f:-1.f;
     float width=.007f+.026f*pine::unit(pine::hash(seed+2u));
     Vec p=Vec{s.x,s.y,s.z}+rotate({(axisX(j%4))-age*(s.speed+1.f),side*(1.f+age*2.f*pine::unit(seed)),.13f+age*(1.1f+power*2.4f*pine::unit(seed))-4.905f*age*age},s.yaw,0,0);
-    if(fineSpray && river){
-       const float radius=width*.35f;
-       if(p.z>4.f && water(p.x,p.y)>0.f){
-        cone(p.x,p.y,p.z,radius,radius*.65f,radius*1.5f,0x98b7af,4);
+    if(fineSpray){
+       const float intensity=river?minr(1.f,s.ford*4.f):minr(1.f,s.sink*6.f);
+       const float radius=width*(.18f+.29f*intensity);
+       if(river)p.z+=minr(.46f,s.ford)*.85f;
+       if(p.z>(river?4.f:ground(p.x,p.y)) && (!river || water(p.x,p.y)>0.f)){
+        const Vec streak=rotate({-s.speed*.07f,side*.32f,1.1f+power*1.6f-9.81f*age},s.yaw,0,0).normal()*radius;
+        const unsigned shade=river?0x98b7af:(seed%2?0x4b3422:0x342516);
+        tube(p-streak,p,radius*.17f,radius,shade,4);
+        tube(p,p+streak,radius,radius*.12f,shade,4);
        }
       }else if(p.z>ground(p.x,p.y))cone(p.x,p.y,p.z,width,width*.25f,width*2.4f,river?0xbfcac9:0x4b3422,4);
    }
    layer=-1;
   }
+  if(fieldRuts)return;
   for(int i=0;i<s.rutCount;i++){
    const auto& r=s.ruts[i];
    if(absr(r.x-s.x)>60)continue;

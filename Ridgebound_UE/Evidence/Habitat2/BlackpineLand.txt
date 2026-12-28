@@ -1,6 +1,6 @@
-center=19 triangles=324526
-center=47 triangles=291400
-center=49 triangles=292967
-seams=139 peak=393478
+center=19 triangles=325062
+center=47 triangles=368455
+center=49 triangles=372629
+seams=139 peak=397077
 samples=1000 peakCm=2.07481 over3cm=0
-probeMedianMs=10.758 probeP95Ms=14.103
+probeMedianMs=21.804 probeP95Ms=34.693

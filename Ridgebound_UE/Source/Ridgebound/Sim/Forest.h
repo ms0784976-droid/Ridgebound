@@ -124,6 +124,7 @@ struct Stand {
     unsigned seed;
     bool rock;
 };
+inline bool windthrow(const Stand& s){return Region==0 && !tour::grid && !s.rock && s.seed%23u==0;}
 // A cell owns one potential boulder or fir. Render and broad-phase queries
 // address it by integer cell; reloading a chunk never moves an obstacle.
 inline bool stand(int ix,int iy,Stand& s) {
@@ -254,6 +255,7 @@ template<class G> inline void land(G& g,int chunk,int first=0,int count=100) {
     }
 }
 template<class G> inline void boulder(G& g,Vec origin,Vec dims,unsigned seed,int kind,unsigned tint) {
+    if(g.place && g.place(g.instanceContext,48+int(seed%12),origin,dims,unit(seed)*6.28f))return;
     Vec shape[42];
     const float yaw=unit(seed)*6.28f,c=cosr(yaw),s=sinr(yaw);
     for(int i=0;i<42;i++){
@@ -266,6 +268,16 @@ template<class G> inline void boulder(G& g,Vec origin,Vec dims,unsigned seed,int
     g.layer=previous;
 }
 template<class G> inline void plant(G& g,float x,float y,float z,float h,float aspect,unsigned seed,int type,int planes=2) {
+    if(g.place && type>=6 && type<15){
+        const unsigned r=hash(seed+52);
+        const int species=type==8?6+int(r%2):type==6?8:type==13?14:type==11?11:
+            r%17==1?13:r%9==0?12:r%7==1?15:9+int(r%2);
+        const float size=species==12||species==13?.85f:species==15?h*.54f:h;
+        const float soil=ground(x,y);
+        const float slope=absr(ground(x+.45f,y)-soil)+absr(ground(x,y+.45f)-soil);
+        if(slope>.65f || water(x,y)>.12f)return;
+        if(g.place(g.instanceContext,species*3+int(hash(r)%3),{x,y,soil-.025f},{size,size,size},unit(seed)*6.28f))return;
+    }
     const unsigned tone=unsigned(167.f+87.f*unit(hash(seed+91u)));
     const float phi=unit(seed)*3.14f,w=h*aspect*.5f;
     for(int k=0;k<planes;k++){
@@ -280,11 +292,24 @@ template<class G> inline void timber(G& g,const Stand& s) {
         boulder(g,{x,y,z+.23f*w},{2.45f*w,1.94f*w,2.12f*w},s.seed,(s.seed>>11)%4+(Region==2?4:0),Region==2?0xd8ab87:0x928f83);
         return;
     }
+    if(windthrow(s)){
+        const float yaw=unit(s.seed)*6.28f;
+        if(g.place && g.place(g.instanceContext,15+int(hash(s.seed)%3),{x,y,z},{1.9f,1.3f,1.3f},yaw))return;
+        const Vec axis{1.29f*cosr(yaw),1.29f*sinr(yaw),0};
+        const Vec p{x,y,z+.16f};
+        g.tube(p-axis,p+axis,.20f,.14f,0x4b3929,8);
+        return;
+    }
     unsigned r=hash(s.seed+9u);
     float h=w*(14.f+unit(hash(s.seed+7u))*9.f);
     int type=Region==3?4:Region==1?3:int(r%3);
     if((r%17)==2)type=5;
     if(type>=4)h*=.65f;
+    if(g.place){
+        const int species=type==5?4:w<.74f?3:type;
+        const float wide=w*1.29f;
+        if(g.place(g.instanceContext,3*species+int(hash(r+29)%3),{x,y,z},{wide,wide,h*.10f},unit(s.seed)*6.28f))return;
+    }
     float width=type==4?.87f:type==2?.37f:.54f;
     float scale=type==4?.73f:type==5?.96f:.59f;
     g.tube({x,y,z-1.25f},{x,y,z+scale*h},w*.225f,.062f,0x4b3929,7);
@@ -367,7 +392,8 @@ template<class G> inline void verge(G& g,int chunk){
         if(Region==2&&r%3u)continue;
         float z=ground(x,y);
         if(r%35==1 && side>5){
-            float size=.1f+.56f*unit(hash(r+24));
+            // Loose gravel below axle clearance. Larger rocks only come from stand().
+            float size=Region==0?.035f+.055f*unit(hash(r+24)):.1f+.56f*unit(hash(r+24));
             boulder(g,{x,y,z},{size,size*.75f,size*.68f},r,r%4,0xaa9d89);
         }else herb(g,x,y,z,r,side<10);
     }
@@ -532,6 +558,9 @@ template<class G> inline void ridges(G& g,int chunk) {
             const float za=46.f+21.f*sinr(a*.039f+3.f*sign)+11.f*sinr(a*.097f+sign);
             const float zb=46.f+21.f*sinr(b*.039f+3.f*sign)+11.f*sinr(b*.097f+sign);
             const float peak=sign*112.f;
+            // The cliff wall is beyond the existing +-90 m drivable boundary.
+            if(g.place)g.place(g.instanceContext,60+int(hash(unsigned(199+chunk*8+sign*4+i))%6),
+                {(a+b)*.5f,y,(za+zb)*.19f},{16.f,10.f,(za+zb)*.305f},.08f*sign);
             const unsigned stone=sign<0?0x526168:0x576565;
             g.tri(a,y,-5.f,b,y,-5.f,b,peak,zb,stone);
             g.tri(a,y,-5.f,b,peak,zb,a,peak,za,stone+0x060607);

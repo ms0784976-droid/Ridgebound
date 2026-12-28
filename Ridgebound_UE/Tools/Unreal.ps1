@@ -141,6 +141,10 @@ if ($LASTEXITCODE -ne 0) { throw "RidgeboundEditor build failed ($LASTEXITCODE).
 
 $command = '"{0}" -run=pythonscript -script="{1}" -unattended -nop4 -nosplash -stdout -FullStdOutLogOutput -nullrhi' -f $projectFile, $materialScript.Replace('\','/')
 Invoke-EditorProcess $editorCmd $command
+$kitScript = Join-Path $PSScriptRoot 'ue_blackpine_kit.py'
+$kitCommand = '"{0}" -ExecutePythonScript="{1}" -unattended -nop4 -nosplash -stdout -FullStdOutLogOutput -nullrhi' -f $projectFile,$kitScript.Replace('\','/')
+Invoke-EditorProcess $editorCmd $kitCommand
+if (!(Test-Path (Join-Path $projectDirectory 'Content\Ridgebound\Habitat2\Blackpine\Kit\BP_33_0.uasset'))) {throw 'Missing Blackpine kit'}
 if (-not (Test-Path -LiteralPath $materialFile -PathType Leaf)) { throw "Missing material $materialFile" }
 
 $manifest=Get-Content -LiteralPath (Join-Path $projectDirectory 'SurfaceSource\sets.json') -Raw | ConvertFrom-Json

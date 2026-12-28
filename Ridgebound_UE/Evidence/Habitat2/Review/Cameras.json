@@ -1,0 +1,263 @@
+{
+  "M0-192": {
+    "positionM": [
+      193.8911,
+      6.0816,
+      3.5595
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "24cbdeda1d90b6b5b2336e78aacd76984a6f1f3ec4d9eed61a0f44318e7ab6e1"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "91d03b1eb613af18388cacc881ff5527024a069cd0ef0cd1f3ebefee8c4b78a4"
+    }
+  },
+  "M0-472": {
+    "positionM": [
+      472.031,
+      -12.7083,
+      3.6326
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "35845a8c3460c0c6879a9cc53bd745101f35264f6c1c1aae38672d0f92db4188"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "ba868ca0e90d05affac877186a5fcd169eed910de618784e76c98632082e2f6a"
+    }
+  },
+  "M0-495": {
+    "positionM": [
+      495.2066,
+      -8.7502,
+      4.6575
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "2101b9e6063572cd2ae2c6dbf5c639b8ca56a99d40f29a026a5f8797a0bf78b8"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "26fcd646b5d0404d0267677e0dd352d7b0da55cd86b77298bfa3590d0007645b"
+    }
+  },
+  "M1-230": {
+    "positionM": [
+      231.8139,
+      -10.4489,
+      4.3035
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "968d82ad37df506e59030b1d933caf71a496a3a079cde142d1c7251e9a68a316"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "06837c81a86f006ca37107fb50e699c46816a4d8a68416a04250e6a490cf8145"
+    }
+  },
+  "M1-458": {
+    "positionM": [
+      458.1585,
+      -14.641,
+      4.603
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "10914a331522eb8061c23b3164412543bc11b59b64ac32dacd85df0b637248f9"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "fab6bfe745422aa0a85a3c05dc517bc590fb72348a5bd2b22e9e25ed33d048c2"
+    }
+  },
+  "M2-208": {
+    "positionM": [
+      209.6414,
+      -1.5467,
+      2.3338
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "ac5e2fc6b29d5e8e8c043a74f67a0db30db28a84679ed81806d0c21a3deb500c"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "e7bd90ce3ed9cce0d949eea7fc755f1d82f2518d4f9f202d9e0a889c73ee9c4f"
+    }
+  },
+  "M2-464": {
+    "positionM": [
+      464.2853,
+      -13.8493,
+      4.0682
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "df29f07bdfbc3629afd02378b151c8424e5044f0a77f742eb2d377be9629189e"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "4d1ded3127256fa7b0d7b45ec9cfd203d349abde39b7471a2bffb106840d6d39"
+    }
+  },
+  "M3-134": {
+    "positionM": [
+      135.8484,
+      15.9568,
+      4.9223
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "ecb234d838d8ac77694bf56c51ce4f51f0d33e03113652de35c9eca1b401fd4f"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "76f966e48513cc3eba62ebe89be6997768c8087c97a4cdbee18354714508693f"
+    }
+  },
+  "M3-472": {
+    "positionM": [
+      472.2123,
+      -12.6801,
+      3.6314
+    ],
+    "Before": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "de6b056d05435080f599c7c3d4ce256a86c4e2a8da5d4df32455cf720928e5c2"
+    },
+    "After": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "b48b6419e49d76cb0d81f2356f44d8d949ca9af96ab036c68382dea8cbefd4b6"
+    }
+  },
+  "Ground": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "e401fdc0ae3084e356559f2729a058e713cb9ff46206ec50a4e8bf7dac36dad5"
+    }
+  },
+  "Leaf": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "96ba4c9e91a09ed0a53f39d2c9d2a834eda75063ec3a6ceb278407842fca61ac"
+    }
+  },
+  "Rock": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "f206f441b3ce394be9ba42ace10aae5c21f3590b5083f7eaf8780c420c3366b3"
+    }
+  },
+  "Cliff": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "d37405a72b8f54ee70172e24dc009668113a7d9a7a9aefcf424bd8b574818d02"
+    }
+  },
+  "Sky": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "e3823dbfe5fff0696bfd18a5c6f3187556156c1d3847591b76fa41663cfd0e16"
+    }
+  },
+  "Shore": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "40f154748dde615e5b9c0ee35b754572dce92442e3a829ef5e7bf1c20c7a5041"
+    }
+  },
+  "Ford": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "8de9ba26418d3208935b324110c5aa5909ab0396ea9f99cdaec1239f5b64f14e"
+    }
+  },
+  "Ruts": {
+    "Close": {
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "23123943c03c24d51fbac6d91c8ab5963cfae1eb7a966ef175abc6ea0783629a"
+    }
+  }
+}

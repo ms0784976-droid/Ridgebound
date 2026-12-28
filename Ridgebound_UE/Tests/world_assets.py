@@ -48,6 +48,25 @@ for i,name in enumerate(['Blackpine','Whitefall','RedMesa','Tidewater']):
     paths+=list((u/'Evidence/Habitat2').glob(f'*/M{i}-*.png'))
     if i==0:
         paths+=list((u/'Evidence/Habitat2').glob('Compare.png'))
+    review=u/'Evidence/Habitat2/Review'
+    paths+=list(review.glob(f'*/M{i}-*.png'))
+    if i==0:
+        kit=d/'Kit'
+        paths+=list(kit.glob('*.png'))+list(review.glob('*.png'))+list(review.glob('Close/*.png'))
+        meshes=json.loads((kit/'Meshes.json').read_text())
+        imported=json.loads((review/'Kit.json').read_text())
+        atlas=json.loads((kit/'Impostors.json').read_text())
+        assert len(meshes)==66 and len(atlas)==48
+        assert set(meshes)==set(imported)=={p.stem for p in kit.glob('BP_*.fbx')}
+        assert set(atlas)<=set(meshes)
+        for key,mesh in meshes.items():
+            lod=imported[key]['lodVertices']
+            assert len(lod)==4 and min(lod)>0 and mesh['triangles']>0
+            mesh['lodVertices']=lod
+            mesh['sha256']=hashlib.sha256((kit/(key+'.fbx')).read_bytes()).hexdigest()
+        meta['blackpineKit']=dict(source='Tools/blackpine_meshes.py + Tools/blackpine_bake.py',
+            rights='Project-generated geometry and renders using the Habitat palette. No new third-party assets.',
+            meshes=meshes,atlasCells=len(atlas))
     meta['imageDimensions']={}
     for path in sorted(paths):
         with Image.open(path) as image:

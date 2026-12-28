@@ -1,0 +1,178 @@
+[
+  {
+    "region": "Blackpine",
+    "quality": "Low",
+    "kitInstances": 13260,
+    "kitSourceTrianglesBeforeCulling": 35236082,
+    "portableSceneTriangles": 427740,
+    "nativeNearAndFarTerrainPeakTriangles": 397077,
+    "assumedMaxMipSize": 1024,
+    "estimatedSurfaceMiB": 21.33,
+    "trackFieldMiB": 2
+  },
+  {
+    "region": "Blackpine",
+    "quality": "Medium",
+    "kitInstances": 22859,
+    "kitSourceTrianglesBeforeCulling": 42479214,
+    "portableSceneTriangles": 427740,
+    "nativeNearAndFarTerrainPeakTriangles": 397077,
+    "assumedMaxMipSize": 2048,
+    "estimatedSurfaceMiB": 69.33,
+    "trackFieldMiB": 2
+  },
+  {
+    "region": "Blackpine",
+    "quality": "High",
+    "kitInstances": 34061,
+    "kitSourceTrianglesBeforeCulling": 50954582,
+    "portableSceneTriangles": 427740,
+    "nativeNearAndFarTerrainPeakTriangles": 397077,
+    "assumedMaxMipSize": 4096,
+    "estimatedSurfaceMiB": 245.33,
+    "trackFieldMiB": 2
+  },
+  {
+    "region": "Blackpine",
+    "quality": "Epic",
+    "kitInstances": 34061,
+    "kitSourceTrianglesBeforeCulling": 50954582,
+    "portableSceneTriangles": 427740,
+    "nativeNearAndFarTerrainPeakTriangles": 397077,
+    "assumedMaxMipSize": 8192,
+    "estimatedSurfaceMiB": 277.33,
+    "trackFieldMiB": 2
+  },
+  {
+    "region": "Whitefall",
+    "quality": "Low",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 266415,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 1024,
+    "estimatedSurfaceMiB": 18.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Whitefall",
+    "quality": "Medium",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 266415,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 2048,
+    "estimatedSurfaceMiB": 58.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Whitefall",
+    "quality": "High",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 266415,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 4096,
+    "estimatedSurfaceMiB": 202.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Whitefall",
+    "quality": "Epic",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 266415,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 8192,
+    "estimatedSurfaceMiB": 234.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "RedMesa",
+    "quality": "Low",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 351548,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 1024,
+    "estimatedSurfaceMiB": 18.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "RedMesa",
+    "quality": "Medium",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 351548,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 2048,
+    "estimatedSurfaceMiB": 58.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "RedMesa",
+    "quality": "High",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 351548,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 4096,
+    "estimatedSurfaceMiB": 202.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "RedMesa",
+    "quality": "Epic",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 351548,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 8192,
+    "estimatedSurfaceMiB": 234.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Tidewater",
+    "quality": "Low",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 339844,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 1024,
+    "estimatedSurfaceMiB": 18.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Tidewater",
+    "quality": "Medium",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 339844,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 2048,
+    "estimatedSurfaceMiB": 58.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Tidewater",
+    "quality": "High",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 339844,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 4096,
+    "estimatedSurfaceMiB": 202.67,
+    "trackFieldMiB": 0
+  },
+  {
+    "region": "Tidewater",
+    "quality": "Epic",
+    "kitInstances": 0,
+    "kitSourceTrianglesBeforeCulling": 0,
+    "portableSceneTriangles": 339844,
+    "nativeNearAndFarTerrainPeakTriangles": null,
+    "assumedMaxMipSize": 8192,
+    "estimatedSurfaceMiB": 234.67,
+    "trackFieldMiB": 0
+  }
+]

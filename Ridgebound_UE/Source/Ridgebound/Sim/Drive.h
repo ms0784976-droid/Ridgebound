@@ -14,6 +14,47 @@ constexpr float dt=1.f/120.f;
 // One vehicle per simulation instance. Configure before beginning the trial.
 inline float axisX(int i){return i<2?HalfBase:-HalfBase;}
 inline float axisY(int i){return (i%2)?HalfTrack:-HalfTrack;}
+// Rounded vehicle footprint against scaled stand obstacles. The same seeded
+// stand owns the render instance and the proxy in both driving modes.
+inline float obstacleMargin(float x,float y,float yaw,const pine::Stand& item){
+ const float c=cosr(yaw),s=sinr(yaw),dx=item.x-x,dy=item.y-y;
+ const float a=dx*c+dy*s,b=dy*c-dx*s;
+ const float corner=.24f;
+ const float u=a-clampr(a,-FleetSpecs[Selected].nose+corner,FleetSpecs[Selected].nose-corner);
+ const float v=b-clampr(b,-HalfTrack-.15f+corner,HalfTrack+.15f-corner);
+ if(pine::windthrow(item)){
+  const float angle=pine::unit(item.seed)*6.28f-yaw;
+  float closest=10;
+  for(int j=-4;j<=4;j++){
+   const float du=maxr(0,absr(a+.3225f*j*cosr(angle))-FleetSpecs[Selected].nose+corner);
+   const float dv=maxr(0,absr(b+.3225f*j*sinr(angle))-HalfTrack-.15f+corner);
+   closest=minr(closest,hypot2(du,dv));
+  }
+  return closest-corner-.205f;
+ }
+ if(!item.rock)return hypot2(u,v)-corner-.225f*item.h;
+ const float angle=pine::unit(item.seed)*6.28f-yaw;
+ const float along=cosr(angle)*u+sinr(angle)*v,across=cosr(angle)*v-sinr(angle)*u;
+ return (hypot2(along/(2.45f*item.h+corner),across/(1.94f*item.h+corner))-1.f)*item.h;
+}
+inline float clearance(float x,float y,float yaw){
+ if(Region!=0)return blocked(x,y)?-1.f:1.f;
+ if(tour::grid?!tour::inside(x,y):(x< -22 || x>1225 || absr(y)>90 || pine::structure(x,y)))return -10.f;
+ float result=10;
+ const float span=tour::grid?8.f:10.f;
+ const int a=pine::cell(x/span),b=pine::cell(y/span);
+ for(int i=a-1;i<=a+1;i++)for(int j=b-1;j<=b+1;j++){
+  pine::Stand item{};
+  if(tour::grid){
+   if(!tour::stand(i,j,Region,item.x,item.y))continue;
+   item.seed=tour::hash(i,j);item.rock=item.seed%11==0;
+   item.h=.62f+.55f*pine::unit(item.seed);
+  }else if(!pine::stand(i,j,item))continue;
+  if(absr(x-item.x)<7.5f && absr(y-item.y)<7.5f)
+   result=minr(result,obstacleMargin(x,y,yaw,item));
+ }
+ return result;
+}
 constexpr int RutCells=768;
 struct Track {float x=0,y=0,yaw=0,depth=0;};
 struct State {
@@ -98,11 +139,16 @@ struct Drive {
   return best;
  }
  void letGo(){s.anchor=-1;s.tension=0;s.winchLength=0;}
+ float wheelSink(int i)const{
+  if(Region!=0 || s.sink<=0)return s.sink;
+  const Vec v=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
+  return minr(.34f*mud(s.x+v.x,s.y+v.y),s.sink);
+ }
  void contacts(bool snap){
   float h[4],mean=0;
   for(int i=0;i<4;++i){
    Vec v=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
-   h[i]=ground(s.x+v.x,s.y+v.y);mean+=.25f*h[i];
+   h[i]=ground(s.x+v.x,s.y+v.y)-wheelSink(i);mean+=.25f*h[i];
   }
   const float targetPitch=clampr((h[0]+h[1]-h[2]-h[3])/(4*HalfBase),-.53f,.53f);
   const float targetRoll=clampr((h[1]+h[3]-h[0]-h[2])/(4*HalfTrack),-.55f,.55f);
@@ -116,10 +162,10 @@ struct Drive {
   const float lateral=wheelSteer(s,0)*s.speed*s.speed/(2*HalfBase);
   damp(s.pitch,s.pitchRate,targetPitch+(s.stage==1?.006f:0.f)+.0042f*s.accel,13.5f);
   damp(s.roll,s.rollRate,targetRoll+clampr(lateral*.013f,-.118f,.118f),11.4f);
-  damp(s.z,s.heaveRate,mean-s.sink-(s.stage==1?.018f:0),15.2f);
+  damp(s.z,s.heaveRate,mean-(s.stage==1?.018f:0),15.2f);
   for(int i=0;i<4;++i){
    const float plane=s.z+axisX(i)*s.pitch+axisY(i)*s.roll;
-   const float compression=clampr(h[i]-s.sink-plane,-.105f,.08f);
+   const float compression=clampr(h[i]-plane,-.105f,.08f);
    const float rate=snap?0.f:(compression-s.travel[i])/dt;
    s.loads[i]=maxr(0,mass()*2.4525f+compression*34200.f+rate*(rate>0?2600.f:1800.f));
    s.wheelZ[i]=Radius+compression;s.travel[i]=compression;
@@ -140,7 +186,7 @@ struct Drive {
  bool restore(const State& q){
   if(!validState(q))return false;
   s=q;s.speed=0;s.hand=1;s.steer=0;s.tension=0;
-  if(blocked(s.x,s.y)){place(s.checkpoint,s.route);tell(Repositioned);}
+  if(clearance(s.x,s.y,s.yaw)<0){place(s.checkpoint,s.route);tell(Repositioned);}
   if(s.anchor>=0 && (!usable(s.anchor) || anchorRange(s.anchor)>s.winchLength+1.25f))letGo();
   contacts(true);saveDue=false;return true;
  }
@@ -223,6 +269,15 @@ struct Drive {
   noticeTime=maxr(0,noticeTime-dt);s.elapsed+=dt;
   s.steer=approach(s.steer,clampr(steer,-1,1),dt*3.4f);
   s.soft=mud(s.x,s.y);s.ford=water(s.x,s.y);
+  if(Region==0){
+   float soil=0,depth=0;
+   for(int i=0;i<4;i++){
+    Vec w=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
+    soil+=.25f*mud(s.x+w.x,s.y+w.y);
+    depth+=.25f*water(s.x+w.x,s.y+w.y);
+   }
+   s.soft=soil;s.ford=depth;
+  }
   if(absr(pedal)>.08f || reel>0)s.hand=0;
   if(pedal*s.speed<0 && absr(s.speed)>.25f){brake=1;pedal=0;}
   if(s.hand)brake=1;
@@ -248,10 +303,20 @@ struct Drive {
   const float pullN=pull(reel);
   const float bed=s.soft>.1f?rutDepth():0;
   const float digging=wet*(.023f+s.slip*.27f)*absr(pedal)*(s.low?.4f:1.f);
+  const float previousSink=s.sink;
   s.sink=clampr(s.sink+dt*(digging-(v*.055f+.014f+pullN*.000005f)),0,.34f*s.soft);
   s.sink=maxr(s.sink,minr(.34f*s.soft,bed*.87f));
+  if(Region==0 && s.soft>.02f){
+   // Fresh soil compresses even at rolling speed. A spinning wheel cuts deeper.
+   const float pressure=clampr(mass()/2700.f,.72f,1.35f);
+   const float support=wet*(.018f+.060f/(1.f+.55f*v))*pressure;
+   const float cut=wet*s.slip*absr(pedal)*(s.low?.06f:.145f)/(1.f+.6f*v*v);
+   const float limit=minr(.34f*s.soft, support+cut);
+   if(pullN<1 && s.sink<limit)s.sink=minr(limit,maxr(s.sink,previousSink+dt*(.26f+.18f*s.slip)));
+  }
   stamp();
-  const float drag=weight*((Region==2?.041f:.021f)+.16f*wet+.87f*s.sink+.095f*s.ford)+v*v*3.7f;
+  const float sinkDrag=Region==0?.87f/(1.f+.35f*v):.87f;
+  const float drag=weight*((Region==2?.041f:.021f)+.16f*wet+sinkDrag*s.sink+.095f*s.ford)+v*v*3.7f;
   const float motor=(pedal<0?-1.f:1.f)*minr(force,grip);
   const float applied=motor+pullN-weight*sinr(s.pitch);
   const float resist=drag+brake*weight*(s.hand?1.15f:.68f);
@@ -264,10 +329,33 @@ struct Drive {
   s.grime=clampr(s.grime+dt*(s.soft*(v+.7f*s.slip)*.016f-wash),0,1);
   s.dust=clampr(s.dust+dt*(v*.0014f*(1-s.soft)-wash-s.soft*.035f),0,1);
   s.wetness=clampr(s.wetness+dt*(s.ford*1.15f+s.soft*.21f-.015f),0,1);
+  const float previousYaw=s.yaw;
   s.yaw=wrap(s.yaw+s.speed*dt*turn/(2*HalfBase)*(1-.4f*s.slip));
   float nx=s.x+dt*s.speed*cosr(s.yaw),ny=s.y+dt*s.speed*sinr(s.yaw);
-  if((!tour::grid && (nx< -12 || nx>1214 || absr(ny)>90)) || blocked(nx,ny)){
-   s.speed=0;if(noticeTime<.2f)tell(AtLimit);
+  const float gap=clearance(nx,ny,s.yaw);
+  const bool collision=gap<0 && (Region!=0 || gap<=clearance(s.x,s.y,previousYaw));
+  if((!tour::grid && (nx< -12 || nx>1214 || absr(ny)>90)) || collision){
+   if(Region==0){
+    s.yaw=previousYaw;
+    if(collision && gap> -1.f && v>.18f){
+     // Resolve glancing contact along the obstacle tangent. Never accept
+     // a slide that penetrates a second stand or leaves the play area.
+     const float gx=clearance(nx+.03f,ny,s.yaw)-clearance(nx-.03f,ny,s.yaw);
+     const float gy=clearance(nx,ny+.03f,s.yaw)-clearance(nx,ny-.03f,s.yaw);
+     const float len=hypot2(gx,gy);
+     if(len>.0001f){
+      const float tx=-gy/len,ty=gx/len;
+      const float travel=(nx-s.x)*tx+(ny-s.y)*ty;
+      const float px=s.x+travel*tx,py=s.y+travel*ty;
+      if((tour::grid || (px>=-12 && px<=1214 && absr(py)<=90)) && clearance(px,py,s.yaw)>=0){
+       s.x=px;s.y=py;
+       s.speed*=absr(tx*cosr(s.yaw)+ty*sinr(s.yaw))*.985f;
+       if(absr(s.speed)<.18f)s.speed=0;
+      }else s.speed=0;
+     }else s.speed=0;
+    }else s.speed=0;
+   }else s.speed=0;
+   if(noticeTime<.2f)tell(AtLimit);
   }else{s.x=nx;s.y=ny;}
   s.accel+=dt*12.f*(clampr((s.speed-previousSpeed)/dt,-9,6)-s.accel);
   for(int i=0;i<4;i++){

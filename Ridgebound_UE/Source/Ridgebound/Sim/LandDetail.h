@@ -34,7 +34,8 @@ inline int splitEdge(Vec a,Vec b,Vec c,Vec& mid,float tolerance,bool nearField,M
         if((!seam && length<=longest) || length<=.0001f)continue;
         Vec m=(p+q)*.5f;
         float z=cache?cache->at(m.x,m.y):ground(m.x,m.y);
-        if(length>16 || absr(z-m.z)>tolerance){
+        const bool bog=length>.0324f && m.x>469 && m.x<521 && absr(m.y-road(m.x))<3.6f;
+        if(bog || length>16 || absr(z-m.z)>tolerance){
             split=i;longest=length;mid={m.x,m.y,z};
             if(seam)return split;
         }

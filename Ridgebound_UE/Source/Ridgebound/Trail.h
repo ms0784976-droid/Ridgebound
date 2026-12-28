@@ -51,6 +51,13 @@ private:
  UPROPERTY() TObjectPtr<UCameraComponent> Follow;
  UPROPERTY() TObjectPtr<UMaterialInterface> Paint;
  UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FordMaterial;
+ UPROPERTY() TObjectPtr<UTexture2D> Tracks;
+ UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GroundCover;
+ UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> BendingPlants;
+ UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Soil;
+ float LastStamp=-1,StampX=0,StampY=0,StampDepth=-1;
+ int StampNext=-1,StampCount=-1;
+ void RefreshTracks();
  UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> Palette;
  UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> DirtMaterials;
  UPROPERTY() TArray<TObjectPtr<USpotLightComponent>> Headlights;
@@ -69,6 +76,7 @@ private:
  UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> LandStrips;
  int32 LandCenter=-10000;
  void UpdateLand(float X);
+ FVector LeafTarget=FVector::ZeroVector,RockTarget=FVector::ZeroVector;
  int32 ReviewIndex=-1,ReviewFrame=0;
  void ReviewFrameTick();
  void Scene();

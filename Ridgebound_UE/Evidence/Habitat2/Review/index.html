@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackpine | مراجعة القيادة</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:2vw;background:#101817;color:#e9ede7;font:16px/1.6 Tahoma,Arial}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font:600 26px system-ui;margin:0}h2{font-size:19px}
+button,a,select{font:inherit;color:inherit;background:#1e302d;border:1px solid #425b53;border-radius:7px;padding:5px 14px;text-decoration:none}
+button,select{cursor:pointer}button[aria-pressed=true],a:hover{background:#b0d7bf;color:#132722}
+figure{position:relative;aspect-ratio:16/9;margin:15px 0 0;overflow:hidden;border-radius:9px;--cut:50%}
+figure img,figure input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure input{opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid white}
+figure i{position:absolute;left:var(--cut);height:100%;border-left:2px solid white;pointer-events:none}
+b{position:absolute;bottom:12px;padding:4px 14px;border-radius:5px;background:#102420cc}
+footer{justify-content:space-between;color:#c9d5d0;margin-top:10px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+section a{padding:0 0 5px;overflow:hidden;text-align:center}section img{width:100%;display:block;margin-bottom:4px}
+</style>
+<header><h1 dir="ltr">Ridgebound · Blackpine</h1><span dir="ltr">UE 5.8 / S1</span></header>
+<p>اسحب الخط لمقارنة العرض في الموضع نفسه. تستخدم اللقطتان المحاكاة المحدّثة. المحطات الست خارج Blackpine مرجعية فقط.</p>
+<nav><button data-key="M0-192">الغابة</button><button data-key="M0-472">المخاضة</button><button data-key="M0-495">الوحل</button>
+<select aria-label="محطات المقارنة المرجعية"><option value="">المحطات المرجعية</option>
+<option>M1-230</option><option>M1-458</option><option>M2-208</option><option>M2-464</option><option>M3-134</option><option>M3-472</option></select></nav>
+<figure dir="ltr"><img id="after" alt="بعد"><img id="before" alt="قبل"><i></i><b style="left:12px">قبل</b><b style="right:12px">بعد</b><input type="range" aria-label="موضع المقارنة" value="50"></figure>
+<footer><span id="station" dir="ltr"></span><a href="Nine.png">جميع المقارنات</a></footer>
+<h2>تفاصيل Blackpine · افتح الصورة بالحجم الأصلي</h2><section></section>
+<script>
+const el=s=>document.querySelector(s), buttons=document.querySelectorAll('button');
+function show(k){
+ if(!k)return;
+ el('#after').src='After/'+k+'.png';el('#before').src='Before/'+k+'.png';
+ el('#station').textContent=['Blackpine','Whitefall','Red Mesa','Tidewater'][k[1]]+' / '+k+' · 1600 × 900';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));
+}
+buttons.forEach(b=>b.onclick=()=>{el('select').value='';show(b.dataset.key)});
+el('select').onchange=e=>show(e.target.value);
+el('input').oninput=e=>el('figure').style.setProperty('--cut',e.target.value+'%');
+for(const [k,label] of Object.entries({Ground:'مستوى الأرض',Leaf:'السرخس',Rock:'الصخر',Cliff:'الجرف',Sky:'السماء',Shore:'الضفة',Ford:'دخول الماء',Ruts:'أخدود الإطار'})){
+ const a=document.createElement('a'),im=new Image();a.href=im.src='Close/'+k+'.png';im.alt=label;a.append(im,label);el('section').append(a);
+}
+show('M0-472')
+</script></html>

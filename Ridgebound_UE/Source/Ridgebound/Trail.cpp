@@ -1,5 +1,8 @@
 #include "Trail.h"
 #include "UnrealClient.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Sim/LandDetail.h"
 #include "FleetAssets.h"
 #include "Sim/Geometry.h"
@@ -17,6 +20,7 @@
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/SkyLight.h"
 #include "Components/SkyAtmosphereComponent.h"
+#include "Components/VolumetricCloudComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerStart.h"
@@ -69,6 +73,18 @@ namespace TrailRuntime
  FVector Unit(rb::Vec V){return FVector(V.x,V.y,V.z);}
  FVector WorldPos(rb::Vec V){return 100.0*Unit(V);}
  using Palette=TArray<TObjectPtr<UMaterialInterface>>;
+ struct Kit
+ {
+  struct Group { UStaticMesh* Mesh=nullptr; TArray<FTransform> Transforms; };
+  Group Groups[66];
+  static bool Place(void* Context,int Id,rb::Vec Pos,rb::Vec Scale,float Angle)
+  {
+   auto& GroupData=static_cast<Kit*>(Context)->Groups[Id];
+   if(!GroupData.Mesh)return false;
+   GroupData.Transforms.Emplace(FRotator(0,Angle/rb::deg,0),WorldPos(Pos),Unit(Scale));
+   return true;
+  }
+ };
  struct Section
  {
   TArray<FVector> Points,Normals;
@@ -105,7 +121,15 @@ namespace TrailRuntime
    for(rb::Vec P:Points){
     const rb::Vec ST=rb::coords(P,N,Surface,Corner++);
     S.Points.Add(WorldPos(P));S.Normals.Add(Normal);
-    S.Tangents.Emplace(T,bFlip);S.UV.Emplace(ST.x,ST.y);
+    // Keep half precision UVs local around the ford. The offset is an
+    // integer number of repeats in each material, shared by all corners.
+    float Offset=0;
+    if(BlackpineDetail()){
+     if(Surface==rb::Stream)Offset=215;
+     if(Surface==rb::Sludge)Offset=170;
+     if(Surface==rb::Dirt || Surface==rb::Moss || Surface==rb::Gravel)Offset=130;
+    }
+    S.Tangents.Emplace(T,bFlip);S.UV.Emplace(ST.x-Offset,ST.y);
     FLinearColor Tone=Source;
     if(Surface>=rb::Dirt && Surface<=rb::Sludge){
      Tone=FLinearColor::White*.69f+Source*.31f;
@@ -231,6 +255,11 @@ UProceduralMeshComponent* ATrailRig::NewMesh()
 void ATrailRig::Scene()
 {
  UWorld* W=GetWorld();
+ int32 Quality=2;
+ if(TrailRuntime::BlackpineDetail()){
+  FParse::Value(FCommandLine::Get(),TEXT("HabitatQuality="),Quality);
+  Quality=FMath::Clamp(Quality,0,3);
+ }
  Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridgebound/M_Trail.M_Trail"));
  bMissingPaint=!Paint;
  if(!Paint)Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/EngineDebugMaterials/VertexColorViewMode_ColorOnly.VertexColorViewMode_ColorOnly"));
@@ -243,8 +272,17 @@ void ATrailRig::Scene()
    const FString Regional=FString::Printf(TEXT("/Game/Ridgebound/Habitat06_%02d/M_RB_%s.M_RB_%s"),rb::Region,Labels[I],Labels[I]);
    if(auto* Surface=LoadObject<UMaterialInterface>(nullptr,*Regional))Base=Surface;
   }
+  if(TrailRuntime::BlackpineDetail() && (I==rb::Sludge || I==rb::Moss || I==rb::Gravel || I==rb::Dirt || I==rb::Needles)){
+   const FString Graph=FString::Printf(TEXT("/Game/Ridgebound/Habitat2/Blackpine/Contact/M_%s.M_%s"),Labels[I],Labels[I]);
+   if(auto* Master=LoadObject<UMaterialInterface>(nullptr,*Graph,nullptr,LOAD_NoWarn)){
+    auto* Instance=UMaterialInstanceDynamic::Create(Master,this);
+    if(I==rb::Needles)GroundCover=Instance;
+    else Soil.Add(Instance);
+    Base=Instance;
+   }
+  }
   if(I==rb::Stream && TrailRuntime::BlackpineDetail()){
-   const TCHAR* FordPath=TEXT("/Game/Ridgebound/Habitat2/Blackpine/M_Ford.M_Ford");
+   const TCHAR* FordPath=TEXT("/Game/Ridgebound/Habitat2/Blackpine/M_FordContact.M_FordContact");
    if(auto* Ford=LoadObject<UMaterialInterface>(nullptr,FordPath,nullptr,LOAD_NoWarn)){
     FordMaterial=UMaterialInstanceDynamic::Create(Ford,this);
     if(FordMaterial)Base=FordMaterial;
@@ -253,6 +291,14 @@ void ATrailRig::Scene()
   if(!Base)bMissingPaint=true;
 
   Palette.Add(Base?Base:Paint.Get());
+ }
+ if(Soil.Num()==4){
+  Tracks=UTexture2D::CreateTransient(1024,512,PF_B8G8R8A8);
+  Tracks->SRGB=false;
+  Tracks->NeverStream=true;
+  Tracks->Filter=TF_Bilinear;
+  Tracks->UpdateResource();
+  for(auto& M:Soil)M->SetTextureParameterValue(TEXT("Tracks"),Tracks);
  }
  if(ADirectionalLight* Sun=W->SpawnActor<ADirectionalLight>(FVector::ZeroVector,FRotator(rb::Region==3?-23.f:rb::Region==1?-37.f:-31.f,141.f,0.f))){
   auto* Light=CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
@@ -269,6 +315,13 @@ void ATrailRig::Scene()
   Light->SetLightSourceAngle(rb::Region==3?2.45f:rb::Region==1?1.8f:.92f);
  }
  W->SpawnActor<ASkyAtmosphere>();
+ if(Quality==3){
+  auto* Clouds=NewObject<UVolumetricCloudComponent>(this);
+  Clouds->SetMaterial(LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst")));
+  Clouds->SetViewSampleCountScale(.42f);
+  Clouds->SetReflectionViewSampleCountScale(.18f);
+  Clouds->RegisterComponent();
+ }
  if(AExponentialHeightFog* Haze=W->SpawnActor<AExponentialHeightFog>()){
   Haze->GetComponent()->SetMobility(EComponentMobility::Movable);
   Haze->GetComponent()->SetFogDensity(rb::Region==1?.087f:rb::Region==2?.023f:rb::Region==3?.072f:.045f);
@@ -280,10 +333,59 @@ void ATrailRig::Scene()
   Haze->GetComponent()->SetVolumetricFog(true);
   Haze->GetComponent()->SetFogInscatteringColor(rb::Region==2?FLinearColor(.74f,.57f,.39f):rb::Region==3?FLinearColor(.50f,.57f,.52f):FLinearColor(.45f,.58f,.66f));
  }
+ TrailRuntime::Kit Library;
+ const bool UseKit=TrailRuntime::BlackpineDetail() && !FParse::Param(FCommandLine::Get(),TEXT("LegacyPlants"));
+ if(UseKit){
+  for(int32 Id=0;Id<66;Id++){
+   const FString Label=FString::Printf(TEXT("BP_%02d_%d"),Id<48?Id/3:Id-32,Id<48?Id%3:0);
+   const FString Asset=FString::Printf(TEXT("/Game/Ridgebound/Habitat2/Blackpine/Kit/%s.%s"),*Label,*Label);
+   Library.Groups[Id].Mesh=LoadObject<UStaticMesh>(nullptr,*Asset,nullptr,LOAD_NoWarn);
+  }
+  if(auto* Parent=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridgebound/Habitat2/Blackpine/Kit/M_Foliage.M_Foliage"),nullptr,LOAD_NoWarn))
+   BendingPlants=UMaterialInstanceDynamic::Create(Parent,this);
+ }
  if(!Exploration)for(int32 K=-1;K<=12;K++){
   TrailRuntime::Batch Chunk;rb::Builder<TrailRuntime::Batch> G{Chunk};
+  if(UseKit){G.instanceContext=&Library;G.place=TrailRuntime::Kit::Place;}
   G.landscape(K,!TrailRuntime::BlackpineDetail());
   UProceduralMeshComponent* C=NewMesh();Chunk.Apply(C,Palette);
+ }
+ if(UseKit){
+  for(int32 Id=0;Id<66;Id++){
+   auto& Group=Library.Groups[Id];
+   if(!Group.Mesh || Group.Transforms.IsEmpty())continue;
+   auto* Instances=NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
+   Instances->SetupAttachment(GetRootComponent());
+   Instances->SetAbsolute(true,true,true);
+   Instances->SetStaticMesh(Group.Mesh);
+   Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+   Instances->SetCanEverAffectNavigation(false);
+   const bool Herb=Id>=18 && Id<48;
+   if(Herb && BendingPlants)Instances->SetMaterial(0,BendingPlants);
+   if((Id>=18 && Id<24) || (Id>=48 && Id<60)){
+    FVector& Focus=Herb?LeafTarget:RockTarget;
+    const FVector Road(19200,rb::road(192)*100,rb::ground(192,rb::road(192))*100);
+    for(const FTransform& Instance:Group.Transforms){
+     const FVector Pt=Instance.GetLocation();
+     if((Herb || Instance.GetScale3D().X>1.05) && FVector::DistSquared(Pt,Road)<FVector::DistSquared(Focus,Road))Focus=Pt;
+    }
+   }
+   // Keep every blocking proxy visible. Thin only pliable undergrowth.
+   constexpr int32 Keep[]={35,65,100,100};
+   constexpr int32 Reach[]={2600,3500,4600,6100};
+   constexpr int32 TreeRange[]={13000,17000,23500,31000};
+   if(Herb){
+    if(Quality<2)Group.Transforms.RemoveAll([&](const FTransform& T){
+     const auto Location=T.GetLocation();
+     return rb::pine::hash(uint32(FMath::RoundToInt(Location.X*3+Location.Y)))%100u>=uint32(Keep[Quality]);
+    });
+    Instances->SetCullDistances(Reach[Quality]*3/4,Reach[Quality]);
+   }else if(Id<18)Instances->SetCullDistances(TreeRange[Quality]*3/4,TreeRange[Quality]);
+   else if(Id<60)Instances->SetCullDistances(14000,21000);
+   Instances->RegisterComponent();
+   Instances->AddInstances(Group.Transforms,false,false,false);
+   UE_LOG(LogTemp,Display,TEXT("BlackpineKit %d %d"),Id,Group.Transforms.Num());
+  }
  }
  for(int32 I=0;I<17;++I)Parts.Add(NewMesh());
  for(const TCHAR* Kind:{TEXT("Body"),TEXT("Glass"),TEXT("Lens"),TEXT("Rear"),TEXT("Front")}){
@@ -378,9 +480,64 @@ void ATrailRig::UpdateLand(float X)
  LandCenter=Center;
 }
 
+// A camera-local 5 cm texture reconstructed from saved 120 Hz stamps.
+// R stores rut depth in 34 cm units, G displaced shoulder, B wet contact.
+void ATrailRig::RefreshTracks()
+{
+ const auto& S=Drive->s;
+ if(BendingPlants){
+  BendingPlants->SetVectorParameterValue(TEXT("Car"),FLinearColor(S.x,S.y,rb::FleetSpecs[rb::Selected].nose));
+  BendingPlants->SetVectorParameterValue(TEXT("Heading"),FLinearColor(rb::cosr(S.yaw),rb::sinr(S.yaw),rb::HalfTrack+.16f));
+ }
+ if(GroundCover){
+  GroundCover->SetVectorParameterValue(TEXT("Car"),FLinearColor(S.x,S.y,rb::FleetSpecs[rb::Selected].nose));
+  GroundCover->SetVectorParameterValue(TEXT("Heading"),FLinearColor(rb::cosr(S.yaw),rb::sinr(S.yaw),rb::HalfTrack+.16f));
+ }
+ if(!Tracks || (S.elapsed>=LastStamp && S.elapsed-LastStamp<.075f && ReviewIndex<0))return;
+ const bool Forward=S.elapsed>=LastStamp;
+ LastStamp=S.elapsed;
+ constexpr int32 W=1024,H=512;
+ const float X=FMath::GridSnap(S.x,4.f),Y=FMath::GridSnap(S.y,4.f);
+ const float Latest=S.rutCount?S.ruts[(S.rutNext+rb::RutCells-1)%rb::RutCells].depth:0.f;
+ if(Forward && ReviewIndex<0 && StampNext==S.rutNext && StampCount==S.rutCount &&
+    Latest==StampDepth && (!S.rutCount || (StampX==X && StampY==Y)))return;
+ StampX=X;StampY=Y;StampDepth=Latest;StampNext=S.rutNext;StampCount=S.rutCount;
+ auto* Data=static_cast<FColor*>(FMemory::MallocZeroed(W*H*sizeof(FColor)));
+ auto Stamp=[&](float Px,float Py,float Yaw,float Depth){
+  if(rb::absr(Px-X)>26 || rb::absr(Py-Y)>13.3f)return;
+  const float C=rb::cosr(Yaw),D=rb::sinr(Yaw);
+  const float U=(Px-X)*20+W/2-.5f,V=(Py-Y)*20+H/2-.5f;
+  for(int32 J=FMath::Max(0,int32(V)-9);J<=FMath::Min(H-1,int32(V)+9);J++)
+   for(int32 I=FMath::Max(0,int32(U)-9);I<=FMath::Min(W-1,int32(U)+9);I++){
+    const float A=(I-U)*C+(J-V)*D,B=rb::absr((J-V)*C-(I-U)*D);
+    const float Edge=rb::pine::bell(A,3.9f,5.7f);
+    const float Core=Edge*rb::pine::bell(B,2.1f,4.0f);
+    FColor& T=Data[J*W+I];
+    T.R=FMath::Max(T.R,uint8(FMath::Min(255.f,750.f*Depth*Core)));
+    T.G=FMath::Max(T.G,uint8(Edge*rb::pine::bell(B-4.6f,.3f,1.75f)*FMath::Min(255.f,1900.f*Depth)));
+    T.B=FMath::Max(T.B,uint8(Core*230));
+   }
+ };
+ for(int32 J=0;J<S.rutCount;J++){
+  const auto& R=S.ruts[J];
+  if(rb::absr(R.x-X)>29 || rb::absr(R.y-Y)>17)continue;
+  for(int32 I=0;I<4;I++){
+   const auto Offset=rb::rotate({rb::axisX(I),rb::axisY(I),0},R.yaw,0,0);
+   const float Px=R.x+Offset.x,Py=R.y+Offset.y;
+   const float Mud=rb::mud(Px,Py);
+   if(Mud>.04f)Stamp(Px,Py,R.yaw,rb::minr(R.depth,.34f*Mud));
+  }
+ }
+ for(auto& M:Soil)M->SetVectorParameterValue(TEXT("Center"),FLinearColor(X-500.f,Y,0));
+ auto* Rect=new FUpdateTextureRegion2D(0,0,0,0,W,H);
+ Tracks->UpdateTextureRegions(0,1,Rect,W*4,4,reinterpret_cast<uint8*>(Data),
+  [](uint8* Bytes,const FUpdateTextureRegion2D* Area){FMemory::Free(Bytes);delete Area;});
+}
+
 void ATrailRig::Refresh()
 {
  const auto& S=Drive->s;
+ if(Tracks || GroundCover || BendingPlants)RefreshTracks();
  if(Exploration)StreamWorld(S.x,S.y);
  else if(TrailRuntime::BlackpineDetail())UpdateLand(S.x);
  for(auto& M:DirtMaterials)if(M){
@@ -401,8 +558,12 @@ void ATrailRig::Refresh()
    static const FName Hubs[]={TEXT("Hub0"),TEXT("Hub1"),TEXT("Hub2"),TEXT("Hub3")};
    const float HubX=float(Center.X*.01),HubY=float(Center.Y*.01);
    const float Submerged=FMath::Clamp(rb::water(HubX,HubY)*7.f,0.f,1.f);
-   FordMaterial->SetVectorParameterValue(Hubs[I],FLinearColor(HubX,HubY,Submerged));
-   if(I==0)FordMaterial->SetScalarParameterValue(TEXT("DrivePower"),FMath::Min(1.f,FMath::Abs(S.speed)*.16f+S.slip*.45f));
+   FordMaterial->SetVectorParameterValue(Hubs[I],FLinearColor(HubX-500.f,HubY,Submerged));
+   if(I==0){
+    const float Sign=S.speed<0?-1.f:1.f;
+    FordMaterial->SetVectorParameterValue(TEXT("Motion"),FLinearColor(Sign*rb::cosr(S.yaw),Sign*rb::sinr(S.yaw),S.speed));
+    FordMaterial->SetScalarParameterValue(TEXT("DrivePower"),FMath::Min(1.f,FMath::Abs(S.speed)*.16f+S.slip*.45f));
+   }
   }
   const FQuat Carrier=Body*FQuat(FVector::UpVector,rb::wheelSteer(S,I));
   Parts[I+1]->SetWorldLocationAndRotation(Center,Carrier*FQuat(FVector::RightVector,S.rotation[I]));
@@ -421,7 +582,7 @@ void ATrailRig::Refresh()
  }
  if(Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
   TrailRuntime::Batch Cable;rb::Builder<TrailRuntime::Batch> G{Cable};
-  G.dynamic(*Drive,TrailRuntime::BlackpineDetail());
+  G.dynamic(*Drive,TrailRuntime::BlackpineDetail(),Tracks!=nullptr);
   Cable.Apply(Lines,Palette,TrailRuntime::BlackpineDetail()?Paint.Get():nullptr);
   Rebuild=0;
  }
@@ -573,10 +734,13 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
 void ATrailRig::ReviewFrameTick()
 {
  static constexpr int Stops[4][3]={{192,472,495},{230,458,0},{208,464,0},{134,472,0}};
- if(ReviewIndex>=3 || !Stops[rb::Region][ReviewIndex]){
+ static constexpr int DetailStops[]={192,192,192,192,192,472,472,495};
+ static constexpr const TCHAR* Names[]={TEXT("Ground"),TEXT("Leaf"),TEXT("Rock"),TEXT("Cliff"),TEXT("Sky"),TEXT("Shore"),TEXT("Ford"),TEXT("Ruts")};
+ const bool Close=rb::Region==0 && FParse::Param(FCommandLine::Get(),TEXT("HabitatClose"));
+ if(Close?ReviewIndex>=8:(ReviewIndex>=3 || !Stops[rb::Region][ReviewIndex])){
   FPlatformMisc::RequestExit(false);return;
  }
- const int Stop=Stops[rb::Region][ReviewIndex];
+ const int Stop=Close?DetailStops[ReviewIndex]:Stops[rb::Region][ReviewIndex];
  const auto& S=Drive->s;
  if(ReviewFrame==0){
   for(int I=0;I<18000 && S.x<Stop;I++){
@@ -602,15 +766,34 @@ void ATrailRig::ReviewFrameTick()
   const float Z=FMath::Max(S.z+1.34f+6.45f*.245f-Blend*1.52f,rb::ground(X,Y)+1.1f);
   Follow->SetFieldOfView(2.f*FMath::Atan(.456f*16.f/9.f)/rb::deg);
   Follow->SetWorldLocationAndRotation(FVector(X,Y,Z)*100.,FRotator(FMath::Atan2(S.z+1.17f-Z,Range+.72f)/rb::deg,Yaw/rb::deg,0));
+  if(Close){
+   const FVector P=GetActorLocation();
+   FVector Camera,Target;
+   float Lens=58;
+   switch(ReviewIndex){
+    case 0: Camera=P+FVector(588,234,43);Target=P+FVector(0,0,64);break;
+    case 1: Camera=LeafTarget+FVector(-96,44,76);Target=LeafTarget+FVector(0,0,27);Lens=49;break;
+    case 2: Camera=RockTarget+FVector(-532,-315,278);Target=RockTarget+FVector(0,0,53);break;
+    case 3: Camera=FVector(14300,8560,2830);Target=FVector(13300,11200,3370);break;
+    case 4: Camera=P+FVector(-110,0,289);Target=P+FVector(1690,-650,830);Lens=80;break;
+    case 5: Camera=FVector(46800,-928,430);Target=FVector(47050,-1560,411);break;
+    case 6: Camera=P+FVector(459,365,100);Target=P+FVector(45,0,103);break;
+    default: Camera=P+FVector(-475,-146,64);Target=P+FVector(-117,-106,18);Lens=50;break;
+   }
+   Camera.Z=FMath::Max(Camera.Z,100.*rb::ground(float(Camera.X*.01),float(Camera.Y*.01))+15.);
+   Follow->SetFieldOfView(Lens);
+   Follow->SetWorldLocationAndRotation(Camera,(Target-Camera).Rotation());
+  }
   UE_LOG(LogTemp,Display,TEXT("Habitat M%d-%d vehicle %.4f %.4f %.4f"),rb::Region,Stop,S.x,S.y,S.z);
  }
- if(++ReviewFrame==100){
+ if(ReviewFrame==5 && Tracks)RefreshTracks();
+ if(++ReviewFrame==(Close?180:100)){
   const TCHAR* Folder=FParse::Param(FCommandLine::Get(),TEXT("HabitatBaseline"))?TEXT("Before"):TEXT("After");
-  const FString Output=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Habitat2"),Folder);
+  const FString Output=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Habitat2"),Close?TEXT("Close"):Folder);
   IFileManager::Get().MakeDirectory(*Output,true);
-  FScreenshotRequest::RequestScreenshot(Output/FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop),false,false);
+  FScreenshotRequest::RequestScreenshot(Output/(Close?FString(Names[ReviewIndex])+TEXT(".png"):FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop)),false,false);
  }
- if(ReviewFrame>110 && !FScreenshotRequest::IsScreenshotRequested()){ReviewFrame=0;ReviewIndex++;}
+ if(ReviewFrame>(Close?190:110) && !FScreenshotRequest::IsScreenshotRequested()){ReviewFrame=0;ReviewIndex++;}
 }
 
 void ATrailRig::Tick(float DeltaSeconds)

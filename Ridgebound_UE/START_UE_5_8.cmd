@@ -68,6 +68,9 @@ echo [2/3] Importing textures and creating materials. Wait for completion...
 "%UE%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -run=pythonscript -script="%ROOT%\Tools\prepare_material.py" -unattended -nop4 -nosplash -stdout -FullStdOutLogOutput -nullrhi >"%LOGS%\Surfaces.log" 2>&1
 if errorlevel 1 goto failed
 if not exist "Content\Ridgebound\M_Trail.uasset" goto failed
+"%UE%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -ExecutePythonScript="%ROOT%\Tools\ue_blackpine_kit.py" -unattended -nop4 -nosplash -stdout -FullStdOutLogOutput -nullrhi >"%LOGS%\BlackpineKit.log" 2>&1
+if errorlevel 1 goto failed
+if not exist "Content\Ridgebound\Habitat2\Blackpine\Kit\BP_33_0.uasset" goto failed
 for %%I in (Plain Dirt Moss Wood Granite Deck Gravel Sludge Needles Stream Lacquer Windshield AlloyMetal Rubber HeadLamp TailLamp Rut) do if not exist "Content\Ridgebound\Look06\M_RB_%%I.uasset" goto failed
 for %%I in (01 02 03 04 05 06 07) do for %%K in (diff nor_dx rough) do if not exist "Content\Ridgebound\Look06\T_RB_%%I_%%K.uasset" goto failed
 if not exist "Content\Ridgebound\Look06\T_RB_08_diff.uasset" goto failed
