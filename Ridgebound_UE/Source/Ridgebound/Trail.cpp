@@ -523,7 +523,7 @@ void ATrailRig::RefreshTracks()
    const auto Offset=rb::rotate({rb::axisX(I),rb::axisY(I),0},R.yaw,0,0);
    const float Px=R.x+Offset.x,Py=R.y+Offset.y;
    const float Mud=rb::mud(Px,Py);
-   if(Mud>.04f)Stamp(Px,Py,R.yaw,rb::minr(R.depth,.34f*Mud));
+   if(Mud>.04f)Stamp(Px,Py,R.yaw,rb::minr(Drive->grooveDepth(J,I),.34f*Mud));
   }
  }
  for(auto& M:Soil)M->SetVectorParameterValue(TEXT("Center"),FLinearColor(X-500.f,Y,0));
@@ -708,6 +708,7 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  if(Tap(EKeys::L)||Tap(EKeys::Gamepad_FaceButton_Top))Drive->act(rb::LowGear);
  if(Tap(EKeys::H)||Tap(EKeys::Gamepad_DPad_Down))Drive->act(rb::Handbrake);
  if(Tap(EKeys::N))Drive->act(rb::Neutral);
+ if(Tap(EKeys::J))Drive->act(rb::CycleDrive);
  if(Tap(EKeys::R)||Tap(EKeys::Gamepad_DPad_Up))Drive->act(rb::Recover);
  if(Tap(EKeys::B)||Tap(EKeys::Gamepad_DPad_Left)){
   for(auto& Lamp:Headlights)Lamp->SetVisibility(!Lamp->IsVisible());

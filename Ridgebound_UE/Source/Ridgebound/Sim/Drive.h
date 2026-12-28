@@ -3,11 +3,12 @@
 #include "Catalog.h"
 #include "Forest.h"
 #include "Fleet.h"
+#include "Tire.h"
 
 namespace rb {
 // Units: metres, newtons, kilograms and seconds. One authoritative 120 Hz simulation.
 // UI actions use rising edges. Continuous axes are sampled by the owning client.
-enum Action {Interact=1,Hook,LowGear,Recover,Drill,Handbrake,NextAnchor,Neutral};
+enum Action {Interact=1,Hook,LowGear,Recover,Drill,Handbrake,NextAnchor,Neutral,CycleDrive};
 enum Notice {Quiet,Loaded,StopFirst,AtMill,AtCamp,Paid,Attached,Released,OutOfReach,
  Repositioned,WinchHint,TooHot,Cleared,NoShortcut,AtLimit};
 constexpr float dt=1.f/120.f;
@@ -146,7 +147,9 @@ struct Drive {
   return best;
  }
  void letGo(){s.anchor=-1;s.tension=0;s.winchLength=0;}
+ #include "WheelForces.inl"
  float wheelSink(int i)const{
+  if(wheelModel())return s.cut[i];
   if(Region!=0 || s.sink<=0)return s.sink;
   const Vec v=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
   return minr(.34f*mud(s.x+v.x,s.y+v.y),s.sink);
@@ -172,9 +175,17 @@ struct Drive {
   damp(s.z,s.heaveRate,mean-(s.stage==1?.018f:0),15.2f);
   for(int i=0;i<4;++i){
    const float plane=s.z+axisX(i)*s.pitch+axisY(i)*s.roll;
-   const float compression=clampr(h[i]-plane,-.105f,.08f);
+   const float travel=h[i]-plane;
+   const float compression=clampr(travel,-.105f,.08f);
    const float rate=snap?0.f:(compression-s.travel[i])/dt;
    s.loads[i]=maxr(0,mass()*2.4525f+compression*34200.f+rate*(rate>0?2600.f:1800.f));
+   if(wheelModel()){
+    const float cg=centerHeight()+(s.stage==1?.07f:0);
+    const float fore=(i<2?-1.f:1.f)*mass()*cg*(s.accel+9.81f*sinr(s.pitch))/(4*HalfBase);
+    const float side=(i%2?-1.f:1.f)*mass()*cg*(lateral+9.81f*sinr(s.roll))/(4*HalfTrack);
+    const float bump=clampr(travel-.055f,0,.09f);
+    s.loads[i]=travel<-.105f?0:maxr(0,s.loads[i]+fore+side+bump*bump*720000);
+   }
    s.wheelZ[i]=Radius+compression;s.travel[i]=compression;
   }
  }
@@ -187,9 +198,11 @@ struct Drive {
    s.x=p.x;s.y=p.y;s.yaw=p.yaw;
   }
   s.spin=0;s.speed=0;s.steer=0;s.sink=0;s.slip=0;s.stuck=0;s.hand=1;s.neutral=0;s.gear=1;
+  for(int i=0;i<4;i++)s.cut[i]=s.spinSlip[i]=0;
+  s.immersion=s.stalled=0;dash=Instruments{};
   letGo();contacts(true);
  }
- void begin(){s=State{};if(tour::grid){s.x=tour::route[0].x;s.y=tour::route[0].y;}place(0,0);notice=Quiet;noticeTime=0;saveDue=false;}
+ void begin(){s=State{};if(wheelModel() && Selected==10)s.driveMode=2;if(tour::grid){s.x=tour::route[0].x;s.y=tour::route[0].y;}place(0,0);notice=Quiet;noticeTime=0;saveDue=false;}
  bool restore(const State& q){
   if(!validState(q))return false;
   s=q;s.speed=0;s.hand=1;s.steer=0;s.tension=0;
@@ -215,6 +228,9 @@ struct Drive {
    if(n<0){tell(OutOfReach);return;}
    s.anchor=n;s.winchLength=anchorRange(n)+.08f;tell(Attached);
   }else if(action==Handbrake)s.hand=!s.hand;
+  else if(action==CycleDrive && wheelModel() && absr(s.speed)<.25f){
+   s.driveMode=(s.driveMode+1)%3;saveDue=true;
+  }
   else if(action==Neutral)s.neutral=!s.neutral;
   else if(action==LowGear){s.low=!s.low;s.gear=1;s.neutral=0;}
   else if(action==Recover){
@@ -222,6 +238,7 @@ struct Drive {
   }else if(action==Drill){
    // Caller owns a separate sandbox. No mission state or autosave is carried over.
    begin();place(495,1);s.sink=.29f;s.grime=.92f;s.wetness=.88f;s.dust=.14f;s.stage=1;s.low=1;s.checkpoint=410;
+   for(auto& d:s.cut)d=s.sink;
    s.branch=1;s.route=1;s.passed=2;contacts(true);tell(WinchHint);
   }
  }
@@ -253,11 +270,20 @@ struct Drive {
  }
  void stamp(){
   if(s.soft<.08f)return;
-  Track& last=s.ruts[(s.rutNext+RutCells-1)%RutCells];
-  if(s.rutCount && hypot2(last.x-s.x,last.y-s.y)<.40f){last.depth=maxr(last.depth,s.sink);return;}
-  s.ruts[s.rutNext]={s.x,s.y,s.yaw,s.sink};
-  s.rutNext=(s.rutNext+1)%RutCells;
-  if(s.rutCount<RutCells)++s.rutCount;
+  int j=(s.rutNext+RutCells-1)%RutCells;
+  Track& last=s.ruts[j];
+  if(s.rutCount && hypot2(last.x-s.x,last.y-s.y)<.40f)last.depth=maxr(last.depth,s.sink);
+  else{
+   j=s.rutNext;
+   s.ruts[j]={s.x,s.y,s.yaw,s.sink};
+   for(auto& b:s.groove[j])b=0;
+   s.rutNext=(j+1)%RutCells;
+   if(s.rutCount<RutCells)++s.rutCount;
+  }
+  for(int i=0;i<4;i++){
+   auto& b=s.groove[j][i];
+   b=static_cast<unsigned char>(maxr(float(b),minr(255.f,wheelSink(i)*750.f+.5f)));
+  }
  }
  void progress(){
   if(s.stage!=1)return;
@@ -276,7 +302,7 @@ struct Drive {
   noticeTime=maxr(0,noticeTime-dt);s.elapsed+=dt;
   s.steer=approach(s.steer,clampr(steer,-1,1),dt*3.4f);
   s.soft=mud(s.x,s.y);s.ford=water(s.x,s.y);
-  if(Region==0){
+  if(Region==0 || wheelModel()){
    float soil=0,depth=0;
    for(int i=0;i<4;i++){
     Vec w=rotate({axisX(i),axisY(i),0},s.yaw,0,0);
@@ -288,7 +314,8 @@ struct Drive {
   if(absr(pedal)>.08f || reel>0)s.hand=0;
   if(pedal*s.speed<0 && absr(s.speed)>.25f){brake=1;pedal=0;}
   if(s.hand)brake=1;
-  if(s.neutral || brake>.1f)pedal=0;
+  if(wheelModel())flood(water(s.x+cosr(s.yaw)*HalfBase,s.y+sinr(s.yaw)*HalfBase));
+  if(s.stalled || s.neutral || brake>.1f)pedal=0;
   const float previousSpeed=s.speed;
   const float v=absr(s.speed),weight=mass()*9.81f;
   const float gears[4]={4.15f,2.49f,1.62f,1.12f};
@@ -297,39 +324,43 @@ struct Drive {
   else if(s.rpm<1450 && s.gear>1)--s.gear;
   const float ratio=gears[s.gear-1]*(articulated()?5.21f:4.12f)*(s.low?2.32f:1.f);
   s.rpm=approach(s.rpm,clampr(v*ratio*(9.5492966f/Radius)+absr(pedal)*(450+750*s.slip),800,4200),dt*4800);
+  if(s.stalled)s.rpm=0;
   const float force=absr(pedal)*minr(torqueNm(s.rpm)*(FleetSpecs[Selected].peak/630.f),FleetSpecs[Selected].hp*7121.f/maxr(1.f,s.rpm))*ratio*.84f/Radius;
-  float grip=0;
-  for(int i=0;i<4;i++)grip+=minr(weight*.25f,s.loads[i]);
-  const float wet=s.soft*s.soft;
-  grip*=maxr(.08f,.85f-.69f*wet-.5f*s.sink+(s.low?.10f*s.soft:0.f));
-  if(Region==3)grip*=.94f;
-  if(Region==1)grip*=.84f;
-  const float side=clampr(v*v*absr(s.steer)*.0032f,0,.8f);
-  grip*=sqrtr(1-side*side);
-  s.slip=approach(s.slip,clampr((force-grip)/maxr(1,force),0,1),dt*4);
-  const float pullN=pull(reel);
-  const float bed=s.soft>.1f?rutDepth():0;
-  const float digging=wet*(.023f+s.slip*.27f)*absr(pedal)*(s.low?.4f:1.f);
-  const float previousSink=s.sink;
-  s.sink=clampr(s.sink+dt*(digging-(v*.055f+.014f+pullN*.000005f)),0,.34f*s.soft);
-  s.sink=maxr(s.sink,minr(.34f*s.soft,bed*.87f));
-  if(Region==0 && s.soft>.02f){
-   // Fresh soil compresses even at rolling speed. A spinning wheel cuts deeper.
-   const float pressure=clampr(mass()/2700.f,.72f,1.35f);
-   const float support=wet*(.018f+.060f/(1.f+.55f*v))*pressure;
-   const float cut=wet*s.slip*absr(pedal)*(s.low?.06f:.145f)/(1.f+.6f*v*v);
-   const float limit=minr(.34f*s.soft, support+cut);
-   if(pullN<1 && s.sink<limit)s.sink=minr(limit,maxr(s.sink,previousSink+dt*(.26f+.18f*s.slip)));
+  if(wheelModel())wheelStep(pedal,brake,ratio,force,reel);
+  else{
+   float grip=0;
+   for(int i=0;i<4;i++)grip+=minr(weight*.25f,s.loads[i]);
+   const float wet=s.soft*s.soft;
+   grip*=maxr(.08f,.85f-.69f*wet-.5f*s.sink+(s.low?.10f*s.soft:0.f));
+   if(Region==3)grip*=.94f;
+   if(Region==1)grip*=.84f;
+   const float side=clampr(v*v*absr(s.steer)*.0032f,0,.8f);
+   grip*=sqrtr(1-side*side);
+   s.slip=approach(s.slip,clampr((force-grip)/maxr(1,force),0,1),dt*4);
+   const float pullN=pull(reel);
+   const float bed=s.soft>.1f?rutDepth():0;
+   const float digging=wet*(.023f+s.slip*.27f)*absr(pedal)*(s.low?.4f:1.f);
+   const float previousSink=s.sink;
+   s.sink=clampr(s.sink+dt*(digging-(v*.055f+.014f+pullN*.000005f)),0,.34f*s.soft);
+   s.sink=maxr(s.sink,minr(.34f*s.soft,bed*.87f));
+   if(Region==0 && s.soft>.02f){
+    // Fresh soil compresses even at rolling speed. A spinning wheel cuts deeper.
+    const float pressure=clampr(mass()/2700.f,.72f,1.35f);
+    const float support=wet*(.018f+.060f/(1.f+.55f*v))*pressure;
+    const float cut=wet*s.slip*absr(pedal)*(s.low?.06f:.145f)/(1.f+.6f*v*v);
+    const float limit=minr(.34f*s.soft, support+cut);
+    if(pullN<1 && s.sink<limit)s.sink=minr(limit,maxr(s.sink,previousSink+dt*(.26f+.18f*s.slip)));
+   }
+   stamp();
+   const float sinkDrag=Region==0?.87f/(1.f+.35f*v):.87f;
+   const float drag=weight*((Region==2?.041f:.021f)+.16f*wet+sinkDrag*s.sink+.095f*s.ford)+v*v*3.7f;
+   const float motor=(pedal<0?-1.f:1.f)*minr(force,grip);
+   const float applied=motor+pullN-weight*sinr(s.pitch);
+   const float resist=drag+brake*weight*(s.hand?1.15f:.68f);
+   s.speed=approach(s.speed+dt*applied/mass(),0,dt*resist/mass());
   }
-  stamp();
-  const float sinkDrag=Region==0?.87f/(1.f+.35f*v):.87f;
-  const float drag=weight*((Region==2?.041f:.021f)+.16f*wet+sinkDrag*s.sink+.095f*s.ford)+v*v*3.7f;
-  const float motor=(pedal<0?-1.f:1.f)*minr(force,grip);
-  const float applied=motor+pullN-weight*sinr(s.pitch);
-  const float resist=drag+brake*weight*(s.hand?1.15f:.68f);
-  s.speed=approach(s.speed+dt*applied/mass(),0,dt*resist/mass());
   s.speed=clampr(s.speed,-5.4f,articulated()?16.f:22.f);
-  const float turn=s.steer*.458f/(1+.012f*v*v);
+  const float turn=s.steer*.458f/(1+.012f*v*v)*(wheelModel()?dash.steering:1.f);
   s.stopLight=brake>.1f?1.f:0.f;
   // Film adheres with rotation and slip. Ford water washes it off. Persist in the trial slot.
   const float wash=s.ford*(.08f+.038f*v);
@@ -367,7 +398,7 @@ struct Drive {
   s.accel+=dt*12.f*(clampr((s.speed-previousSpeed)/dt,-9,6)-s.accel);
   for(int i=0;i<4;i++){
    float vLocal=s.speed*(1-axisY(i)*turn/(2*HalfBase))/cosr(wheelSteer(s,i));
-   s.rotation[i]=wrap(s.rotation[i]+dt*(vLocal+pedal*s.slip*4)/Radius);
+   s.rotation[i]=wrap(s.rotation[i]+dt*(vLocal+(wheelModel()?dash.tire[i].slip:pedal*s.slip*4))/Radius);
   }
   // The legacy spare angle now stores the trailer hinge for tractors. Wheel roll is already per corner.
   if(articulated()){
