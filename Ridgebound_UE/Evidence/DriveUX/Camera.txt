@@ -1,0 +1,3 @@
+[2026.12.28-16.51.34:308][ 77]LogTemp: Display: CameraCheck 76 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-16.51.35:069][ 99]LogTemp: Display: CameraCheck 98 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-16.51.36:067][155]LogTemp: Display: CameraCheck 154 yaw=0.0000 tilt=0.0000 distance=6.4500

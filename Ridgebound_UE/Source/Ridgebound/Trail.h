@@ -38,6 +38,7 @@ class ATrailRig : public APawn
  GENERATED_BODY()
 public:
  ATrailRig();
+ virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
  virtual void BeginPlay() override;
  virtual void Tick(float DeltaSeconds) override;
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -70,6 +71,8 @@ private:
  UPROPERTY() TObjectPtr<UTrailSlot> Pending;
  bool bWriting=false,bQueued=false;
  int32 Generation=0;
+ bool bInputReady=false;
+ float TargetOrbit=0, Tilt=0, TargetTilt=0, Zoom=6.45f;
  float Accum=0, SaveClock=0, Orbit=0, Distance=6.45f, Rebuild=1, ResetHeld=0;
  FRidgeTerrainData* Exploration=nullptr;
  UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Tiles;

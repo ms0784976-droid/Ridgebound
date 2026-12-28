@@ -25,15 +25,33 @@ void ATrailHUD::DrawHUD()
  auto Text=[&](float X,float Y,const FString& Label,FLinearColor Tint,float Size=1.25f){
   DrawText(Label,Tint,X*Scale,Y*Scale,GEngine->GetSmallFont(),Scale*Size,false);
  };
- Panel(35,32,395,117,Ink);Panel(35,32,5,117,Gold);
- Text(56,46,Rig->bExercise?TEXT("DRIVING DRILL   /   UNSAVED"):(rb::Region==1?TEXT("WHITEFALL MOUNTAINS"):rb::Region==2?TEXT("RED MESA DESERT"):rb::Region==3?TEXT("TIDEWATER DELTA"):TEXT("BLACKPINE FOREST   /   01")),Gold);
- if(rb::tour::grid){
-  const int32 Nearest=rb::tour::nearest(S.x,S.y);
-  const auto& P=rb::tour::route[Nearest];
-  Text(56,73,TEXT("Free exploration   /   Perimeter"),White,1.48f);
-  Text(56,105,FString::Printf(TEXT("Trail offset %.0f m     Elevation %.0f m"),rb::hypot2(P.x-S.x,P.y-S.y),S.z),White);
-  Panel(56,133,349,4,FLinearColor::Gray);
-  Panel(56,133,349.f*Nearest/rb::tour::count,4,Gold);
+ const bool Details=Rig->bStopped || PlayerOwner->IsInputKeyDown(EKeys::Tab);
+ const TCHAR* Mode=S.driveMode==0?TEXT("AWD"):S.driveMode==1?TEXT("FWD"):TEXT("RWD");
+ const FLinearColor Dim(.54f,.61f,.60f),Track(.12f,.15f,.14f);
+ const float GaugeX=W-205,GaugeY=H-111;
+ Panel(GaugeX,GaugeY,177,83,Ink);
+ for(int I=0;I<16;I++)Panel(GaugeX+11+I*9.8f,GaugeY+10,8,4,I*262.5f<S.rpm?Gold:Track);
+ Text(GaugeX+12,GaugeY+15,FString::Printf(TEXT("%02d"),FMath::RoundToInt(rb::absr(S.speed)*3.6f)),White,2.8f);
+ Text(GaugeX+14,GaugeY+59,TEXT("KM/H"),Dim,1.03f);
+ const FString Gear=S.hand?TEXT("PARK"):S.neutral?TEXT("N"):S.speed<-.1f?TEXT("REV"):S.low?TEXT("LOW"):FString::Printf(TEXT("D%d"),S.gear);
+ Text(GaugeX+102,GaugeY+22,Gear,Gold,1.75f);
+ Text(GaugeX+103,GaugeY+56,Mode,White,1.18f);
+ if(S.sink>.035f || S.ford>.04f){
+  Panel(GaugeX,GaugeY-30,177,27,Ink);
+  Text(GaugeX+11,GaugeY-26,FString::Printf(TEXT("%s    %d cm"),S.ford>.04f?TEXT("WATER"):TEXT("MUD"),FMath::RoundToInt(100*(S.ford>.04f?S.ford:S.sink))),Gold);
+ }
+ FString Objective=Rig->bExercise?TEXT("DRILL    /    UNSAVED"):rb::tour::grid?TEXT("EXPLORE"):
+  S.stage==0?TEXT("E    Load supplies"):S.stage==2?TEXT("Delivery complete"):S.x>1190?TEXT("E    Unload at camp"):
+  FString::Printf(TEXT("Lookout     %d m"),FMath::Max(0,FMath::RoundToInt(1200-S.x)));
+ Panel(28,26,248,42,Ink);Panel(28,26,4,42,Gold);
+ Text(45,35,Objective,White,1.36f);
+ if(S.stage==1 && !rb::tour::grid && !Rig->bExercise){
+  for(int I=0;I<4;I++)Panel(32+61*I,65,58,3,S.passed>I?Gold:Track);
+ }
+ if(!Details){
+  Panel(28,H-61,133,33,Ink);Text(39,H-55,TEXT("TAB   Controls"),White,1.14f);
+ }
+ if(rb::tour::grid && Details){
   const float MX=W-156,MY=268;
   Panel(MX-110,MY-110,220,220,Ink);
   for(int32 K=0;K<rb::tour::count;K+=8){
@@ -42,24 +60,12 @@ void ATrailHUD::DrawHUD()
    DrawLine((MX+A.y*.055f)*Scale,(MY-(A.x-600)*.055f)*Scale,(MX+B.y*.055f)*Scale,(MY-(B.x-600)*.055f)*Scale,Gold,2.f*Scale);
   }
   Panel(MX+S.y*.055f-4,MY-(S.x-600)*.055f-4,8,8,White);
- }else{
- Text(56,73,Rig->bExercise && S.stage==0?TEXT("F4   Leave impact drill"):S.stage==0?TEXT("E   Secure the supply crates"):(S.stage==2?TEXT("DELIVERED   +180 trial CR"):
-     S.x>1190?TEXT("Stop and press E to unload"):TEXT("Reach the fire lookout")),White,1.48f);
- Text(56,105,FString::Printf(TEXT("%d m left    |    %d / 4 gates    |    %d kg"),
-  FMath::Max(0,FMath::RoundToInt(1200-S.x)),S.passed,S.stage==1?350:0),White);
- Panel(56,133,349,4,FLinearColor::Gray);
- Panel(56,133,349*rb::clampr(S.x/1200,0,1),4,Gold);
  }
- Panel(W-332,32,298,108,Ink);
- Text(W-315,45,FString::Printf(TEXT("%s    /    SLOT %d    %d CR"),TrailFleet::Title(),Rig->Slot,S.credits),Gold);
- Text(W-315,68,FString::Printf(TEXT("%02d km/h    %s    %d rpm"),FMath::RoundToInt(rb::absr(S.speed)*3.6f),
-  S.hand?TEXT("P"):S.neutral?TEXT("N"):S.speed<-.1f?TEXT("R"):S.low?TEXT("LOW"):S.driveMode==2?TEXT("RWD"):S.driveMode==1?TEXT("FWD"):TEXT("4WD"),int(S.rpm)),White,1.5f);
- Text(W-315,104,FString::Printf(TEXT("Mud %d cm   Water %d cm   Slip %d%%"),int(S.sink*100),int(S.ford*100),int(S.slip*100)),White);
  if(!rb::tour::grid && S.x>280 && S.x<355)Text(W*.5f-163,76,TEXT("LEFT   High trail      /      RIGHT   River ford"),Gold);
- if(S.anchor>=0){
-  Panel(W-332,150,298,68,Ink);
-  Text(W-315,160,FString::Printf(TEXT("Cable %.1f m   %.1f kN   Heat %d%%"),S.winchLength,S.tension*.001f,int(S.heat*100)),Gold);
-  Text(W-315,185,S.hot?TEXT("Cooling down"):TEXT("Q   Pull     Z   Pay out     F   Unhook"),White);
+ if(S.anchor>=0 && !Details){
+  Panel(28,H-133,340,68,Ink);
+  Text(41,H-124,FString::Printf(TEXT("%.1f m      %.1f kN     Heat %d%%"),S.winchLength,S.tension*.001f,int(S.heat*100)),Gold);
+  Text(41,H-97,S.hot?TEXT("Cooling down"):TEXT("Q   Pull     Z   Pay out     F   Unhook"),White);
  }
  const TCHAR* Alerts[]={TEXT(""),TEXT("Cargo secured   /   350 kg"),TEXT("Stop before handling cargo"),
   TEXT("Return to the sawmill"),TEXT("Unload at the camp"),TEXT("Cargo delivered   /   +180 trial CR"),
@@ -68,21 +74,14 @@ void ATrailHUD::DrawHUD()
   TEXT("Winch ready"),TEXT("Cross each gate before delivery"),TEXT("Obstacle   /   Reverse or press R"),TEXT("Field service complete")};
  FString Note=Rig->MessageSeconds>0?Rig->Message:TEXT("");
  if(D.noticeTime>0 && D.notice>0 && D.notice<int32(UE_ARRAY_COUNT(Alerts)))Note=Alerts[D.notice];
- if(D.solids() && (S.frameLoss>0 || S.axleLoss>0 || S.engineLoss>0)){
-  const float Y=rb::tour::grid?392.f:235.f;
-  Panel(W-332,Y,298,105,Ink);
-  Text(W-315,Y+9,TEXT("VEHICLE HEALTH"),Gold);
-  Text(W-315,Y+35,FString::Printf(TEXT("Body %.0f%%    Axles %.0f%%    Engine %.0f%%"),
-   100*(1-S.frameLoss),100*(1-S.axleLoss),100*(1-S.engineLoss)),White,1.03f);
-  Text(W-315,Y+60,FString::Printf(TEXT("Cooling load %.0f%%"),100*S.coolantHeat),S.coolantHeat>.35f?Gold:White,1.03f);
-  Text(W-315,Y+80,TEXT("Stop   /   H  Park    T  Repair"),Gold,1.06f);
- }
+ if(D.wheelModel() && S.stuck>1.6f && S.anchor<0)
+  Note=S.driveMode!=0?TEXT("Stop   /   J to select AWD"):!S.low?TEXT("L   Low range    /    W to climb out"):TEXT("Reverse straight, then ease forward");
  if(D.recoveryWait>0)Note=TEXT("Repositioning   /   Please wait");
  else if(S.coolantHeat>.35f)Note=TEXT("Hot engine   /   Park and repair");
  if(S.stalled)Note=TEXT("Engine flooded   /   R  Recover");
  else if(S.immersion)Note=TEXT("Intake submerged   /   Reverse now");
 #if !UE_BUILD_SHIPPING
- if(D.wheelModel() && Rig->bTelemetry){
+ if(D.wheelModel() && Rig->bTelemetry && !Details){
   const auto& M=D.dash;
   const TCHAR* Corners[]={TEXT("FL"),TEXT("FR"),TEXT("RL"),TEXT("RR")};
   const TCHAR* Beds[]={TEXT("--"),TEXT("Dry"),TEXT("Gravel"),TEXT("Mud"),TEXT("Ford"),TEXT("Snow")};
@@ -102,25 +101,36 @@ void ATrailHUD::DrawHUD()
   Text(53,415,rb::Region==0 && !rb::tour::grid?TEXT("F4  Impact    F7  Mud    F3  Hide"):rb::tour::grid?TEXT("F3  Hide telemetry"):TEXT("F4  Impact    F3  Hide"),White,1.15f);
  }
 #endif
- if(!Note.IsEmpty()){
-  Panel(W*.5f-206,H-165,412,46,Ink);Text(W*.5f-189,H-154,Note,White,1.45f);
- }
+ if(Details){
+  const float Left=W*.5f-310,Top=H*.5f-204;
+  Panel(Left,Top,620,408,FLinearColor(.009f,.014f,.014f,.96f));
+  Panel(Left,Top,620,4,Gold);
+  auto Row=[&](int I,const FString& Key,const FString& Label){
+   Text(Left+24,Top+61+25*I,Key,Gold,1.13f);
+   Text(Left+196,Top+61+25*I,Label,White,1.15f);
+  };
+  Text(Left+24,Top+17,Rig->bStopped?TEXT("PAUSED    /    P   Resume"):TrailFleet::Title(),White,1.65f);
+  Text(Left+394,Top+22,FString::Printf(TEXT("Slot %d     %d CR"),Rig->Slot,S.credits),Gold);
+  Row(0,TEXT("WASD   Space   H"),TEXT("Drive    /    Brake    /    Park"));
+  Row(1,TEXT("Mouse   Wheel   V"),TEXT("Look    /    Zoom    /    Camera distance"));
+  Row(2,TEXT("Middle click   B"),TEXT("Reset camera    /    Lights"));
+  Row(3,TEXT("L   Shift   N   J"),TEXT("Low    /    Crawl    /    Neutral    /    Drive at rest"));
+  Row(4,TEXT("E   F   C   Q/Z"),TEXT("Cargo    /    Hook    /    Anchor    /    Reel"));
+  Row(5,TEXT("R   H + T"),TEXT("Recover    /    Park, then repair"));
+  Row(6,TEXT("P   F5   F9   F6"),TEXT("Pause    /    Save    /    Load    /    Next slot"));
+  Row(7,TEXT("Backspace"),TEXT("Hold 2 seconds while paused to reset slot"));
 #if !UE_BUILD_SHIPPING
- if(D.wheelModel() && !Rig->bTelemetry)Text(55,H-131,TEXT("F3   Tire telemetry     J   Drive mode     Shift   Crawl"),Gold);
+  if(D.wheelModel() && !rb::tour::grid)
+   Row(8,TEXT("F3   F4   F8"),rb::Region==0?TEXT("Tires    /    Impact    /    Rescue      F7   Mud"):TEXT("Tires    /    Impact    /    Rescue"));
 #endif
- Panel(35,H-105,W-70,72,Ink);
- if(rb::tour::grid){
-  Text(55,H-95,TEXT("WASD  Drive    SPACE  Brake    L  Low range    H  Park    R  Return to trail    V  Camera    B  Lights"),White);
-  Text(55,H-66,TEXT("F5  Save    F9  Load    F6  Next slot    P  Pause    RMB  Orbit    N  Neutral"),Gold);
- }else{
- Text(55,H-95,TEXT("WASD  Drive     SPACE  Brake     E  Cargo     L  Low range     F  Winch     C  Next anchor     Q/Z  Reel     H  Park     R  Recover     V  Camera    B  Lights"),White);
- Text(55,H-66,TEXT("F5  Save     F9  Load     F6  Next slot     F8  Toggle rescue drill     P  Pause     Hold RMB to orbit     N  Neutral"),Gold);
+  Panel(Left+24,Top+299,572,1,Track);
+  Row(10,TEXT("Condition"),FString::Printf(TEXT("Body %.0f%%    Axles %.0f%%    Engine %.0f%%"),100*(1-S.frameLoss),100*(1-S.axleLoss),100*(1-S.engineLoss)));
+  Row(11,TEXT("Route"),FString::Printf(TEXT("%d / 4 gates     %d kg     %.0f m elevation"),S.passed,S.stage==1?350:0,S.z));
+  Row(12,TEXT("Traction"),FString::Printf(TEXT("Slip %.0f%%    Mud %.0f cm    Water %.0f cm"),S.slip*100,S.sink*100,S.ford*100));
  }
- if(Rig->bMissingPaint)Text(41,167,TEXT("Material missing   /   Run Tools/Unreal.ps1 Build"),Gold);
- if(Rig->bStopped){
-  Panel(W*.5f-194,H*.5f-50,388,100,Ink);
-  Text(W*.5f-160,H*.5f-28,TEXT("PAUSED    /    P  Resume"),Gold,2);
-  Text(W*.5f-160,H*.5f+3,TEXT("F5  Save     F9  Load     F6  Switch slot"),White);
-  Text(W*.5f-160,H*.5f+26,TEXT("Hold Backspace for 2s to restart slot"),White,1.f);
+ if(Rig->bMissingPaint)Note=TEXT("Material missing   /   Run Unreal Build");
+ if(!Note.IsEmpty()){
+  const float TY=Details?H*.5f+214:H-89;
+  Panel(W*.5f-218,TY,436,39,Ink);Text(W*.5f-201,TY+8,Note,White,1.24f);
  }
 }

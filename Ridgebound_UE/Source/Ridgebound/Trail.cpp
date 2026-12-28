@@ -1,4 +1,7 @@
 #include "Trail.h"
+#include "Components/InputComponent.h"
+#include "InputKeyEventArgs.h"
+#include "GameFramework/PlayerInput.h"
 #include "UnrealClient.h"
 #include "Sound/SoundWaveProcedural.h"
 #include "Components/AudioComponent.h"
@@ -619,7 +622,7 @@ void ATrailRig::Refresh()
   Rebuild=0;
  }
  const FVector Shake=FVector(0,4*rb::sinr(91*S.elapsed),7*rb::cosr(74*S.elapsed))*Drive->shock;
- const FVector Eye=Shake+TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+.24f*Distance+(rb::articulated()?3.25f:0.f)));
+ const FVector Eye=Shake+TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+(.24f+Tilt)*Distance+(rb::articulated()?3.25f:0.f)));
  const FVector Aim=GetActorLocation()+FVector((rb::articulated()?-350:75)*rb::cosr(S.yaw),(rb::articulated()?-350:75)*rb::sinr(S.yaw),rb::articulated()?178:119);
  Follow->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
 }
@@ -640,7 +643,7 @@ void ATrailRig::BeginPlay()
   }
  }
 #if !UE_BUILD_SHIPPING
- bTelemetry=FParse::Param(FCommandLine::Get(),TEXT("WheelHUD"));
+ bTelemetry=FParse::Param(FCommandLine::Get(),TEXT("TireDebug"));
 #endif
  Drive=new rb::Drive();Drive->begin();
  int32 Recent=1;
@@ -669,7 +672,7 @@ bool ATrailRig::Load(int32 Index,bool bInitialize)
   Drive->begin();Drive->restore(Best.data);Generation=int32(Best.serial);
   Status(TEXT("Trail restored  /  Brake on"));
  }else{
-  Drive->begin();Generation=0;Status(Exploration?TEXT("Free exploration  /  Perimeter"):TEXT("Delivery  /  Sawmill"));
+  Drive->begin();Generation=0;MessageSeconds=0;
  }
  LastStamp=-1;StampNext=-1;
  bExercise=false;SaveClock=0;Accum=0;Rebuild=1;
@@ -721,12 +724,26 @@ void ATrailRig::SwitchSlot()
   GConfig->Flush(false,GGameUserSettingsIni);
  }
 }
+void ATrailRig::SetupPlayerInputComponent(UInputComponent* Input)
+{
+ Super::SetupPlayerInputComponent(Input);
+ Input->BindAxisKey(EKeys::MouseX);
+ Input->BindAxisKey(EKeys::MouseY);
+ bInputReady=false;
+}
 void ATrailRig::ReadControls(APlayerController* P,float Seconds)
 {
  auto Held=[P](FKey K){return P->IsInputKeyDown(K);};
  auto Tap=[P](FKey K){return P->WasInputKeyJustPressed(K);};
  auto Axis=[P](FKey K){return P->GetInputAnalogKeyState(K);};
- if(Tap(EKeys::P)||Tap(EKeys::Gamepad_Special_Right))bStopped=!bStopped;
+ const bool Toggle=Tap(EKeys::P)||Tap(EKeys::Gamepad_Special_Right);
+ if(Toggle)bStopped=!bStopped;
+ if(!bInputReady || Toggle || (!bStopped && Tap(EKeys::LeftMouseButton))){
+  if(bStopped)P->SetInputMode(FInputModeGameAndUI());
+  else P->SetInputMode(FInputModeGameOnly().SetConsumeCaptureMouseDown(false));
+  P->SetShowMouseCursor(bStopped);
+  bInputReady=true;
+ }
  if(!Held(EKeys::BackSpace))ResetHeld=0;
  if(bStopped && !bExercise && !bWriting && Held(EKeys::BackSpace) && ResetHeld<2){
   ResetHeld+=Seconds;
@@ -750,7 +767,7 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
   if(bExercise)Load(Slot,true);
   else {
    Save();bExercise=true;Drive->begin();Drive->act(rb::Interact);
-   Drive->place(495,1);Drive->s.driveMode=2;
+   Drive->place(495,1);Drive->s.driveMode=0;
    Accum=0;LastStamp=-1;StampNext=-1;Rebuild=1;
   }
  }
@@ -772,11 +789,20 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  if(Tap(EKeys::B)||Tap(EKeys::Gamepad_DPad_Left)){
   for(auto& Lamp:Headlights)Lamp->SetVisibility(!Lamp->IsVisible());
  }
- if(Tap(EKeys::V)||Tap(EKeys::Gamepad_RightThumbstick))Distance=Distance<8?9.8f:6.45f;
- float DX=0,DY=0;P->GetInputMouseDelta(DX,DY);
- const float Stick=Axis(EKeys::Gamepad_RightX);
- if(Held(EKeys::RightMouseButton)||FMath::Abs(Stick)>.15f)Orbit=rb::wrap(Orbit+DX*.006f+Stick*Seconds*2);
- else Orbit=rb::approach(Orbit,0,Seconds*1.8f);
+ if(Tap(EKeys::V)||Tap(EKeys::Gamepad_RightThumbstick))Zoom=Zoom<8?9.8f:6.45f;
+ if(Tap(EKeys::MouseScrollUp))Zoom=FMath::Max(4.2f,Zoom-.65f);
+ if(Tap(EKeys::MouseScrollDown))Zoom=FMath::Min(13.f,Zoom+.65f);
+ // Mouse deltas are device counts. Apply sensitivity once, independent of frame time.
+ const float DX=P->PlayerInput?P->PlayerInput->GetRawKeyValue(EKeys::MouseX):0;
+ const float DY=P->PlayerInput?P->PlayerInput->GetRawKeyValue(EKeys::MouseY):0;
+ auto Stick=[&](FKey K){const float V=Axis(K);return FMath::Abs(V)>.15f?V:0.f;};
+ TargetOrbit=rb::wrap(TargetOrbit+DX*.004f+Stick(EKeys::Gamepad_RightX)*Seconds*2);
+ TargetTilt=FMath::Clamp(TargetTilt-DY*.003f-Stick(EKeys::Gamepad_RightY)*Seconds,-.28f,1.35f);
+ if(Tap(EKeys::MiddleMouseButton)){TargetOrbit=TargetTilt=0;Zoom=6.45f;}
+ const float Ease=1.f-FMath::Exp(-22.f*Seconds);
+ Orbit=rb::wrap(Orbit+Ease*rb::wrap(TargetOrbit-Orbit));
+ Tilt+=Ease*(TargetTilt-Tilt);
+ Distance+=Ease*(Zoom-Distance);
  const bool Crawl=Drive->wheelModel() && (Held(EKeys::LeftShift)||Held(EKeys::RightShift));
  const float Gas=(Held(EKeys::W)||Held(EKeys::Up)?(Crawl?.33f:1.f):0.f)
     -(Held(EKeys::S)||Held(EKeys::Down)?(Crawl?.115f:1.f):0.f)
@@ -793,6 +819,41 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
 // Replay the driving inputs in Tests/scenery.py in an isolated, unsaved session.
 void ATrailRig::ReviewFrameTick()
 {
+#if WITH_EDITOR
+ if(FParse::Param(FCommandLine::Get(),TEXT("CameraCheck"))){
+  auto* PC=Cast<APlayerController>(GetController());
+  if(!PC){FPlatformMisc::RequestExitWithStatus(false,1);return;}
+  const int32 Frame=ReviewFrame++;
+  auto Send=[&](FKey K,EInputEvent Event,float Amount){
+   PC->InputKey(FInputKeyEventArgs::CreateSimulated(K,Event,Amount,1));
+  };
+  ReadControls(PC,1.f/60);
+  Refresh();
+  if(Frame==30){
+   Send(EKeys::MouseX,IE_Axis,215);
+   Send(EKeys::MouseY,IE_Axis,-120);
+   Send(EKeys::MouseScrollUp,IE_Pressed,1);
+  }
+  if(Frame==31)Send(EKeys::MouseScrollUp,IE_Released,0);
+  if(Frame==84)Send(EKeys::Tab,IE_Pressed,1);
+  if(Frame==108){
+   Send(EKeys::Tab,IE_Released,0);
+   Send(EKeys::MiddleMouseButton,IE_Pressed,1);
+  }
+  if(Frame==109)Send(EKeys::MiddleMouseButton,IE_Released,0);
+  if(Frame==76 || Frame==98 || Frame==154){
+   UE_LOG(LogTemp,Display,TEXT("CameraCheck %d yaw=%.4f tilt=%.4f distance=%.4f"),Frame,Orbit,Tilt,Distance);
+   const bool Ok=Frame==154?(FMath::Abs(Orbit)+FMath::Abs(Tilt)+FMath::Abs(Distance-6.45f)<.01f):
+    (FMath::Abs(Orbit-.86f)<.01f && FMath::Abs(Tilt-.36f)<.01f && FMath::Abs(Distance-5.8f)<.01f && (Frame!=98 || PC->IsInputKeyDown(EKeys::Tab)));
+   if(!Ok){UE_LOG(LogTemp,Error,TEXT("CameraCheck failed"));FPlatformMisc::RequestExitWithStatus(false,1);return;}
+   const FString Dir=FPaths::ProjectSavedDir()/TEXT("CameraCheck");
+   IFileManager::Get().MakeDirectory(*Dir,true);
+   FScreenshotRequest::RequestScreenshot(Dir/FString::Printf(TEXT("Frame%d.png"),Frame),true,false);
+  }
+  if(Frame>170 && !FScreenshotRequest::IsScreenshotRequested())FPlatformMisc::RequestExit(false);
+  return;
+ }
+#endif
  if(FParse::Param(FCommandLine::Get(),TEXT("ImpactReview"))){
   if(ReviewFrame==0){
    Drive->begin();Drive->place(12.25f,0);Drive->s.y=4.4f;Drive->s.yaw=0;Drive->contacts(true);
@@ -883,7 +944,7 @@ void ATrailRig::ReviewFrameTick()
   const TCHAR* Folder=FParse::Param(FCommandLine::Get(),TEXT("HabitatBaseline"))?TEXT("Before"):TEXT("After");
   const FString Output=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Habitat2"),Close?TEXT("Close"):Folder);
   IFileManager::Get().MakeDirectory(*Output,true);
-  FScreenshotRequest::RequestScreenshot(Output/(Close?FString(Names[ReviewIndex])+TEXT(".png"):FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop)),bTelemetry,false);
+  FScreenshotRequest::RequestScreenshot(Output/(Close?FString(Names[ReviewIndex])+TEXT(".png"):FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop)),bTelemetry || FParse::Param(FCommandLine::Get(),TEXT("WheelHUD")),false);
  }
  if(ReviewFrame>(Close?190:110) && !FScreenshotRequest::IsScreenshotRequested()){ReviewFrame=0;ReviewIndex++;}
 }
