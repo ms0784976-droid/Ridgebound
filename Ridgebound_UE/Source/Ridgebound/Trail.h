@@ -47,6 +47,7 @@ public:
  uint32 StampGrooves=0;
  bool bExercise=false, bStopped=false, bMissingPaint=false;
  int32 Slot=1;
+ int32 LastImpact=0;
  FString Message;
  float MessageSeconds=0;
 private:

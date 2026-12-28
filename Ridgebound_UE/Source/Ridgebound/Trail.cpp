@@ -1,5 +1,7 @@
 #include "Trail.h"
 #include "UnrealClient.h"
+#include "Sound/SoundWaveProcedural.h"
+#include "Components/AudioComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
@@ -534,9 +536,38 @@ void ATrailRig::RefreshTracks()
   [](uint8* Bytes,const FUpdateTextureRegion2D* Area){FMemory::Free(Bytes);delete Area;});
 }
 
+// Original non-musical impact transient. No imported recordings.
+static void PlaySurfaceHit(ATrailRig* Rig,const rb::Drive& Drive)
+{
+ const float Force=FMath::Clamp(Drive.shock,.10f,1.f);
+ if(auto* PC=Cast<APlayerController>(Rig->GetController()))
+  PC->PlayDynamicForceFeedback(Force,.17f,true,true,true,true);
+ if(FParse::Param(FCommandLine::Get(),TEXT("nosound")))return;
+ auto* Wave=NewObject<USoundWaveProcedural>(Rig);
+ constexpr int Rate=24000;
+ Wave->NumChannels=1;Wave->SetSampleRate(uint32(Rate));Wave->bLooping=false;
+ Wave->Duration=.25f;
+ TArray<int16> Samples;Samples.SetNumUninitialized(Rate/4);
+ const float Hz=rb::impact::specs[Drive.lastMaterial].hz;
+ const bool Ring=Drive.lastMaterial==rb::impact::Steel;
+ for(int32 I=0;I<Samples.Num();I++){
+  const float T=float(I)/Rate;
+  const float Noise=2*rb::pine::unit(rb::pine::hash(I+1u))-1;
+  const float Body=FMath::Sin(6.283185f*Hz*T)*FMath::Exp(-31*T);
+  const float Edge=Ring?FMath::Sin(6.283185f*Hz*4.73f*T)*FMath::Exp(-19*T):0.f;
+  Samples[I]=int16(12500*Body+15000*Noise*FMath::Exp(-65*T)+4500*Edge);
+ }
+ Wave->QueueAudio(reinterpret_cast<const uint8*>(Samples.GetData()),Samples.Num()*sizeof(int16));
+ if(auto* Component=UGameplayStatics::SpawnSound2D(Rig,Wave,Force))Component->StopDelayed(.26f);
+}
 void ATrailRig::Refresh()
 {
  const auto& S=Drive->s;
+ if(LastImpact!=Drive->impactSerial){
+  LastImpact=Drive->impactSerial;
+  PlaySurfaceHit(this,*Drive);
+  Rebuild=1;
+ }
  if(Tracks || GroundCover || BendingPlants)RefreshTracks();
  if(Exploration)StreamWorld(S.x,S.y);
  else if(TrailRuntime::BlackpineDetail())UpdateLand(S.x);
@@ -547,7 +578,8 @@ void ATrailRig::Refresh()
  }
  const bool bLamps=Headlights[0]->IsVisible();
  if(DirtMaterials[3])DirtMaterials[3]->SetScalarParameterValue(TEXT("Power"),(bLamps?.55f:0.f)+S.stopLight*4.5f);
- if(DirtMaterials[4])DirtMaterials[4]->SetScalarParameterValue(TEXT("Power"),bLamps?3.f:0.f);
+ if(DirtMaterials[4])DirtMaterials[4]->SetScalarParameterValue(TEXT("Power"),
+  bLamps && Drive->shock<.4f ? 3.f*(1-.75f*S.frameLoss):0.f);
  const FVector Location=TrailRuntime::WorldPos({S.x,S.y,S.z});
  const FQuat Body=FRotator(S.pitch/rb::deg,S.yaw/rb::deg,-S.roll/rb::deg).Quaternion();
  SetActorLocation(Location);
@@ -580,13 +612,14 @@ void ATrailRig::Refresh()
    Parts[10+J]->SetWorldLocationAndRotation(TrailRuntime::WorldPos(rb::trailerHub(T,J)),Swing*FQuat(FVector::RightVector,S.rotation[2+J%2]));
   }
  }
- if(Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
+ if(Drive->shock>0 || rb::absr(S.boxVX)+rb::absr(S.boxVY)>.1f || Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
   TrailRuntime::Batch Cable;rb::Builder<TrailRuntime::Batch> G{Cable};
   G.dynamic(*Drive,TrailRuntime::BlackpineDetail(),Tracks!=nullptr);
   Cable.Apply(Lines,Palette,TrailRuntime::BlackpineDetail()?Paint.Get():nullptr);
   Rebuild=0;
  }
- const FVector Eye=TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+.24f*Distance+(rb::articulated()?3.25f:0.f)));
+ const FVector Shake=FVector(0,4*rb::sinr(91*S.elapsed),7*rb::cosr(74*S.elapsed))*Drive->shock;
+ const FVector Eye=Shake+TrailRuntime::WorldPos(rb::eye(S,Orbit+(rb::articulated()?.17f:0.f),Distance+(rb::articulated()?11.1f:0.f),1.28f+.24f*Distance+(rb::articulated()?3.25f:0.f)));
  const FVector Aim=GetActorLocation()+FVector((rb::articulated()?-350:75)*rb::cosr(S.yaw),(rb::articulated()?-350:75)*rb::sinr(S.yaw),rb::articulated()?178:119);
  Follow->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
 }
@@ -704,6 +737,14 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  if(Tap(EKeys::F9))Load(Slot,false);
  if(Tap(EKeys::F6))SwitchSlot();
 #if !UE_BUILD_SHIPPING
+ if(!Exploration && Drive->solids() && Tap(EKeys::F4) && !bWriting && bS5Loaded){
+  if(bExercise)Load(Slot,true);
+  else {
+   Save();bExercise=true;Drive->begin();Drive->place(12.25f,0);
+   Drive->s.y=4.4f;Drive->s.yaw=0;Drive->contacts(true);Rebuild=1;Accum=0;
+   Status(TEXT("Steel barrier ahead   /   W  Drive    F4  Exit"));
+  }
+ }
  if(Tap(EKeys::F3))bTelemetry=!bTelemetry;
  if(!Exploration && rb::Region==0 && Drive->wheelModel() && Tap(EKeys::F7) && !bWriting && bS5Loaded){
   if(bExercise)Load(Slot,true);
@@ -725,6 +766,7 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  if(Tap(EKeys::L)||Tap(EKeys::Gamepad_FaceButton_Top))Drive->act(rb::LowGear);
  if(Tap(EKeys::H)||Tap(EKeys::Gamepad_DPad_Down))Drive->act(rb::Handbrake);
  if(Tap(EKeys::N))Drive->act(rb::Neutral);
+ if(Tap(EKeys::T))Drive->act(rb::Repair);
  if(Tap(EKeys::J))Drive->act(rb::CycleDrive);
  if(Tap(EKeys::R)||Tap(EKeys::Gamepad_DPad_Up))Drive->act(rb::Recover);
  if(Tap(EKeys::B)||Tap(EKeys::Gamepad_DPad_Left)){
@@ -751,6 +793,38 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
 // Replay the driving inputs in Tests/scenery.py in an isolated, unsaved session.
 void ATrailRig::ReviewFrameTick()
 {
+ if(FParse::Param(FCommandLine::Get(),TEXT("ImpactReview"))){
+  if(ReviewFrame==0){
+   Drive->begin();Drive->place(12.25f,0);Drive->s.y=4.4f;Drive->s.yaw=0;Drive->contacts(true);
+   if(Drive->query({},0).part>=0){
+    UE_LOG(LogTemp,Error,TEXT("P3 occupied spawn"));FPlatformMisc::RequestExitWithStatus(false,1);return;
+   }
+   Drive->step(0,0,0,0);
+   bExercise=true;Rebuild=1;Refresh();
+  }
+  if(ReviewFrame==110){
+   for(int I=0;I<600 && !Drive->impactSerial;I++)Drive->step(1,0,0,0);
+   if(!Drive->impactSerial || Drive->lastMaterial!=rb::impact::Steel || Drive->s.frameLoss<=0){
+    UE_LOG(LogTemp,Error,TEXT("P3 impact missed"));FPlatformMisc::RequestExitWithStatus(false,1);return;
+   }
+   UE_LOG(LogTemp,Display,TEXT("P3 steel x=%.5f after=%.5f frame=%.5f axle=%.5f engine=%.5f"),
+    Drive->s.x,Drive->s.speed,Drive->s.frameLoss,Drive->s.axleLoss,Drive->s.engineLoss);
+   Refresh();
+  }
+  if(ReviewFrame==0 || ReviewFrame==110){
+   const float Z=rb::ground(16,0);
+   const FVector View=TrailRuntime::WorldPos({20.8f,-7.6f,Z+6.5f});
+   const FVector Focus=TrailRuntime::WorldPos({18.3f,4.4f,Z+1.f});
+   Follow->SetWorldLocationAndRotation(View,(Focus-View).Rotation());
+  }
+  if(ReviewFrame==90 || ReviewFrame==145){
+   const FString Output=FPaths::ProjectSavedDir()/TEXT("P3Clear");
+   IFileManager::Get().MakeDirectory(*Output,true);
+   FScreenshotRequest::RequestScreenshot(Output/(ReviewFrame==90?TEXT("Before.png"):TEXT("Impact.png")),true,false);
+  }
+  if(++ReviewFrame>160 && !FScreenshotRequest::IsScreenshotRequested())FPlatformMisc::RequestExit(false);
+  return;
+ }
  static constexpr int Stops[4][3]={{192,472,495},{230,458,0},{208,464,0},{134,472,0}};
  static constexpr int DetailStops[]={192,192,192,192,192,472,472,495};
  static constexpr const TCHAR* Names[]={TEXT("Ground"),TEXT("Leaf"),TEXT("Rock"),TEXT("Cliff"),TEXT("Sky"),TEXT("Shore"),TEXT("Ford"),TEXT("Ruts")};

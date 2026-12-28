@@ -7,6 +7,12 @@ int main(){
  for(int id:{8,0,10})for(int map:{0,1}){
   selectVehicle(id);setRegion(map);
   Drive d;auto& s=d.s;
+  d.begin();d.place(12.25f,0);s.y=4.4f;s.yaw=0;d.contacts(true);
+  assert(d.query({},0).part<0);
+  for(int tick=0;tick<600 && !d.impactSerial;tick++){
+   d.step(1,0,0,0);assert(!d.recoveryWait);
+  }
+  assert(d.impactSerial && d.lastMaterial==impact::Steel && s.frameLoss>0);
   for(int i=0;i<4;i++){
    d.begin();auto target=d.yardProp(i);
    s.x=target.center.x-4.5f;s.y=target.center.y;

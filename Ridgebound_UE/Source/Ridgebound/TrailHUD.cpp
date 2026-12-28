@@ -26,7 +26,7 @@ void ATrailHUD::DrawHUD()
   DrawText(Label,Tint,X*Scale,Y*Scale,GEngine->GetSmallFont(),Scale*Size,false);
  };
  Panel(35,32,395,117,Ink);Panel(35,32,5,117,Gold);
- Text(56,46,Rig->bExercise?TEXT("RECOVERY DRILL   /   UNSAVED"):(rb::Region==1?TEXT("WHITEFALL MOUNTAINS"):rb::Region==2?TEXT("RED MESA DESERT"):rb::Region==3?TEXT("TIDEWATER DELTA"):TEXT("BLACKPINE FOREST   /   01")),Gold);
+ Text(56,46,Rig->bExercise?TEXT("DRIVING DRILL   /   UNSAVED"):(rb::Region==1?TEXT("WHITEFALL MOUNTAINS"):rb::Region==2?TEXT("RED MESA DESERT"):rb::Region==3?TEXT("TIDEWATER DELTA"):TEXT("BLACKPINE FOREST   /   01")),Gold);
  if(rb::tour::grid){
   const int32 Nearest=rb::tour::nearest(S.x,S.y);
   const auto& P=rb::tour::route[Nearest];
@@ -43,7 +43,7 @@ void ATrailHUD::DrawHUD()
   }
   Panel(MX+S.y*.055f-4,MY-(S.x-600)*.055f-4,8,8,White);
  }else{
- Text(56,73,S.stage==0?TEXT("E   Secure the supply crates"):(S.stage==2?TEXT("DELIVERED   +180 trial CR"):
+ Text(56,73,Rig->bExercise && S.stage==0?TEXT("F4   Leave impact drill"):S.stage==0?TEXT("E   Secure the supply crates"):(S.stage==2?TEXT("DELIVERED   +180 trial CR"):
      S.x>1190?TEXT("Stop and press E to unload"):TEXT("Reach the fire lookout")),White,1.48f);
  Text(56,105,FString::Printf(TEXT("%d m left    |    %d / 4 gates    |    %d kg"),
   FMath::Max(0,FMath::RoundToInt(1200-S.x)),S.passed,S.stage==1?350:0),White);
@@ -65,9 +65,20 @@ void ATrailHUD::DrawHUD()
   TEXT("Return to the sawmill"),TEXT("Unload at the camp"),TEXT("Cargo delivered   /   +180 trial CR"),
   TEXT("Line attached   /   Hold Q to pull"),TEXT("Winch detached"),TEXT("No clear anchor ahead within 32 m"),
   TEXT("Recovered to last safe point"),TEXT("Try F then hold Q to winch"),TEXT("Winch cooling"),
-  TEXT("Winch ready"),TEXT("Cross each gate before delivery"),TEXT("Obstacle   /   Reverse or press R")};
+  TEXT("Winch ready"),TEXT("Cross each gate before delivery"),TEXT("Obstacle   /   Reverse or press R"),TEXT("Field service complete")};
  FString Note=Rig->MessageSeconds>0?Rig->Message:TEXT("");
  if(D.noticeTime>0 && D.notice>0 && D.notice<int32(UE_ARRAY_COUNT(Alerts)))Note=Alerts[D.notice];
+ if(D.solids() && (S.frameLoss>0 || S.axleLoss>0 || S.engineLoss>0)){
+  const float Y=rb::tour::grid?392.f:235.f;
+  Panel(W-332,Y,298,105,Ink);
+  Text(W-315,Y+9,TEXT("VEHICLE HEALTH"),Gold);
+  Text(W-315,Y+35,FString::Printf(TEXT("Body %.0f%%    Axles %.0f%%    Engine %.0f%%"),
+   100*(1-S.frameLoss),100*(1-S.axleLoss),100*(1-S.engineLoss)),White,1.03f);
+  Text(W-315,Y+60,FString::Printf(TEXT("Cooling load %.0f%%"),100*S.coolantHeat),S.coolantHeat>.35f?Gold:White,1.03f);
+  Text(W-315,Y+80,TEXT("Stop   /   H  Park    T  Repair"),Gold,1.06f);
+ }
+ if(D.recoveryWait>0)Note=TEXT("Repositioning   /   Please wait");
+ else if(S.coolantHeat>.35f)Note=TEXT("Hot engine   /   Park and repair");
  if(S.stalled)Note=TEXT("Engine flooded   /   R  Recover");
  else if(S.immersion)Note=TEXT("Intake submerged   /   Reverse now");
 #if !UE_BUILD_SHIPPING
@@ -88,7 +99,7 @@ void ATrailHUD::DrawHUD()
   }
   Text(53,360,FString::Printf(TEXT("Belly %.0f%%    Roll index %.2f    Water %.2f m"),100*M.belly,M.rollRisk,M.bodyWater),Gold,1.15f);
   Text(53,389,TEXT("J   Drive mode at rest     Shift   Crawl"),White,1.15f);
-  Text(53,415,rb::Region==0 && !rb::tour::grid?TEXT("F7   Mud drill        F3   Hide telemetry"):TEXT("F3   Hide telemetry"),White,1.15f);
+  Text(53,415,rb::Region==0 && !rb::tour::grid?TEXT("F4  Impact    F7  Mud    F3  Hide"):rb::tour::grid?TEXT("F3  Hide telemetry"):TEXT("F4  Impact    F3  Hide"),White,1.15f);
  }
 #endif
  if(!Note.IsEmpty()){
