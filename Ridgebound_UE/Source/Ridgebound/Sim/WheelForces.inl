@@ -42,6 +42,9 @@
   float motor=0,rolling=0,axleDepth=0,avgSlip=0,avgCut=0;
   const float bodyGap=underbody()-(s.stage==1?.018f:0);
   dash.belly=clampr((s.sink-.68f*bodyGap)/(.42f*bodyGap),0,1);
+  // Soft clay yields under the skid plate. Model its share of the weight
+  // separately from friction, so contact never subtracts that load twice.
+  const float supported=dash.belly*(.56f-.38f*s.soft);
   const int driven=s.driveMode==0?4:2;
   for(int i=0;i<4;i++){
    auto& t=dash.tire[i];
@@ -76,13 +79,15 @@
    const float wheelBrake=brake*nominal*(s.hand?1.15f:.86f);
    const float overrun=powered && !s.neutral && !s.stalled && !s.hand && absr(pedal)<.015f?
      minr(speed*260.f,weight*(s.low?.14f:.039f)/driven):0;
-   t.normal=s.loads[i]*(1-.56f*dash.belly);
+   t.normal=s.loads[i]*(1-supported);
    const float loadFactor=clampr(1-.12f*(t.normal/nominal-1),.76f,1.08f);
    const float bite=(1-wet*soil.wetLoss)*loadFactor*(1-.4f*t.depth);
    const float peak=t.normal*soil.peak*bite;
    const float lateralRequest=t.normal*lateral/9.81f;
    // Meter torque near breakaway in crawl range. Never add grip or engine power.
-   const float request=s.low?minr(demand,1.06f*axleLimit(peak,lateralRequest)):demand;
+   const float crawl=s.driveMode==0?clampr((soft-.55f)*3,0,1)*clampr((s.sink-.115f)*12,0,1)*clampr((3-speed)*.5f,0,1):0;
+   const float metered=minr(demand,(s.low?1.06f:1.13f)*axleLimit(peak,lateralRequest));
+   const float request=s.low?metered:demand-crawl*(demand-metered);
    dash.torque+=request*Radius/(ratio*.84f);
    if(request<demand)dash.limited=true;
    const float excess=clampr(1-axleLimit(peak,lateralRequest)/maxr(1.f,request),0,1);
@@ -97,14 +102,14 @@
    t.slip=direction*s.spinSlip[i]*4.f-(s.speed<0?-1.f:1.f)*skid*speed;
    if(absr(lateralRequest)>1 && t.normal>1)dash.steering=minr(dash.steering,absr(t.lateralN/lateralRequest));
    if(request>budget+.01f || wheelBrake>budget+.01f)dash.limited=true;
-   t.rollingN=t.normal*(soil.rolling+.025f*soft+soft*speed*speed*.00145f+.48f*t.depth);
+   t.rollingN=t.normal*(soil.rolling+.025f*soft+soft*speed*speed*.00145f+(.48f-.32f*soft)*t.depth*(1-.30f*compact));
    motor+=direction*drive;rolling+=t.rollingN;dash.braking+=stop;
    avgSlip+=s.spinSlip[i]/driven;
   }
   s.sink=avgCut;s.slip=clampr(avgSlip,0,1);s.ford=axleDepth;
   stamp();
   dash.waterDrag=fluidDrag(speed,.6f*axleDepth+.4f*dash.bodyWater);
-  dash.drag=rolling+weight*.025f*s.frameLoss+weight*.18f*dash.belly+dash.waterDrag+speed*speed*3.7f;
+  dash.drag=rolling+weight*.025f*s.frameLoss+weight*.145f*supported+dash.waterDrag+speed*speed*3.7f;
   const float net=motor+pullN-weight*sinr(s.pitch);
   s.speed=approach(s.speed+dt*net/mass(),0,dt*(dash.drag+dash.braking)/mass());
  }
