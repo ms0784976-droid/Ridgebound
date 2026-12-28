@@ -43,6 +43,8 @@ public:
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
  rb::Drive* Drive=nullptr;
+ bool bTelemetry=false;
+ uint32 StampGrooves=0;
  bool bExercise=false, bStopped=false, bMissingPaint=false;
  int32 Slot=1;
  FString Message;

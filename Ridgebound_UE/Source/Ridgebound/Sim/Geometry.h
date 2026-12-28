@@ -210,14 +210,34 @@ template<class Sink> struct Builder {
   for(int i=0;i<s.rutCount;i++){
    const auto& r=s.ruts[i];
    if(absr(r.x-s.x)>60)continue;
-   for(int k=-1;k<=1;k+=2){
-    const float x=r.x-HalfTrack*k*sinr(r.yaw),y=r.y+HalfTrack*k*cosr(r.yaw);
+   const bool patches=sim.wheelModel();
+   for(int tire=0;tire<(patches?4:2);tire++){
+    const float cut=patches?sim.grooveDepth(i,tire):r.depth;
+    if(patches && cut<=0)continue;
+    const float alongAxle=patches?axisX(tire):0;
+    const float x=r.x+alongAxle*cosr(r.yaw)-axisY(tire)*sinr(r.yaw);
+    const float y=r.y+alongAxle*sinr(r.yaw)+axisY(tire)*cosr(r.yaw);
     auto spot=[&](float along,float across,float lift){
      float xx=x+along*cosr(r.yaw)-across*sinr(r.yaw);
      float yy=y+across*cosr(r.yaw)+along*sinr(r.yaw);
      return Vec{xx,yy,ground(xx,yy)+lift};
     };
     layer=Rut;
+    if(patches){
+     // No displacement material on this path. Keep the rim within 3 cm.
+     const bool snow=Region==1;
+     const float lip=minr(.029f,.014f+.18f*cut);
+     quad(spot(-.22f,-.13f,.009f),spot(.22f,-.13f,.009f),spot(.22f,.13f,.009f),spot(-.22f,.13f,.009f),snow?0x809bb6:0x3e261a);
+     for(int edge=-1;edge<=1;edge+=2){
+      const float u=.13f*edge;
+      quad(spot(-.22f,u,.009f),spot(.22f,u,.009f),spot(.22f,u*1.4f,lip),spot(-.22f,u*1.4f,lip),snow?0xbfccdb:0x513821);
+      for(int j=-1;j<=1;j++){
+       const float d=j*.135f;
+       quad(spot(d,0,.013f),spot(d+.033f,0,.013f),spot(d-.01f,u,.013f),spot(d-.043f,u,.013f),snow?0x607d98:0x211810);
+      }
+     }
+     layer=-1;continue;
+    }
     quad(spot(-.26f,-.16f,.018f),spot(.26f,-.16f,.018f),spot(.26f,.16f,.018f),spot(-.26f,.16f,.018f),0x3e261a);
     for(int edge=-1;edge<=1;edge+=2){
      const float u=.18f*edge;

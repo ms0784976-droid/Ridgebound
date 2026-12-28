@@ -9,7 +9,7 @@ void ATrailHUD::DrawHUD()
 {
  Super::DrawHUD();
 #if WITH_EDITOR
- if(FParse::Param(FCommandLine::Get(),TEXT("HabitatReview")))return;
+ if(FParse::Param(FCommandLine::Get(),TEXT("HabitatReview")) && !FParse::Param(FCommandLine::Get(),TEXT("WheelHUD")))return;
 #endif
  ATrailRig* Rig=PlayerOwner ? Cast<ATrailRig>(PlayerOwner->GetPawn()) : nullptr;
  if(!Rig || !Rig->Drive || !Canvas)return;
@@ -26,7 +26,7 @@ void ATrailHUD::DrawHUD()
   DrawText(Label,Tint,X*Scale,Y*Scale,GEngine->GetSmallFont(),Scale*Size,false);
  };
  Panel(35,32,395,117,Ink);Panel(35,32,5,117,Gold);
- Text(56,46,Rig->bExercise?TEXT("BLACKPINE   /   RECOVERY DRILL"):(rb::Region==1?TEXT("WHITEFALL MOUNTAINS"):rb::Region==2?TEXT("RED MESA DESERT"):rb::Region==3?TEXT("TIDEWATER DELTA"):TEXT("BLACKPINE FOREST   /   01")),Gold);
+ Text(56,46,Rig->bExercise?TEXT("RECOVERY DRILL   /   UNSAVED"):(rb::Region==1?TEXT("WHITEFALL MOUNTAINS"):rb::Region==2?TEXT("RED MESA DESERT"):rb::Region==3?TEXT("TIDEWATER DELTA"):TEXT("BLACKPINE FOREST   /   01")),Gold);
  if(rb::tour::grid){
   const int32 Nearest=rb::tour::nearest(S.x,S.y);
   const auto& P=rb::tour::route[Nearest];
@@ -53,7 +53,7 @@ void ATrailHUD::DrawHUD()
  Panel(W-332,32,298,108,Ink);
  Text(W-315,45,FString::Printf(TEXT("%s    /    SLOT %d    %d CR"),TrailFleet::Title(),Rig->Slot,S.credits),Gold);
  Text(W-315,68,FString::Printf(TEXT("%02d km/h    %s    %d rpm"),FMath::RoundToInt(rb::absr(S.speed)*3.6f),
-  S.hand?TEXT("P"):S.neutral?TEXT("N"):S.speed<-.1f?TEXT("R"):S.low?TEXT("LOW"):TEXT("4WD"),int(S.rpm)),White,1.5f);
+  S.hand?TEXT("P"):S.neutral?TEXT("N"):S.speed<-.1f?TEXT("R"):S.low?TEXT("LOW"):S.driveMode==2?TEXT("RWD"):S.driveMode==1?TEXT("FWD"):TEXT("4WD"),int(S.rpm)),White,1.5f);
  Text(W-315,104,FString::Printf(TEXT("Mud %d cm   Water %d cm   Slip %d%%"),int(S.sink*100),int(S.ford*100),int(S.slip*100)),White);
  if(!rb::tour::grid && S.x>280 && S.x<355)Text(W*.5f-163,76,TEXT("LEFT   High trail      /      RIGHT   River ford"),Gold);
  if(S.anchor>=0){
@@ -68,9 +68,35 @@ void ATrailHUD::DrawHUD()
   TEXT("Winch ready"),TEXT("Cross each gate before delivery"),TEXT("Obstacle   /   Reverse or press R")};
  FString Note=Rig->MessageSeconds>0?Rig->Message:TEXT("");
  if(D.noticeTime>0 && D.notice>0 && D.notice<int32(UE_ARRAY_COUNT(Alerts)))Note=Alerts[D.notice];
+ if(S.stalled)Note=TEXT("Engine flooded   /   R  Recover");
+ else if(S.immersion)Note=TEXT("Intake submerged   /   Reverse now");
+#if !UE_BUILD_SHIPPING
+ if(D.wheelModel() && Rig->bTelemetry){
+  const auto& M=D.dash;
+  const TCHAR* Corners[]={TEXT("FL"),TEXT("FR"),TEXT("RL"),TEXT("RR")};
+  const TCHAR* Beds[]={TEXT("--"),TEXT("Dry"),TEXT("Gravel"),TEXT("Mud"),TEXT("Ford"),TEXT("Snow")};
+  Panel(35,192,395,257,Ink);
+  Text(53,205,FString::Printf(TEXT("%s    %d Nm    %s"),S.driveMode==0?TEXT("AWD"):S.driveMode==1?TEXT("FWD"):TEXT("RWD"),
+    FMath::RoundToInt(M.torque),M.limited?TEXT("Grip limit"):TEXT("Power range")),Gold);
+  Text(53,235,TEXT("Tire   Surface      Slip m/s      Load N      Cut cm"),White,1.15f);
+  for(int I=0;I<4;I++){
+   const auto& T=M.tire[I];const float Y=260+23*I;
+   Text(53,Y,Corners[I],Gold);Text(93,Y,Beds[int(T.bed)],White);
+   Text(184,Y,FString::Printf(TEXT("%.2f"),T.slip),rb::absr(T.slip)>1?Gold:White);
+   Text(268,Y,FString::FromInt(FMath::RoundToInt(T.normal)),White);
+   Text(355,Y,FString::Printf(TEXT("%.1f"),100*T.depth),White);
+  }
+  Text(53,360,FString::Printf(TEXT("Belly %.0f%%    Roll index %.2f    Water %.2f m"),100*M.belly,M.rollRisk,M.bodyWater),Gold,1.15f);
+  Text(53,389,TEXT("J   Drive mode at rest     Shift   Crawl"),White,1.15f);
+  Text(53,415,rb::Region==0 && !rb::tour::grid?TEXT("F7   Mud drill        F3   Hide telemetry"):TEXT("F3   Hide telemetry"),White,1.15f);
+ }
+#endif
  if(!Note.IsEmpty()){
   Panel(W*.5f-206,H-165,412,46,Ink);Text(W*.5f-189,H-154,Note,White,1.45f);
  }
+#if !UE_BUILD_SHIPPING
+ if(D.wheelModel() && !Rig->bTelemetry)Text(55,H-131,TEXT("F3   Tire telemetry     J   Drive mode     Shift   Crawl"),Gold);
+#endif
  Panel(35,H-105,W-70,72,Ink);
  if(rb::tour::grid){
   Text(55,H-95,TEXT("WASD  Drive    SPACE  Brake    L  Low range    H  Park    R  Return to trail    V  Camera    B  Lights"),White);

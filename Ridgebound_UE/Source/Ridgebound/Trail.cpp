@@ -497,9 +497,11 @@ void ATrailRig::RefreshTracks()
  constexpr int32 W=1024,H=512;
  const float X=FMath::GridSnap(S.x,4.f),Y=FMath::GridSnap(S.y,4.f);
  const float Latest=S.rutCount?S.ruts[(S.rutNext+rb::RutCells-1)%rb::RutCells].depth:0.f;
- if(Forward && ReviewIndex<0 && StampNext==S.rutNext && StampCount==S.rutCount &&
+ uint32 Grooves=0;
+ if(S.rutCount)FMemory::Memcpy(&Grooves,S.groove[(S.rutNext+rb::RutCells-1)%rb::RutCells],sizeof(Grooves));
+ if(Grooves==StampGrooves && Forward && ReviewIndex<0 && StampNext==S.rutNext && StampCount==S.rutCount &&
     Latest==StampDepth && (!S.rutCount || (StampX==X && StampY==Y)))return;
- StampX=X;StampY=Y;StampDepth=Latest;StampNext=S.rutNext;StampCount=S.rutCount;
+ StampGrooves=Grooves;StampX=X;StampY=Y;StampDepth=Latest;StampNext=S.rutNext;StampCount=S.rutCount;
  auto* Data=static_cast<FColor*>(FMemory::MallocZeroed(W*H*sizeof(FColor)));
  auto Stamp=[&](float Px,float Py,float Yaw,float Depth){
   if(rb::absr(Px-X)>26 || rb::absr(Py-Y)>13.3f)return;
@@ -604,6 +606,9 @@ void ATrailRig::BeginPlay()
    UE_LOG(LogTemp,Error,TEXT("Ridgebound terrain data unavailable. Starting delivery instead."));
   }
  }
+#if !UE_BUILD_SHIPPING
+ bTelemetry=FParse::Param(FCommandLine::Get(),TEXT("WheelHUD"));
+#endif
  Drive=new rb::Drive();Drive->begin();
  int32 Recent=1;
  GConfig->GetInt(*TrailFleet::Settings(),TEXT("Slot"),Recent,GGameUserSettingsIni);
@@ -633,6 +638,7 @@ bool ATrailRig::Load(int32 Index,bool bInitialize)
  }else{
   Drive->begin();Generation=0;Status(Exploration?TEXT("Free exploration  /  Perimeter"):TEXT("Delivery  /  Sawmill"));
  }
+ LastStamp=-1;StampNext=-1;
  bExercise=false;SaveClock=0;Accum=0;Rebuild=1;
  return true;
 }
@@ -697,6 +703,17 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  if(Tap(EKeys::F5))Save();
  if(Tap(EKeys::F9))Load(Slot,false);
  if(Tap(EKeys::F6))SwitchSlot();
+#if !UE_BUILD_SHIPPING
+ if(Tap(EKeys::F3))bTelemetry=!bTelemetry;
+ if(!Exploration && rb::Region==0 && Drive->wheelModel() && Tap(EKeys::F7) && !bWriting && bS5Loaded){
+  if(bExercise)Load(Slot,true);
+  else {
+   Save();bExercise=true;Drive->begin();Drive->act(rb::Interact);
+   Drive->place(495,1);Drive->s.driveMode=2;
+   Accum=0;LastStamp=-1;StampNext=-1;Rebuild=1;
+  }
+ }
+#endif
  if(!Exploration && Tap(EKeys::F8) && !bWriting){
   if(bExercise)Load(Slot,true);
   else {Save();bExercise=true;Drive->act(rb::Drill);}
@@ -718,7 +735,9 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
  const float Stick=Axis(EKeys::Gamepad_RightX);
  if(Held(EKeys::RightMouseButton)||FMath::Abs(Stick)>.15f)Orbit=rb::wrap(Orbit+DX*.006f+Stick*Seconds*2);
  else Orbit=rb::approach(Orbit,0,Seconds*1.8f);
- const float Gas=(Held(EKeys::W)||Held(EKeys::Up)?1.f:0.f)-(Held(EKeys::S)||Held(EKeys::Down)?1.f:0.f)
+ const bool Crawl=Drive->wheelModel() && (Held(EKeys::LeftShift)||Held(EKeys::RightShift));
+ const float Gas=(Held(EKeys::W)||Held(EKeys::Up)?(Crawl?.33f:1.f):0.f)
+    -(Held(EKeys::S)||Held(EKeys::Down)?(Crawl?.115f:1.f):0.f)
     +Axis(EKeys::Gamepad_RightTriggerAxis)-Axis(EKeys::Gamepad_LeftTriggerAxis);
  const float Wheel=Axis(EKeys::Gamepad_LeftX);
  const float Steering=(Held(EKeys::D)||Held(EKeys::Right)?1.f:0.f)-(Held(EKeys::A)||Held(EKeys::Left)?1.f:0.f)
@@ -790,7 +809,7 @@ void ATrailRig::ReviewFrameTick()
   const TCHAR* Folder=FParse::Param(FCommandLine::Get(),TEXT("HabitatBaseline"))?TEXT("Before"):TEXT("After");
   const FString Output=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Habitat2"),Close?TEXT("Close"):Folder);
   IFileManager::Get().MakeDirectory(*Output,true);
-  FScreenshotRequest::RequestScreenshot(Output/(Close?FString(Names[ReviewIndex])+TEXT(".png"):FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop)),false,false);
+  FScreenshotRequest::RequestScreenshot(Output/(Close?FString(Names[ReviewIndex])+TEXT(".png"):FString::Printf(TEXT("M%d-%d.png"),rb::Region,Stop)),bTelemetry,false);
  }
  if(ReviewFrame>(Close?190:110) && !FScreenshotRequest::IsScreenshotRequested()){ReviewFrame=0;ReviewIndex++;}
 }
