@@ -1,0 +1,24 @@
+{
+  "fullTestPath": "Ridgebound.G1.DrivingLab",
+  "state": "Success",
+  "warnings": 0,
+  "errors": 0,
+  "duration": 10.079214096069336,
+  "repeatsMatched": 258,
+  "misses": 0,
+  "maxErrorCm": 0.000191,
+  "stepUs": {
+    "A": {
+      "weightedMean": 6.574179298070526,
+      "medianOfRunMedians": 6.40005,
+      "medianOfRunP95": 6.79865
+    },
+    "B": {
+      "weightedMean": 6.855576024617432,
+      "medianOfRunMedians": 6.79865,
+      "medianOfRunP95": 7.1004
+    }
+  },
+  "u2AwdPairs": 12,
+  "wheelsSHA256": "f8ce81c3c6be435294a0522b62a169240ff8ef2ade9019ee49a6435a1b745370"
+}

@@ -195,11 +195,14 @@ struct Case {
  int Ticks,Grade=0;
  bool Low=false;
 };
-static bool run(const Case& C,int Id,bool Plugin,int Group,FString& Summary,FString& Series){
+static bool run(const Case& C,int Id,bool Plugin,int Group,FString& Summary,FString& Series,bool EngageAWD=false){
  selectVehicle(Id);
  LabDrive D;
  D.configure(Plugin);
- if(!Plugin && Id==10)D.s.driveMode=2;
+ if(!Plugin && Id==10){
+  D.s.driveMode=2;
+  if(EngageAWD)D.act(CycleDrive);
+ }
  auto& S=D.s;
  S.x=C.X;S.y=float(C.Lane);S.low=C.Low?1:0;S.hand=0;S.speed=C.Initial;
  D.contacts(true);
@@ -287,7 +290,17 @@ bool FRidgeLab::RunTest(const FString& Parameters){
  FString Series=TEXT("model,id,scenario,grade,low,tick,sec,x,mps,depthM,sinkM,engineNm,resistanceN,pedal,brake");
  for(int I=0;I<4;I++)Series+=FString::Printf(TEXT(",slipMps%d,loadN%d,sinkM%d,limitN%d,driveN%d"),I,I,I,I,I);
  Series+=TEXT("\n");
+ FString FourWheel=Summary;
  bool OK=true;
+ for(const Case& Test:Suite)if(Test.Lane==-41 || Test.Lane==61){
+  for(int Group:{2,8}){
+   FString Auxiliary;
+   if(!run(Test,10,false,Group,FourWheel,Auxiliary,true)){
+    AddError(TEXT("U2 AWD mud control failed"));OK=false;
+   }
+  }
+ }
+ OK&=FFileHelper::SaveStringToFile(FourWheel,*(folder()/TEXT("U2AWD.csv")),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
  for(int Id:{8,0,10})for(const Case& Test:Suite)for(int Group:{2,8})for(bool B:{false,true}){
   if(!run(Test,Id,B,Group,Summary,Series)){
    AddError(FString::Printf(TEXT("Invalid state %d %s %d"),Id,Test.Name,int(B)));

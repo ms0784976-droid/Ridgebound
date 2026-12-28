@@ -17,6 +17,16 @@ for r in runs:
     if n=='overhead':assert not int(r['hit']) and float(r['endX'])>150,r
     if n=='ford':assert float(r['depthM'])>.3 and float(r['endX'])>90,r
     if n=='split':assert float(r['capacityGapN'])>0
+control=lab/'U2AWD.csv'
+if control.exists():
+    rows=list(csv.DictReader(control.open()))
+    assert len(rows)==24
+    pairs=[{key(r):r for r in rows if r['stepsPerFrame']==g} for g in ('2','8')]
+    assert len(pairs[0])==12 and pairs[0].keys()==pairs[1].keys()
+    for k,r in pairs[0].items():
+        assert k in a and r['id']=='10' and r['scenario']=='mud' and r['model']=='A'
+        assert r['crc']==pairs[1][k]['crc'] and r['saveValid']==pairs[1][k]['saveValid']=='1'
+    assert any(r['low']=='1' and float(r['t30'])>0 for r in rows)
 summary=[]
 for m in ['A','B']:
     for car in ['8','0','10']:
@@ -46,6 +56,9 @@ for m in ('A','B'):
 out.mkdir(parents=True,exist_ok=False)
 for name in ('Runs.csv','Lab.json','Lab.r16','Surface.raw','WaterMM.raw'):
     shutil.copyfile(lab/name,out/name)
+if control.exists():
+    shutil.copyfile(control,out/control.name)
+    evidence['u2AwdPairs']=len(pairs[0])
 wheel=(lab/'Wheels.csv').read_bytes()
 (out/'Wheels.csv.gz').write_bytes(gzip.compress(wheel,mtime=0))
 evidence['wheelsSHA256']=hashlib.sha256(wheel).hexdigest()
