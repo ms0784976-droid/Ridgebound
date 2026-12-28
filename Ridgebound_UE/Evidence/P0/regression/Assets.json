@@ -1,0 +1,2137 @@
+[
+  {
+    "id": 0,
+    "name": "Blackpine",
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n48w122/USGS_13_n48w122.tif",
+    "pbr": "forest_ground_04",
+    "scale": [
+      100,
+      100,
+      225
+    ],
+    "first_vertex_cm": [
+      -141600,
+      -201600,
+      0
+    ],
+    "size": 4033,
+    "min_m": -0.67,
+    "max_m": 475.17,
+    "strip_error_cm": 0.8823,
+    "ring_m": 8804,
+    "design_grade_pct": 12.94,
+    "candidates": 40755,
+    "ue_payload_sha256": "b8d6126f017a30d5d80b6aee4f194b60c1bb381ed41accfea3fe218fefa8ea21",
+    "blackpineKit": {
+      "source": "Tools/blackpine_meshes.py + Tools/blackpine_bake.py",
+      "rights": "Project-generated geometry and renders using the Habitat palette. No new third-party assets.",
+      "meshes": {
+        "BP_00_0": {
+          "kind": "Ponderosa",
+          "triangles": 18990,
+          "dimensions": [
+            4.962770462036133,
+            5.379047393798828,
+            10.510726928710938
+          ],
+          "lodVertices": [
+            52446,
+            20188,
+            6407,
+            1884
+          ],
+          "sha256": "a4d110ab640df66cd04a477790b6377b183e1f82f6c2230fdb6d550f44f23223"
+        },
+        "BP_00_1": {
+          "kind": "Ponderosa",
+          "triangles": 18990,
+          "dimensions": [
+            5.078506946563721,
+            5.397692680358887,
+            10.510763168334961
+          ],
+          "lodVertices": [
+            52446,
+            20179,
+            6412,
+            1899
+          ],
+          "sha256": "3fadcc924cbad7a96570ac2feded08ada7b5f701106abe731ebb41c1afc82503"
+        },
+        "BP_00_2": {
+          "kind": "Ponderosa",
+          "triangles": 18990,
+          "dimensions": [
+            5.4729413986206055,
+            5.096661567687988,
+            10.510845184326172
+          ],
+          "lodVertices": [
+            52446,
+            20195,
+            6401,
+            1895
+          ],
+          "sha256": "996603871ae31df8f2ab0da5d0c232fbdf14003e14af0e8ef7cd72cbd08bcd73"
+        },
+        "BP_01_0": {
+          "kind": "Subalpine",
+          "triangles": 18990,
+          "dimensions": [
+            5.2508955001831055,
+            5.338499069213867,
+            10.510398864746094
+          ],
+          "lodVertices": [
+            52446,
+            20145,
+            6398,
+            1893
+          ],
+          "sha256": "f4d32534fb09517f6c0845194b8d1309bbc38c4a0d594523f6ae2e8aa9dc363e"
+        },
+        "BP_01_1": {
+          "kind": "Subalpine",
+          "triangles": 18990,
+          "dimensions": [
+            5.410513877868652,
+            5.058894157409668,
+            10.510408401489258
+          ],
+          "lodVertices": [
+            52446,
+            20163,
+            6409,
+            1895
+          ],
+          "sha256": "edd5667b090bf0e5f0d3d26d61dca5c0c44cc996a845c969a3f29c8574ee3e4f"
+        },
+        "BP_01_2": {
+          "kind": "Subalpine",
+          "triangles": 18990,
+          "dimensions": [
+            5.15616512298584,
+            5.117749214172363,
+            10.510516166687012
+          ],
+          "lodVertices": [
+            52446,
+            20169,
+            6398,
+            1891
+          ],
+          "sha256": "f52519408de65a2188694a6b4c4ee77134fe9b67f182e11726972a91bd75fb0c"
+        },
+        "BP_02_0": {
+          "kind": "Lodgepole",
+          "triangles": 18990,
+          "dimensions": [
+            4.103013038635254,
+            3.9703919887542725,
+            10.510771751403809
+          ],
+          "lodVertices": [
+            52446,
+            20007,
+            6332,
+            1847
+          ],
+          "sha256": "8ccecc149e938c023c02a20c5803ab0fad2ca850b9b030a11cad3c68f9acf2dd"
+        },
+        "BP_02_1": {
+          "kind": "Lodgepole",
+          "triangles": 18990,
+          "dimensions": [
+            3.9299564361572266,
+            4.028369903564453,
+            10.510692596435547
+          ],
+          "lodVertices": [
+            52446,
+            20022,
+            6336,
+            1840
+          ],
+          "sha256": "2978b991b1f5350336c73be944a34b0703c44060d8a1dd3221a4d224c9a10ecc"
+        },
+        "BP_02_2": {
+          "kind": "Lodgepole",
+          "triangles": 18990,
+          "dimensions": [
+            4.112196922302246,
+            3.7779765129089355,
+            10.510798454284668
+          ],
+          "lodVertices": [
+            52446,
+            19994,
+            6298,
+            1847
+          ],
+          "sha256": "f888da65bb11f87c9b39b51b53977febb6e5461708f628ecab35452699ce8919"
+        },
+        "BP_03_0": {
+          "kind": "YoungFir",
+          "triangles": 18990,
+          "dimensions": [
+            5.844005107879639,
+            6.276625633239746,
+            10.510316848754883
+          ],
+          "lodVertices": [
+            52446,
+            20242,
+            6433,
+            1912
+          ],
+          "sha256": "bdf7d605bd5e226bc7f3e70cd7157614bec6fb1ac622870297453eca38055b26"
+        },
+        "BP_03_1": {
+          "kind": "YoungFir",
+          "triangles": 18990,
+          "dimensions": [
+            6.398530960083008,
+            5.768022060394287,
+            10.510292053222656
+          ],
+          "lodVertices": [
+            52446,
+            20233,
+            6440,
+            1915
+          ],
+          "sha256": "b8cd29dad210bd8ff238eb61896d8b446d3d2bd90ee8acbc9856879ee3bcca28"
+        },
+        "BP_03_2": {
+          "kind": "YoungFir",
+          "triangles": 18990,
+          "dimensions": [
+            6.27073860168457,
+            5.365983009338379,
+            10.510252952575684
+          ],
+          "lodVertices": [
+            52446,
+            20237,
+            6440,
+            1920
+          ],
+          "sha256": "c67ebd01b9bd4509a56e6e3e18271c5a4e086c4362a14c26fc4cf28f50dd284c"
+        },
+        "BP_04_0": {
+          "kind": "Snag",
+          "triangles": 2398,
+          "dimensions": [
+            2.9155161380767822,
+            2.961256980895996,
+            10.510289192199707
+          ],
+          "lodVertices": [
+            4910,
+            2006,
+            692,
+            243
+          ],
+          "sha256": "26aba3f69b838d3381826e3152b30f0d5a80dea9d0d650e891226f1ebfcc8c5f"
+        },
+        "BP_04_1": {
+          "kind": "Snag",
+          "triangles": 2398,
+          "dimensions": [
+            2.9563801288604736,
+            2.9880571365356445,
+            10.510385513305664
+          ],
+          "lodVertices": [
+            4910,
+            2010,
+            692,
+            248
+          ],
+          "sha256": "c987e482cb22096f67939f679a5a50027831972b15e10e86be39db4c05d0193b"
+        },
+        "BP_04_2": {
+          "kind": "Snag",
+          "triangles": 2398,
+          "dimensions": [
+            2.8984153270721436,
+            3.1614484786987305,
+            10.510281562805176
+          ],
+          "lodVertices": [
+            4910,
+            2006,
+            692,
+            246
+          ],
+          "sha256": "0936cf7482b26996337d956ae25e47fbb7fd58971f5550c0c9e22164f3a23769"
+        },
+        "BP_05_0": {
+          "kind": "Windthrow",
+          "triangles": 128,
+          "dimensions": [
+            1.3721346855163574,
+            0.4924473166465759,
+            0.49699467420578003
+          ],
+          "lodVertices": [
+            240,
+            162,
+            162,
+            162
+          ],
+          "sha256": "ea12ca48e67edbc8c83715e353583db6d0aa3379e69b9d7762a039613550a5cc"
+        },
+        "BP_05_1": {
+          "kind": "Windthrow",
+          "triangles": 128,
+          "dimensions": [
+            1.3721346855163574,
+            0.49166184663772583,
+            0.4736388921737671
+          ],
+          "lodVertices": [
+            240,
+            162,
+            162,
+            162
+          ],
+          "sha256": "885dfcf1dd750fef02c9f789e4876ce4d54f00afe2af355ced15c7b46146b251"
+        },
+        "BP_05_2": {
+          "kind": "Windthrow",
+          "triangles": 128,
+          "dimensions": [
+            1.4511196613311768,
+            0.4903412163257599,
+            0.489923357963562
+          ],
+          "lodVertices": [
+            240,
+            162,
+            162,
+            162
+          ],
+          "sha256": "5e581115e849c1d0d566897321f6ac699fccb7c383472d02c85b02106179a703"
+        },
+        "BP_06_0": {
+          "kind": "Bracken",
+          "triangles": 1476,
+          "dimensions": [
+            1.4234540462493896,
+            1.4055254459381104,
+            0.6950820088386536
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "71cb31fd001451e9ef6a5e0a147f7e150569f6f399d1663569fb74db783257b7"
+        },
+        "BP_06_1": {
+          "kind": "Bracken",
+          "triangles": 1476,
+          "dimensions": [
+            1.35927414894104,
+            1.1726645231246948,
+            0.7174004316329956
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "7f2662c88dba93427c1a6b8e5c9b57f2a4777f6df38c4f162598d8ef044d716c"
+        },
+        "BP_06_2": {
+          "kind": "Bracken",
+          "triangles": 1476,
+          "dimensions": [
+            1.163947582244873,
+            1.235169529914856,
+            0.728664219379425
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "7a0db7ee1c119aa0d44bdf83d83a1312fe7b3f2ea1ede3dafeaa26c8eff45c94"
+        },
+        "BP_07_0": {
+          "kind": "LadyFern",
+          "triangles": 1476,
+          "dimensions": [
+            1.1243377923965454,
+            1.2774577140808105,
+            0.668468177318573
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "f41028db6c304f9e4260757bb41b85adf958dd8cdc766159f491ddfcaef96d93"
+        },
+        "BP_07_1": {
+          "kind": "LadyFern",
+          "triangles": 1476,
+          "dimensions": [
+            1.2476446628570557,
+            1.3785487413406372,
+            0.7003764510154724
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "3311e21667c25371088f0ee1b4d3767e7c3892cc3b91821a49cbeef58105a07e"
+        },
+        "BP_07_2": {
+          "kind": "LadyFern",
+          "triangles": 1476,
+          "dimensions": [
+            1.2659573554992676,
+            1.3407979011535645,
+            0.7301343679428101
+          ],
+          "lodVertices": [
+            3672,
+            1596,
+            510,
+            192
+          ],
+          "sha256": "a85526d2111a5ea7e0cc01c9c0c272b4babd90f24d7379a350ec649ea8d3aec0"
+        },
+        "BP_08_0": {
+          "kind": "Hazel",
+          "triangles": 806,
+          "dimensions": [
+            1.215998888015747,
+            1.148082971572876,
+            1.2251368761062622
+          ],
+          "lodVertices": [
+            2288,
+            846,
+            260,
+            180
+          ],
+          "sha256": "5dad6d8dc7c9e5294e6de373cf92e4b6e448c48ba3622c6400998a51d234eb4f"
+        },
+        "BP_08_1": {
+          "kind": "Hazel",
+          "triangles": 806,
+          "dimensions": [
+            1.1141167879104614,
+            1.0722272396087646,
+            1.2729109525680542
+          ],
+          "lodVertices": [
+            2288,
+            837,
+            271,
+            184
+          ],
+          "sha256": "aa225ae4a9105fe307c5e4d368f3547faeb6084ef968639a26efb677ef4982f4"
+        },
+        "BP_08_2": {
+          "kind": "Hazel",
+          "triangles": 806,
+          "dimensions": [
+            1.1132285594940186,
+            1.227579116821289,
+            1.280694842338562
+          ],
+          "lodVertices": [
+            2288,
+            846,
+            261,
+            174
+          ],
+          "sha256": "b7d1a0d5862df7bfbeebf6e12d0306e2753f68abad03eba6ef3543b748cc0276"
+        },
+        "BP_09_0": {
+          "kind": "Sedge",
+          "triangles": 416,
+          "dimensions": [
+            1.3991777896881104,
+            1.435807466506958,
+            1.0075699090957642
+          ],
+          "lodVertices": [
+            832,
+            350,
+            160,
+            160
+          ],
+          "sha256": "118eb69e14281c00b2d0124fdab41d157f62dfaa93cbf8e176f47ec366920e68"
+        },
+        "BP_09_1": {
+          "kind": "Sedge",
+          "triangles": 416,
+          "dimensions": [
+            1.478135585784912,
+            1.6211458444595337,
+            1.0083637237548828
+          ],
+          "lodVertices": [
+            832,
+            352,
+            160,
+            160
+          ],
+          "sha256": "c7697628668e27da55265c2fd67eab79be255f96d9f24d1758a6e0acd8e4425d"
+        },
+        "BP_09_2": {
+          "kind": "Sedge",
+          "triangles": 416,
+          "dimensions": [
+            1.5617977380752563,
+            1.5301223993301392,
+            1.0249778032302856
+          ],
+          "lodVertices": [
+            832,
+            352,
+            156,
+            156
+          ],
+          "sha256": "1bebc4b8214e6c3cfff7fdc65f404f81d02358e09805c03c6eee22550138d109"
+        },
+        "BP_10_0": {
+          "kind": "Meadow",
+          "triangles": 416,
+          "dimensions": [
+            1.3626060485839844,
+            1.4735727310180664,
+            1.0173770189285278
+          ],
+          "lodVertices": [
+            832,
+            352,
+            160,
+            160
+          ],
+          "sha256": "4a649cb8cda45dc055712883689dcd3f06d8a34294ea8ddd0e17eb0e89091263"
+        },
+        "BP_10_1": {
+          "kind": "Meadow",
+          "triangles": 416,
+          "dimensions": [
+            1.4477503299713135,
+            1.5939327478408813,
+            1.0272142887115479
+          ],
+          "lodVertices": [
+            832,
+            352,
+            160,
+            160
+          ],
+          "sha256": "fbfbf31bcccd04592047ecc30fdada2a87d860a9e7bd6fadcb483a249a868d9b"
+        },
+        "BP_10_2": {
+          "kind": "Meadow",
+          "triangles": 416,
+          "dimensions": [
+            1.3117645978927612,
+            1.4531712532043457,
+            1.025814175605774
+          ],
+          "lodVertices": [
+            832,
+            352,
+            160,
+            160
+          ],
+          "sha256": "37c8d395836c24d7818d8fab8e7e0cff393dbab66089e65ef15eac883eca6315"
+        },
+        "BP_11_0": {
+          "kind": "DryGrass",
+          "triangles": 416,
+          "dimensions": [
+            1.3180229663848877,
+            1.3907506465911865,
+            1.0231602191925049
+          ],
+          "lodVertices": [
+            832,
+            352,
+            158,
+            158
+          ],
+          "sha256": "04e040425f897e98a2afc839667ef1242deb4e4b89621af693df4a3a3f40b242"
+        },
+        "BP_11_1": {
+          "kind": "DryGrass",
+          "triangles": 416,
+          "dimensions": [
+            1.3985586166381836,
+            1.4969900846481323,
+            1.0280134677886963
+          ],
+          "lodVertices": [
+            832,
+            352,
+            160,
+            160
+          ],
+          "sha256": "4279f94a58517575c538eb105439beeb85941615cbf699b0f3a6fba2e2913b94"
+        },
+        "BP_11_2": {
+          "kind": "DryGrass",
+          "triangles": 416,
+          "dimensions": [
+            1.46343994140625,
+            1.4263771772384644,
+            1.0076836347579956
+          ],
+          "lodVertices": [
+            832,
+            352,
+            158,
+            158
+          ],
+          "sha256": "8df9c6cffa00dcc6ac6f2c0ddb17ca763ae636366fe4331ea091bb1979198a4c"
+        },
+        "BP_12_0": {
+          "kind": "Moss",
+          "triangles": 816,
+          "dimensions": [
+            0.7889297008514404,
+            0.6896786093711853,
+            0.11171261221170425
+          ],
+          "lodVertices": [
+            2448,
+            882,
+            282,
+            192
+          ],
+          "sha256": "b9cf5fe98d47d40b8c4f783cac370c14dc11f08360e476e267d8f18774c51111"
+        },
+        "BP_12_1": {
+          "kind": "Moss",
+          "triangles": 816,
+          "dimensions": [
+            0.8438667058944702,
+            0.6310306191444397,
+            0.11116072535514832
+          ],
+          "lodVertices": [
+            2448,
+            882,
+            282,
+            192
+          ],
+          "sha256": "20caf048440c1be682eee68170331e481a4848f4c63cd443564c074cf5b1b6d0"
+        },
+        "BP_12_2": {
+          "kind": "Moss",
+          "triangles": 816,
+          "dimensions": [
+            0.7195091247558594,
+            0.7469671964645386,
+            0.11619003862142563
+          ],
+          "lodVertices": [
+            2448,
+            882,
+            279,
+            192
+          ],
+          "sha256": "e6f11702ab69ec77dd41a73bd13ce272225af90c30067dcca4f965f4b54bcb9c"
+        },
+        "BP_13_0": {
+          "kind": "Chanterelle",
+          "triangles": 450,
+          "dimensions": [
+            0.411293089389801,
+            0.4661341905593872,
+            0.15353485941886902
+          ],
+          "lodVertices": [
+            810,
+            402,
+            187,
+            187
+          ],
+          "sha256": "40c0c4a5c41d9d44ca2f5b2b9357c2a1b5b3edbeb799bbb9b5ac8ba225284707"
+        },
+        "BP_13_1": {
+          "kind": "Chanterelle",
+          "triangles": 450,
+          "dimensions": [
+            0.5337396860122681,
+            0.44908714294433594,
+            0.112288698554039
+          ],
+          "lodVertices": [
+            810,
+            392,
+            183,
+            183
+          ],
+          "sha256": "1f45fd218855d9adf876b61d62af9b3ad306d02417f057a6e812723b681f7c5f"
+        },
+        "BP_13_2": {
+          "kind": "Chanterelle",
+          "triangles": 450,
+          "dimensions": [
+            0.4700164198875427,
+            0.3893688917160034,
+            0.13440996408462524
+          ],
+          "lodVertices": [
+            810,
+            396,
+            187,
+            187
+          ],
+          "sha256": "ce9a9e4323660d31723a70c3009e9bdbea01010ca7e80d75f97ce8518ac6f193"
+        },
+        "BP_14_0": {
+          "kind": "Fireweed",
+          "triangles": 806,
+          "dimensions": [
+            0.7629467248916626,
+            0.6823204159736633,
+            1.316124439239502
+          ],
+          "lodVertices": [
+            2288,
+            838,
+            251,
+            168
+          ],
+          "sha256": "5f1c6cbf7103961003941bac427b92992f8bfa83b758f18f87ded9243039d024"
+        },
+        "BP_14_1": {
+          "kind": "Fireweed",
+          "triangles": 806,
+          "dimensions": [
+            0.6344001889228821,
+            0.5764585733413696,
+            1.2403568029403687
+          ],
+          "lodVertices": [
+            2288,
+            830,
+            239,
+            160
+          ],
+          "sha256": "e33afb2892508efb9c9811295b58f1b41020c0f747705dedea6575e8f8809ce8"
+        },
+        "BP_14_2": {
+          "kind": "Fireweed",
+          "triangles": 806,
+          "dimensions": [
+            0.7464979887008667,
+            0.7310984134674072,
+            1.2513813972473145
+          ],
+          "lodVertices": [
+            2288,
+            830,
+            239,
+            168
+          ],
+          "sha256": "b6ade92228c4a42635d5e9889e203e7938786a55634ffbf4a1711ce58c9b3e9c"
+        },
+        "BP_15_0": {
+          "kind": "Sorrel",
+          "triangles": 806,
+          "dimensions": [
+            1.1146312952041626,
+            1.187947154045105,
+            1.233696699142456
+          ],
+          "lodVertices": [
+            2288,
+            853,
+            260,
+            180
+          ],
+          "sha256": "0abc32435bbd5c77ad60478afd07f0d76be52266157d2d16766e9295c3c04c1c"
+        },
+        "BP_15_1": {
+          "kind": "Sorrel",
+          "triangles": 806,
+          "dimensions": [
+            1.1449123620986938,
+            1.1713396310806274,
+            1.1988694667816162
+          ],
+          "lodVertices": [
+            2288,
+            843,
+            260,
+            180
+          ],
+          "sha256": "fcbd9d42921f5edae1084e44ae7da089c1116c0457fc6d8ab19d772aba34629e"
+        },
+        "BP_15_2": {
+          "kind": "Sorrel",
+          "triangles": 806,
+          "dimensions": [
+            1.211513876914978,
+            1.2511868476867676,
+            1.162006139755249
+          ],
+          "lodVertices": [
+            2288,
+            846,
+            261,
+            182
+          ],
+          "sha256": "e079fe2cf6d293f73e4338d676ce196faf01a0f582e91cadf5ad572d8e386a51"
+        },
+        "BP_16_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.020892858505249,
+            2.090625762939453,
+            2.1488072872161865
+          ],
+          "lodVertices": [
+            14534,
+            5475,
+            1761,
+            540
+          ],
+          "sha256": "2d0cdf6677da37c6281b7ac7c4af81028d963ba2d646e1660f5b413b64b913e5"
+        },
+        "BP_17_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.059420585632324,
+            2.0413718223571777,
+            2.1028683185577393
+          ],
+          "lodVertices": [
+            14511,
+            5475,
+            1764,
+            540
+          ],
+          "sha256": "76c9b9b9f553b56d55bf8bcb3a94aba76f94f1a1413eaef876a01b2a09cd837a"
+        },
+        "BP_18_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.0073838233947754,
+            2.008986711502075,
+            2.104320526123047
+          ],
+          "lodVertices": [
+            14442,
+            5455,
+            1762,
+            540
+          ],
+          "sha256": "3c63f19f928e2bd139c49f6c1dd25ccdf37cae5567f1a28eb1394b7159952ccd"
+        },
+        "BP_19_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.0073492527008057,
+            2.029832124710083,
+            2.1004443168640137
+          ],
+          "lodVertices": [
+            14527,
+            5464,
+            1762,
+            540
+          ],
+          "sha256": "c22a1604ddf28cc3e714054489c4f6047eb4cf161ce428c12cccd13065c8294a"
+        },
+        "BP_20_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.062358856201172,
+            2.038433074951172,
+            2.111300230026245
+          ],
+          "lodVertices": [
+            14482,
+            5455,
+            1760,
+            539
+          ],
+          "sha256": "bf1e7a696ad72b9c4fcd4acc8d6ba4ebfec99b91340404c72048a9a0cdc28546"
+        },
+        "BP_21_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            1.98114013671875,
+            2.023397445678711,
+            2.140881061553955
+          ],
+          "lodVertices": [
+            14455,
+            5454,
+            1760,
+            539
+          ],
+          "sha256": "cbd1aaa061d6d308090c4f473848ca66c80ae73a26879f4cf5ebc36dc2d7a67a"
+        },
+        "BP_22_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.068253755569458,
+            2.0557432174682617,
+            2.0525548458099365
+          ],
+          "lodVertices": [
+            14512,
+            5468,
+            1762,
+            540
+          ],
+          "sha256": "34102880c2e5e384b67a9726f53466d48d0f95422a71def1b7a050cfd1a5a4bb"
+        },
+        "BP_23_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.040678024291992,
+            2.0794265270233154,
+            2.1183745861053467
+          ],
+          "lodVertices": [
+            14489,
+            5469,
+            1760,
+            540
+          ],
+          "sha256": "6ee75a5cef1858d1b96344bcd58af2287d6d63ef9632da5f2076c0a070f2e207"
+        },
+        "BP_24_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.0854318141937256,
+            2.0195040702819824,
+            2.094025135040283
+          ],
+          "lodVertices": [
+            14497,
+            5454,
+            1760,
+            540
+          ],
+          "sha256": "e82ad3122b0e56ab3b6f0f409cc064694c996fa34582071d2eb97548950db86c"
+        },
+        "BP_25_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.1083426475524902,
+            1.9790563583374023,
+            2.173125743865967
+          ],
+          "lodVertices": [
+            14477,
+            5471,
+            1763,
+            540
+          ],
+          "sha256": "21a29889321ea51232841c374ecc16907ff1e95e929d92ef2d623f97e710c2cd"
+        },
+        "BP_26_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            1.9000440835952759,
+            2.0503358840942383,
+            2.0302834510803223
+          ],
+          "lodVertices": [
+            14520,
+            5459,
+            1762,
+            540
+          ],
+          "sha256": "4b9ca3b84872bc97fc9f6c333b0b212ec060acf8d1b3a0eefb4223a89dff5cad"
+        },
+        "BP_27_0": {
+          "kind": "Boulder",
+          "triangles": 5120,
+          "dimensions": [
+            2.076504945755005,
+            2.027254104614258,
+            2.099213123321533
+          ],
+          "lodVertices": [
+            14501,
+            5467,
+            1759,
+            540
+          ],
+          "sha256": "ed0a9feedeca57de28b19a83dc161ce242413e98e4a5ea47c198516e92f4d225"
+        },
+        "BP_28_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.028594970703125,
+            2.0992960929870605,
+            2.1503591537475586
+          ],
+          "lodVertices": [
+            14518,
+            5452,
+            1760,
+            540
+          ],
+          "sha256": "9d5d350762b2ee17b3a9cb1b562d294296f7a90c94748e12e22a72a48290b68e"
+        },
+        "BP_29_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.0951008796691895,
+            2.053438663482666,
+            2.141338348388672
+          ],
+          "lodVertices": [
+            14457,
+            5445,
+            1763,
+            540
+          ],
+          "sha256": "23e9a7bc00ee2f7c8a8737b1d09cd5507382721e0429544d8da585b0b7c5e94f"
+        },
+        "BP_30_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.0087218284606934,
+            2.106647491455078,
+            2.133697748184204
+          ],
+          "lodVertices": [
+            14554,
+            5472,
+            1760,
+            539
+          ],
+          "sha256": "4c79231ac63add9dd349a020dd4705a88ad215aaec887a3f7ea85b320d2c731d"
+        },
+        "BP_31_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.031019449234009,
+            2.108652114868164,
+            2.1531248092651367
+          ],
+          "lodVertices": [
+            14446,
+            5448,
+            1763,
+            540
+          ],
+          "sha256": "4a6aaa557229ffd285b4f734bcf656f12724733e02e97bc6d4bac75bfac12a39"
+        },
+        "BP_32_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.078683376312256,
+            1.9901937246322632,
+            1.9871013164520264
+          ],
+          "lodVertices": [
+            14505,
+            5454,
+            1761,
+            540
+          ],
+          "sha256": "b12c04e9b2281d27ecd914efab8cd48caa8656e62c339685e0f8e1285cca9340"
+        },
+        "BP_33_0": {
+          "kind": "Cliff",
+          "triangles": 5120,
+          "dimensions": [
+            2.0921294689178467,
+            2.102741241455078,
+            2.0429935455322266
+          ],
+          "lodVertices": [
+            14470,
+            5447,
+            1759,
+            539
+          ],
+          "sha256": "eb127fa584fd0b86799bf0237d928a29aeef454473e457ff674e951d70eb2658"
+        }
+      },
+      "atlasCells": 48
+    },
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M0-192.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M0-472.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M0-495.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat2/After/M0-192.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/After/M0-472.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/After/M0-495.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Before/M0-192.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Before/M0-472.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Before/M0-495.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Compare.png": [
+        1612,
+        1430
+      ],
+      "Evidence/Habitat2/Review/After/M0-192.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/After/M0-472.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/After/M0-495.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M0-192.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M0-472.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M0-495.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Cliff.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Ford.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Ground.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Leaf.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Rock.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Ruts.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Shore.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close/Sky.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Close.png": [
+        1464,
+        1800
+      ],
+      "Evidence/Habitat2/Review/Compare.png": [
+        1464,
+        1352
+      ],
+      "Evidence/Habitat2/Review/Nine.png": [
+        1464,
+        4040
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Blackpine/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Blackpine/Kit/Impostors.png": [
+        4096,
+        3072
+      ],
+      "Worlds/Blackpine/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Blackpine/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Blackpine/Water.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/forest_ground_04/forest_ground_04_rough_4k.jpg": [
+        4096,
+        4096
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "name": "Whitefall",
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n40w107/USGS_13_n40w107.tif",
+    "pbr": "snow_02",
+    "scale": [
+      100,
+      100,
+      300
+    ],
+    "first_vertex_cm": [
+      -141600,
+      -201600,
+      0
+    ],
+    "size": 4033,
+    "min_m": 1.24,
+    "max_m": 685.24,
+    "strip_error_cm": 1.1768,
+    "ring_m": 9273,
+    "design_grade_pct": 12.94,
+    "candidates": 18937,
+    "ue_payload_sha256": "2b704a2f9eeaaf20e1a9f1562442c964ab837b76b7fbedc825f28871ca6cfb7d",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M1-230.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M1-458.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat2/Review/After/M1-230.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/After/M1-458.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M1-230.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M1-458.png": [
+        1600,
+        900
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/snow_02/snow_02_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/snow_02/snow_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/snow_02/snow_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Whitefall/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Whitefall/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Whitefall/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Whitefall/Water.png": [
+        4033,
+        4033
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "RedMesa",
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w110/USGS_13_n39w110.tif",
+    "pbr": "red_sand",
+    "scale": [
+      100,
+      100,
+      100
+    ],
+    "first_vertex_cm": [
+      -141600,
+      -201600,
+      0
+    ],
+    "size": 4033,
+    "min_m": 0.8,
+    "max_m": 200.35,
+    "strip_error_cm": 0.3922,
+    "ring_m": 8614,
+    "design_grade_pct": 12.93,
+    "candidates": 10757,
+    "ue_payload_sha256": "eeb1873842cd09f53badf1ada7315bf54638df2ee11d648f5f6692b4e078f7c2",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M2-208.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M2-464.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat2/Review/After/M2-208.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/After/M2-464.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M2-208.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M2-464.png": [
+        1600,
+        900
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/red_sand/red_sand_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/red_sand/red_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/red_sand/red_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/RedMesa/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/RedMesa/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/RedMesa/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/RedMesa/Water.png": [
+        4033,
+        4033
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "Tidewater",
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n49w123/USGS_13_n49w123.tif",
+    "pbr": "brown_mud_03",
+    "scale": [
+      100,
+      100,
+      12
+    ],
+    "first_vertex_cm": [
+      -141600,
+      -201600,
+      0
+    ],
+    "size": 4033,
+    "min_m": -0.5,
+    "max_m": 16.85,
+    "strip_error_cm": 0.0472,
+    "ring_m": 10252,
+    "design_grade_pct": 1.24,
+    "candidates": 38845,
+    "ue_payload_sha256": "849d5a7314fcc6afd3e84105319f752cc4c86225cc9db3d9cce03ea696727ce5",
+    "imageDimensions": {
+      "Evidence/Habitat/UHD/M3-134.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat/UHD/M3-472.png": [
+        3840,
+        2160
+      ],
+      "Evidence/Habitat2/Review/After/M3-134.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/After/M3-472.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M3-134.png": [
+        1600,
+        900
+      ],
+      "Evidence/Habitat2/Review/Before/M3-472.png": [
+        1600,
+        900
+      ],
+      "SurfaceSource/bark_brown_02_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/bark_brown_02_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_03_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/brown_mud_leaves_01_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/forest_ground_04_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/gravelly_sand_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/rock_boulder_dry_rough.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_diff.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_nor_dx.jpg": [
+        1024,
+        1024
+      ],
+      "SurfaceSource/weathered_planks_rough.jpg": [
+        1024,
+        1024
+      ],
+      "Worlds/Habitat/bark_brown_02_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/bark_brown_02_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Botany.png": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/brown_mud_leaves_01_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/Flow_N.png": [
+        2048,
+        2048
+      ],
+      "Worlds/Habitat/gravelly_sand_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/gravelly_sand_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/kloofendal_48d_partly_cloudy_puresky.jpg": [
+        4096,
+        2048
+      ],
+      "Worlds/Habitat/rock_boulder_dry_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_boulder_dry_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_diff_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Habitat/rock_face_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_diff_8k.jpg": [
+        8192,
+        8192
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_nor_dx_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/PBR/brown_mud_03/brown_mud_03_rough_4k.jpg": [
+        4096,
+        4096
+      ],
+      "Worlds/Tidewater/Cover.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Initial.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Tidewater/Overview.png": [
+        1920,
+        1080
+      ],
+      "Worlds/Tidewater/Relief.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Rock.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Track.png": [
+        4033,
+        4033
+      ],
+      "Worlds/Tidewater/Water.png": [
+        4033,
+        4033
+      ]
+    }
+  }
+]

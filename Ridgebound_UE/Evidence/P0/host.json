@@ -1,0 +1,28 @@
+{
+  "os": "Microsoft Windows 11 Home",
+  "build": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "ramBytes": 17179869184.0,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4096 MiB, 621.47",
+  "ue": {
+    "MajorVersion": 5,
+    "MinorVersion": 8,
+    "PatchVersion": 4,
+    "Changelist": 58902052,
+    "CompatibleChangelist": 55116800,
+    "IsLicenseeVersion": 0,
+    "IsPromotedBuild": 1,
+    "BranchName": "++UE5+Release-5.8"
+  },
+  "blender": "Blender 5.3.1",
+  "python": "Python 3.12.14",
+  "node": "v26.15.0",
+  "zig": "0.14.1",
+  "git": "git version 2.56.0.windows.4",
+  "vs": [
+    "22.5.11723.231",
+    "17.14.38010.16"
+  ],
+  "edge": "159.0.4402.78",
+  "playwright": "1.62.1"
+}

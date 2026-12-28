@@ -1,0 +1,18 @@
+{
+  "sha256": "057ad8471a890111870528264f2339fd3413ca604bb392a1147419fa68f5f2ca",
+  "selectedLines": [
+    "Project  D:\\Ridgebound_P0_9bf62e3\\Ridgebound.uproject",
+    "Material preparation  D:\\Ridgebound_P0_9bf62e3\\Tools\\prepare_material.py",
+    "Generated material  NOT FOUND",
+    "Unreal Engine 5.8  C:\\Program Files\\Epic Games\\UE_5.8",
+    "Editor  C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+    "Commandlet host  C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+    "Build  C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Build\\BatchFiles\\Build.bat",
+    "UAT  C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Build\\BatchFiles\\RunUAT.bat",
+    "Visual Studio Installer  C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\setup.exe",
+    "VS 2022 17.14+ / VS 2026 C++  C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "MSVC  C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "Windows SDK  10.0.22621.0",
+    "Epic Games Launcher  C:\\Users\\moath\\AppData\\Local\\Epic Games\\Launcher\\EpicGamesLauncher.exe"
+  ]
+}

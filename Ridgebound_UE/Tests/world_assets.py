@@ -73,4 +73,4 @@ for i,name in enumerate(['Blackpine','Whitefall','RedMesa','Tidewater']):
             meta['imageDimensions'][path.relative_to(u).as_posix()]=list(image.size)
     items.append(meta)
     print('PASS',name,n,'stations',meta['strip_error_cm'],'cm',flush=True)
-(u/'Evidence/Worlds/Assets.json').write_text(json.dumps(items,indent=2))
+(Path(sys.argv[1]) if len(sys.argv)>1 else u/'Evidence/Worlds/Assets.json').write_text(json.dumps(items,indent=2))
