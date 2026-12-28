@@ -199,6 +199,7 @@ static bool run(const Case& C,int Id,bool Plugin,int Group,FString& Summary,FStr
  selectVehicle(Id);
  LabDrive D;
  D.configure(Plugin);
+ if(!Plugin && Id==10)D.s.driveMode=2;
  auto& S=D.s;
  S.x=C.X;S.y=float(C.Lane);S.low=C.Low?1:0;S.hand=0;S.speed=C.Initial;
  D.contacts(true);
@@ -215,6 +216,13 @@ static bool run(const Case& C,int Id,bool Plugin,int Group,FString& Summary,FStr
    D.step(C.Throttle,0,C.Brake,0);
    const double Us=(FPlatformTime::Seconds()-Start)*1.e6;
    Samples.Add(Us);Cost+=Us;
+   if(!Plugin){
+    D.EngineNm=D.dash.torque;D.Resistance=D.dash.drag;
+    for(int I=0;I<4;I++){
+     auto& T=D.dash.tire[I];
+     D.Applied[I]=T.longN;D.Capacity[I]=T.limit;D.Slip[I]=T.slip;
+    }
+   }
    Steps++;
    if(!validState(S) || !FMath::IsFinite(S.z))return false;
    Hash=FCrc::MemCrc32(&S,sizeof(S),Hash);

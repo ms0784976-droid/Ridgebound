@@ -42,6 +42,13 @@ def swap(before,after):
     assert text.count(before)==1,before
     text=text.replace(before,after)
 swap('struct Drive {','struct LabDrive : G1::Adapter {')
+swap('#include "WheelForces.inl"',(dest/'Sim/WheelForces.inl').read_text())
+swap('return Region<2 && calibrated();','return !plugin && Region<2 && calibrated();')
+swap(text[text.index('  if(depth>.025f)'):text.index(' // The saved path')],'''  int code=G1::Site->surface(x,y);
+  if(code==4 && depth<=0)code=2;
+  return code>=1 && code<=5?static_cast<Bed>(code):Bed::Dry;
+ }
+''')
 swap('grip*=sqrtr(1-side*side);','grip*=sqrtr(1-side*side)*surfaceFactor(s.x,s.y);')
 swap('const float motor=(pedal<0?-1.f:1.f)*minr(force,grip);','''const float motor=traction(s,force,grip,ratio,pedal,brake,drag);
   if(plugin)brake=0;''')
