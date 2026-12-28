@@ -1,0 +1,48 @@
+[
+  {
+    "path": "Plugins\\Experimental\\ChaosVehiclesPlugin\\ChaosVehiclesPlugin.uplugin",
+    "sha256": "D63758B00154DF3CB930C885967DDAA3747BA7B941E5ED0C10AF6A502C6857CD",
+    "lines": 16
+  },
+  {
+    "path": "Plugins\\Experimental\\ChaosModularVehicle\\ChaosModularVehicle.uplugin",
+    "sha256": "F9EC8C25A3046CB451908452365DCC77F1CCFE08CE6D983469448720A429C6B9",
+    "lines": 15
+  },
+  {
+    "path": "Plugins\\Experimental\\ChaosVehiclesPlugin\\Source\\ChaosVehicles\\Private\\ChaosWheeledVehicleMovementComponent.cpp",
+    "sha256": "B827F3BDC8119CBC15CE8DE92527B03AE3B2C71BFB77F92AFDE60D5353A83C49",
+    "lines": 506
+  },
+  {
+    "path": "Plugins\\Experimental\\ChaosVehiclesPlugin\\Source\\ChaosVehicles\\Public\\ChaosWheeledVehicleMovementComponent.h",
+    "sha256": "82CF1086144B5F00272C130666D2908F0DB07FFF6137A0995413525BEB6A3817",
+    "lines": 564
+  },
+  {
+    "path": "Source\\Runtime\\Experimental\\ChaosVehicles\\ChaosVehiclesCore\\Public\\WheelSystem.h",
+    "sha256": "CF8F486A074DA798F37342D87DD496EF41769CFC446610BF3B31C3EF29451666",
+    "lines": 160
+  },
+  {
+    "path": "Source\\Runtime\\Experimental\\ChaosVehicles\\ChaosVehiclesCore\\Private\\WheelSystem.cpp",
+    "sha256": "1821A4B8013FE85FD2D5CD4D413901D5CD2327CF5CF18A187DE5B449ADE2435E",
+    "lines": 54
+  },
+  {
+    "path": "Source\\Runtime\\Engine\\Classes\\Engine\\World.h",
+    "sha256": "BB193A298086BBF10ACFC9793071180DAB3055DD4E5C66FBDD7F45AD8E01DFF6",
+    "lines": [
+      2161,
+      2286
+    ]
+  },
+  {
+    "path": "Plugins\\Runtime\\ProceduralMeshComponent\\Source\\ProceduralMeshComponent\\Private\\ProceduralMeshComponent.cpp",
+    "sha256": "170B578B98C4A3957CF75E69754806B464B2E3CA3B7AE40CF936477BF092E3D7",
+    "lines": [
+      548,
+      1034
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "samples": 281601,
+  "width": 1401,
+  "height": 201,
+  "scaleZ": 64,
+  "stepM": 1,
+  "originM": [
+    -100,
+    -100
+  ],
+  "gradePct": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "maxCm": 3.552713678800501e-13,
+  "sha256": {
+    "Lab.r16": "ae1ba74b7ba05eb1c925dea49962c2a4ce1454cba03289dd245350960b0b4519",
+    "Surface.raw": "9c293bd6f349f8dd086f4d161f8f8192185b9e41d9981352e3f3cd3ea1f345ee",
+    "WaterMM.raw": "55ccba68e7c0d7f616958d78c2921ced30eb1911ea8981fb33ba7408cc9fd0c1"
+  }
+}
