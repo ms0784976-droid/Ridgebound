@@ -4,13 +4,14 @@
 #include "Forest.h"
 #include "Fleet.h"
 #include "Tire.h"
+#include "Impact.h"
 
 namespace rb {
 // Units: metres, newtons, kilograms and seconds. One authoritative 120 Hz simulation.
 // UI actions use rising edges. Continuous axes are sampled by the owning client.
-enum Action {Interact=1,Hook,LowGear,Recover,Drill,Handbrake,NextAnchor,Neutral,CycleDrive};
+enum Action {Interact=1,Hook,LowGear,Recover,Drill,Handbrake,NextAnchor,Neutral,CycleDrive,Repair};
 enum Notice {Quiet,Loaded,StopFirst,AtMill,AtCamp,Paid,Attached,Released,OutOfReach,
- Repositioned,WinchHint,TooHot,Cleared,NoShortcut,AtLimit};
+ Repositioned,WinchHint,TooHot,Cleared,NoShortcut,AtLimit,Serviced};
 constexpr float dt=1.f/120.f;
 // One vehicle per simulation instance. Configure before beginning the trial.
 inline float axisX(int i){return i<2?HalfBase:-HalfBase;}
@@ -72,6 +73,9 @@ struct State {
  float cut[4]={},spinSlip[4]={};
  int driveMode=0,immersion=0,stalled=0;
  unsigned char groove[RutCells][4]={};
+ float frameLoss=0,axleLoss=0,engineLoss=0,coolantHeat=0;
+ float boxX=5,boxY=-5,boxVX=0,boxVY=0;
+ int fenceDown=0;
 };
 // Test runs have their own wallet. Completing the sample cannot pay a campaign contract.
 constexpr int SlicePay=180;
@@ -91,6 +95,10 @@ inline float nearRoad(float x,float y){
  return minr(absr(y-road(x)),absr(y-bypass(x)));
 }
 inline bool validState(const State& q){
+ if(!(q.frameLoss>=0 && q.frameLoss<=1 && q.axleLoss>=0 && q.axleLoss<=1 &&
+      q.engineLoss>=0 && q.engineLoss<=1 && q.coolantHeat>=0 && q.coolantHeat<=1 &&
+      q.boxX>=-10 && q.boxX<=14 && absr(q.boxY)<=6 && absr(q.boxVX)<90 && absr(q.boxVY)<90 &&
+      (q.fenceDown==0 || q.fenceDown==1)))return false;
  if(q.driveMode<0 || q.driveMode>2 || q.immersion<0 || q.immersion>240 || (q.stalled!=0 && q.stalled!=1))return false;
  for(int i=0;i<4;i++)if(!(q.cut[i]>=0 && q.cut[i]<=.35f && absr(q.spinSlip[i])<=1 &&
    absr(q.loads[i])<1e7f && absr(q.wheelZ[i])<2 && absr(q.travel[i])<2))return false;
@@ -148,6 +156,7 @@ struct Drive {
  }
  void letGo(){s.anchor=-1;s.tension=0;s.winchLength=0;}
  #include "WheelForces.inl"
+ #include "ImpactWorld.inl"
  float wheelSink(int i)const{
   if(wheelModel())return s.cut[i];
   if(Region!=0 || s.sink<=0)return s.sink;
@@ -199,7 +208,7 @@ struct Drive {
   }
   s.spin=0;s.speed=0;s.steer=0;s.sink=0;s.slip=0;s.stuck=0;s.hand=1;s.neutral=0;s.gear=1;
   for(int i=0;i<4;i++)s.cut[i]=s.spinSlip[i]=0;
-  s.immersion=s.stalled=0;dash=Instruments{};
+  blockedTime=shock=0;s.immersion=s.stalled=0;dash=Instruments{};
   letGo();contacts(true);
  }
  void begin(){s=State{};if(wheelModel() && Selected==10)s.driveMode=2;if(tour::grid){s.x=tour::route[0].x;s.y=tour::route[0].y;}place(0,0);notice=Quiet;noticeTime=0;saveDue=false;}
@@ -230,6 +239,11 @@ struct Drive {
   }else if(action==Handbrake)s.hand=!s.hand;
   else if(action==CycleDrive && wheelModel() && absr(s.speed)<.25f){
    s.driveMode=(s.driveMode+1)%3;saveDue=true;
+  }
+  else if(action==Repair && solids()){
+   if(absr(s.speed)>.05f || !s.hand){tell(StopFirst);return;}
+   if(s.stalled || s.immersion)return;
+   s.frameLoss=s.axleLoss=s.engineLoss=s.coolantHeat=0;saveDue=true;tell(Serviced);
   }
   else if(action==Neutral)s.neutral=!s.neutral;
   else if(action==LowGear){s.low=!s.low;s.gear=1;s.neutral=0;}
@@ -314,7 +328,12 @@ struct Drive {
   if(absr(pedal)>.08f || reel>0)s.hand=0;
   if(pedal*s.speed<0 && absr(s.speed)>.25f){brake=1;pedal=0;}
   if(s.hand)brake=1;
-  if(wheelModel())flood(water(s.x+cosr(s.yaw)*HalfBase,s.y+sinr(s.yaw)*HalfBase));
+  if(wheelModel()){
+   const int before=s.stalled;
+   flood(water(s.x+cosr(s.yaw)*HalfBase,s.y+sinr(s.yaw)*HalfBase));
+   if(s.stalled && !before)s.engineLoss=minr(1,s.engineLoss+.20f);
+   s.coolantHeat=clampr(s.coolantHeat+dt*(s.engineLoss*absr(pedal)*.18f-.018f),0,1);
+  }
   if(s.stalled || s.neutral || brake>.1f)pedal=0;
   const float previousSpeed=s.speed;
   const float v=absr(s.speed),weight=mass()*9.81f;
@@ -326,7 +345,7 @@ struct Drive {
   s.rpm=approach(s.rpm,clampr(v*ratio*(9.5492966f/Radius)+absr(pedal)*(450+750*s.slip),800,4200),dt*4800);
   if(s.stalled)s.rpm=0;
   const float force=absr(pedal)*minr(torqueNm(s.rpm)*(FleetSpecs[Selected].peak/630.f),FleetSpecs[Selected].hp*7121.f/maxr(1.f,s.rpm))*ratio*.84f/Radius;
-  if(wheelModel())wheelStep(pedal,brake,ratio,force,reel);
+  if(wheelModel())wheelStep(pedal,brake,ratio,force*(1-.44f*maxr(0,s.coolantHeat-.5f)*2-.15f*s.engineLoss),reel);
   else{
    float grip=0;
    for(int i=0;i<4;i++)grip+=minr(weight*.25f,s.loads[i]);
@@ -360,7 +379,7 @@ struct Drive {
    s.speed=approach(s.speed+dt*applied/mass(),0,dt*resist/mass());
   }
   s.speed=clampr(s.speed,-5.4f,articulated()?16.f:22.f);
-  const float turn=s.steer*.458f/(1+.012f*v*v)*(wheelModel()?dash.steering:1.f);
+  const float turn=s.steer*.458f/(1+.012f*v*v)*(wheelModel()?dash.steering*(1-.28f*s.axleLoss):1.f);
   s.stopLight=brake>.1f?1.f:0.f;
   // Film adheres with rotation and slip. Ford water washes it off. Persist in the trial slot.
   const float wash=s.ford*(.08f+.038f*v);
@@ -370,6 +389,8 @@ struct Drive {
   const float previousYaw=s.yaw;
   s.yaw=wrap(s.yaw+s.speed*dt*turn/(2*HalfBase)*(1-.4f*s.slip));
   float nx=s.x+dt*s.speed*cosr(s.yaw),ny=s.y+dt*s.speed*sinr(s.yaw);
+  if(solids())solidMove(nx,ny,previousYaw);
+  else{
   const float gap=clearance(nx,ny,s.yaw);
   const bool collision=gap<0 && (Region!=0 || gap<=clearance(s.x,s.y,previousYaw));
   if((!tour::grid && (nx< -12 || nx>1214 || absr(ny)>90)) || collision){
@@ -395,6 +416,7 @@ struct Drive {
    }else s.speed=0;
    if(noticeTime<.2f)tell(AtLimit);
   }else{s.x=nx;s.y=ny;}
+  }
   s.accel+=dt*12.f*(clampr((s.speed-previousSpeed)/dt,-9,6)-s.accel);
   for(int i=0;i<4;i++){
    float vLocal=s.speed*(1-axisY(i)*turn/(2*HalfBase))/cosr(wheelSteer(s,i));

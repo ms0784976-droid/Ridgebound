@@ -158,6 +158,34 @@ template<class Sink> struct Builder {
  }
  void dynamic(const Drive& sim,bool fineSpray=false,bool fieldRuts=false){
   const auto& s=sim.s;
+  if(sim.solids() && !tour::grid && s.x<100){
+   for(int j=0;j<4;j++){
+    const auto p=sim.yardProp(j);
+    const float x=p.center.x,y=p.center.y,z=p.center.z;
+    const Vec h=p.half;
+    if(j==0){
+     box(x,y,z,.30f,2*h.y,.48f,0x59656a);
+     for(int t=-1;t<=1;t+=2){
+      box(x,y+t*.93f,z-.12f,.26f,.25f,.86f,0x45494b);
+      box(x,y+t*.78f,z+.03f,.33f,.36f,.35f,0xe19a31);
+     }
+    }else if(j==1){
+     box(x,y,z,2*h.x,2*h.y,2*h.z,0x918e84);
+     box(x,y,z+.18f,2*h.x+.02f,2*h.y,.14f,0xf3bb42);
+    }else if(j==2){
+     for(int t=-1;t<=1;t+=2){
+      if(s.fenceDown)box(x+.48f*t,y,z-h.z+.06f,.14f,2*h.y,.1f,0x906134);
+      else{
+       box(x,y+t,z,.15f,.16f,1.1f,0x654327);
+       box(x,y,z+t*.23f,.16f,2*h.y,.16f,0xa37445);
+      }
+     }
+    }else{
+     box(x,y,z,2*h.x,2*h.y,2*h.z,0x916643);
+     for(int t=-1;t<=1;t+=2)box(x,y+.28f*t,z,.94f,.06f,.94f,0x413d35);
+    }
+   }
+  }
   // The saved delivery receipt is also the source of truth for camp stock.
   if(s.stage==2){
    for(int k=0;k<3;k++){

@@ -104,7 +104,7 @@
   s.sink=avgCut;s.slip=clampr(avgSlip,0,1);s.ford=axleDepth;
   stamp();
   dash.waterDrag=fluidDrag(speed,.6f*axleDepth+.4f*dash.bodyWater);
-  dash.drag=rolling+weight*.18f*dash.belly+dash.waterDrag+speed*speed*3.7f;
+  dash.drag=rolling+weight*.025f*s.frameLoss+weight*.18f*dash.belly+dash.waterDrag+speed*speed*3.7f;
   const float net=motor+pullN-weight*sinr(s.pitch);
   s.speed=approach(s.speed+dt*net/mass(),0,dt*(dash.drag+dash.braking)/mass());
  }

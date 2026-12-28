@@ -43,6 +43,8 @@ def swap(before,after):
     text=text.replace(before,after)
 swap('struct Drive {','struct LabDrive : G1::Adapter {')
 swap('#include "WheelForces.inl"',(dest/'Sim/WheelForces.inl').read_text())
+swap('#include "ImpactWorld.inl"',(dest/'Sim/ImpactWorld.inl').read_text())
+swap('bool solids()const{return wheelModel();}','bool solids()const{return false;}')
 swap('return Region<2 && calibrated();','return !plugin && Region<2 && calibrated();')
 swap(text[text.index('  if(depth>.025f)'):text.index(' // The saved path')],'''  int code=G1::Site->surface(x,y);
   if(code==4 && depth<=0)code=2;

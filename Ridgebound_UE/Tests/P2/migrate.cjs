@@ -8,13 +8,16 @@ for(const id of [0,8,10]){
  function decode(b){bytes.set(b);return e.decode(b.length)}
  assert.equal(old.readUInt32LE(4),2);
  assert.equal(decode(old),18);
- assert.equal(bytes.readUInt32LE(4),3);
+ assert.equal(bytes.readUInt32LE(4),4);
  assert.deepEqual(bytes.subarray(16,old.length),old.subarray(16));
  assert(e.restore());e.step(0,0,0,1,650);
  const v=new Float32Array(e.memory.buffer,e.status(),98);
  assert(v[0]>502&&v[8]<.15&&v[19]>0);
  e.capture(19);const fresh=Buffer.from(bytes);e.start();assert.equal(decode(fresh),19);assert(e.restore());
- for(const b of [old,fresh]){
+ const v3=fs.readFileSync(file('../P3/v3-'+id+'.bin'));
+ assert.equal(v3.readUInt32LE(4),3);assert.equal(decode(v3),19);
+ assert.deepEqual(bytes.subarray(16,v3.length),v3.subarray(16));assert(e.restore());
+ for(const b of [old,v3,fresh]){
   assert(!decode(b.subarray(0,b.length-1)));
   for(const i of [0,4,8,12,73,b.length-1]){const bad=Buffer.from(b);bad[i]^=1;assert(!decode(bad))}
  }

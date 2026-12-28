@@ -68,7 +68,7 @@ inline void sweep(const Box& a,Vec delta,const Box& b,int part,Hit& best,float p
   best={enter,maxr(0,depth),normal,b.kind,part};
 }
 struct Hull {
- Box parts[6];
+ Box parts[7];
  float pad;
  template<class S> Hull(const S& s,float oldYaw){
   const float angle=wrap(s.yaw-oldYaw),yaw=oldYaw+.5f*angle;
@@ -77,12 +77,14 @@ struct Hull {
   auto piece=[&](int i,Vec offset,Vec size){
    parts[i]=box(Steel,Vec{s.x,s.y,s.z}+rotate(offset,yaw,s.pitch,s.roll),size,yaw,s.pitch,s.roll);
   };
-  piece(0,{0,0,.73f},{nose,HalfTrack+.15f,.52f});
+  piece(0,{0,0,.73f},{nose+.035f,HalfTrack+.16f,.52f});
+  // Maintain the legacy horizontal bumper envelope on a cross-slope.
+  parts[6]=box(Steel,{s.x,s.y,s.z+.53f},{nose+.01f,HalfTrack+.16f,.23f},yaw);
   piece(1,{-.22f,0,1.52f},{nose*.62f,HalfTrack+.04f,.46f});
   for(int i=0;i<4;i++)piece(i+2,{i<2?HalfBase:-HalfBase,i%2?HalfTrack:-HalfTrack,s.wheelZ[i]},{Radius,.155f,Radius});
  }
  void cast(Vec delta,const Box& obstacle,Hit& hit)const{
-  for(int i=0;i<6;i++)sweep(parts[i],delta,obstacle,i,hit,pad);
+  for(int i=0;i<7;i++)sweep(parts[i],delta,obstacle,i,hit,pad);
  }
 };
 struct Response {
