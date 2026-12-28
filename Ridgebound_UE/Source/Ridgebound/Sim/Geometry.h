@@ -186,6 +186,18 @@ template<class Sink> struct Builder {
     }
    }
   }
+  if(sim.shock>.01f){
+   const auto& material=impact::specs[sim.lastMaterial];
+   const float age=(1-sim.shock)*.24f;
+   for(int i=0;i<14;i++){
+    const unsigned h=pine::hash(i+311u);
+    const float angle=6.28f*pine::unit(h);
+    const Vec velocity{2*cosr(angle),2*sinr(angle),1+3*pine::unit(pine::hash(h))};
+    Vec p=sim.strike+velocity*age;p.z-=4.905f*age*age;
+    const float size=.009f+.02f*sim.shock;
+    tube(p,p+velocity*(sim.lastMaterial==impact::Steel?.036f:.013f),size,0.002f,material.tint,4);
+   }
+  }
   // The saved delivery receipt is also the source of truth for camp stock.
   if(s.stage==2){
    for(int k=0;k<3;k++){

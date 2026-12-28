@@ -1,0 +1,1 @@
+trees=905 rocks=126 approaches=40 rest=0.0619 spin=0.1264 tracks=2

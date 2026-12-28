@@ -34,12 +34,12 @@ static unsigned run(int id,Kind k,int kmh,bool report){
  }
  assert(settle<=5 && minGap>=0);
  if(k==Steel && kmh==20)assert(halfSecond<.1f*v && absr(after)<=.15f*v);
- if(report)printf("%d,%s,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%u\n",
-  id,specs[k].sound,kmh,v,after,peak,.5f*d.mass()*v*v,.5f*d.mass()*after*after,s.frameLoss,s.axleLoss,s.engineLoss,settle,halfSecond,minGap,hash);
+ if(report)printf("%d,%s,%s,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%u\n",
+  id,k==Steel?"steel":k==Tree?"tree":k==Rock?"rock":"gate",specs[k].sound,kmh,v,after,peak,.5f*d.mass()*v*v,.5f*d.mass()*after*after,s.frameLoss,s.axleLoss,s.engineLoss,settle,halfSecond,minGap,hash);
  return hash;
 }
 int main(){
- puts("id,sound,inputKmh,beforeMps,afterMps,peakMps2,beforeJ,afterJ,frameLoss,axleLoss,engineLoss,settleSec,speedAtHalfMps,minGapM,digest");
+ puts("id,material,sound,inputKmh,beforeMps,afterMps,peakMps2,beforeJ,afterJ,frameLoss,axleLoss,engineLoss,settleSec,speedAtHalfMps,minGapM,digest");
  for(int id:{8,0,10})for(Kind k:{Steel,Rock,Tree,Gate})for(int v:{5,10,20,30,50}){
   unsigned a=run(id,k,v,true),b=run(id,k,v,false);assert(a==b);
  }

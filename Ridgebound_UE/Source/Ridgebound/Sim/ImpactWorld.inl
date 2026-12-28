@@ -1,6 +1,6 @@
 // Members of Drive. Fixed objects are re-created from the rendering seeds.
  impact::Hit contact{};
- float shock=0,blockedTime=0;
+ float shock=0,blockedTime=0,recoveryWait=0;
  int impactSerial=0;
  impact::Kind lastMaterial=impact::Steel;
  Vec strike{};
@@ -82,10 +82,10 @@
   s.yaw=oldYaw;
   if(r.broken)s.fenceDown=1;
   if(contact.kind==Crate){s.boxVX=r.propVelocity.x;s.boxVY=r.propVelocity.y;}
-  if(r.impulse>mass()*.4f){
+  if(r.broken || r.impulse>mass()*(contact.kind==Crate?.1f:.4f)){
    lastMaterial=contact.kind;impactSerial++;
    shock=minr(1,r.impulse/(mass()*9.f));
-   strike=Vec{s.x,s.y,s.z+.78f}-contact.normal*FleetSpecs[Selected].nose;
+   strike=Vec{s.x,s.y,s.z+.78f}+fwd*((s.speed<0?-1.f:1.f)*FleetSpecs[Selected].nose);
    const float damage=maxr(0,r.loss/mass()-1.f);
    s.frameLoss=minr(1,s.frameLoss+damage*.009f);
    s.axleLoss=minr(1,s.axleLoss+damage*(contact.part>=2 && contact.part<6?.015f:.004f));
@@ -100,11 +100,14 @@
     // Search outward from the pre-impact pose. Never move to another occupied spot.
     const float x=s.x,y=s.y;
     for(int ring=1;ring<=8;ring++)for(int j=0;j<12;j++){
-     s.x=x+.55f*ring*cosr(j*pi/6);s.y=y+.55f*ring*sinr(j*pi/6);
+     const float angle=s.yaw+pi+j*pi/6;
+     s.x=x+.55f*ring*cosr(angle);s.y=y+.55f*ring*sinr(angle);
+     if(contact.overlap<=.02f && dot(Vec{s.x-x,s.y-y,0},contact.normal)<.1f)continue;
      if(clearance(s.x,s.y,s.yaw)<0 || (!tour::grid && (s.x< -12 || s.x>1214)))continue;
      contacts(true);
      if(query({},s.yaw).part>=0)continue;
-     if(blockedTime>4 && s.credits>=5)s.credits-=5;
+     // Charge time rather than touching the fixed trial wallet.
+     recoveryWait=2.f;
      s.speed=0;s.hand=1;letGo();blockedTime=0;saveDue=true;tell(Repositioned);return;
     }
     s.x=x;s.y=y;contacts(true);s.speed=0;

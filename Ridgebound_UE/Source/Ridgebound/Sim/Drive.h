@@ -208,14 +208,14 @@ struct Drive {
   }
   s.spin=0;s.speed=0;s.steer=0;s.sink=0;s.slip=0;s.stuck=0;s.hand=1;s.neutral=0;s.gear=1;
   for(int i=0;i<4;i++)s.cut[i]=s.spinSlip[i]=0;
-  blockedTime=shock=0;s.immersion=s.stalled=0;dash=Instruments{};
+  recoveryWait=blockedTime=shock=0;s.immersion=s.stalled=0;dash=Instruments{};
   letGo();contacts(true);
  }
  void begin(){s=State{};if(wheelModel() && Selected==10)s.driveMode=2;if(tour::grid){s.x=tour::route[0].x;s.y=tour::route[0].y;}place(0,0);notice=Quiet;noticeTime=0;saveDue=false;}
  bool restore(const State& q){
   if(!validState(q))return false;
   s=q;s.speed=0;s.hand=1;s.steer=0;s.tension=0;
-  if(clearance(s.x,s.y,s.yaw)<0){place(s.checkpoint,s.route);tell(Repositioned);}
+  if(solids()?query({},s.yaw).part>=0:clearance(s.x,s.y,s.yaw)<0){place(s.checkpoint,s.route);tell(Repositioned);}
   if(s.anchor>=0 && (!usable(s.anchor) || anchorRange(s.anchor)>s.winchLength+1.25f))letGo();
   contacts(true);saveDue=false;return true;
  }
@@ -324,6 +324,9 @@ struct Drive {
     depth+=.25f*water(s.x+w.x,s.y+w.y);
    }
    s.soft=soil;s.ford=depth;
+  }
+  if(recoveryWait>0){
+   recoveryWait=maxr(0,recoveryWait-dt);pedal=0;brake=1;reel=0;s.hand=1;
   }
   if(absr(pedal)>.08f || reel>0)s.hand=0;
   if(pedal*s.speed<0 && absr(s.speed)>.25f){brake=1;pedal=0;}

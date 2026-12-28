@@ -103,7 +103,7 @@ struct TrackWorld {
 };
 static TrackWorld* Site;
 struct Adapter {
- bool plugin=false,hit=false;
+ bool plugin=false,hitObstacle=false;
  float Impact=0,EngineNm=0,Resistance=0,Slip[4]={},Applied[4]={},Capacity[4]={};
  Chaos::FSimpleWheelConfig Config;
  TUniquePtr<UChaosWheeledVehicleSimulation> ChaosSim;
@@ -177,7 +177,7 @@ struct Adapter {
   const FVector A=point(S.x,S.y,S.z)+Up,B=point(X,Y,S.z)+Up;
   FHitResult H;
   if(Site->World->SweepSingleByChannel(H,A,B,Q,ECC_Visibility,FCollisionShape::MakeBox(FVector(Nose*100,(HalfTrack+.15f)*100,74)))){
-   Impact=maxr(Impact,absr(S.speed));hit=true;
+   Impact=maxr(Impact,absr(S.speed));hitObstacle=true;
    X=S.x+(X-S.x)*H.Time;Y=S.y+(Y-S.y)*H.Time;
    S.speed=0;
   }
@@ -261,7 +261,7 @@ static bool run(const Case& C,int Id,bool Plugin,int Group,FString& Summary,FStr
  Samples.Sort();
  Summary+=FString::Printf(TEXT("%s,%d,%s,%d,%d,%d,%d,%u,%d,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%d,%.5f,%.5f,%.5f,%.5f\n"),
    Kind,Id,C.Name,C.Grade,int(C.Low),Group,Steps,Hash,int(SaveValid),Time60,TimeStop,BrakeDistance,MaxSpeed*3.6f,
-   MaxSink,MaxWater,Climb,At30,S.x,S.speed,MaxLoadGap,int(D.hit),D.Impact,Cost/Steps,Samples[Steps/2],Samples[Steps*95/100]);
+   MaxSink,MaxWater,Climb,At30,S.x,S.speed,MaxLoadGap,int(D.hitObstacle),D.Impact,Cost/Steps,Samples[Steps/2],Samples[Steps*95/100]);
  return SaveValid;
 }
 }
