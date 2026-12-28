@@ -33,7 +33,7 @@
   const float direction=pedal<0?-1.f:1.f;
   const float pullN=pull(reel);
   dash=Instruments{};
-  dash.torque=force*Radius/(ratio*.84f);
+  // Accumulate delivered shaft torque after the low-range governor.
   dash.bodyWater=water(s.x,s.y);
   const float steer=s.steer*.458f/(1+.012f*speed*speed);
   const float lateral=speed*speed*steer/(2*HalfBase);
@@ -72,7 +72,7 @@
    avgCut+=.25f*t.depth;
 
    const bool powered=s.driveMode==0 || (s.driveMode==1?i<2:i>=2);
-   const float request=powered?force/driven:0;
+   const float demand=powered?force/driven:0;
    const float wheelBrake=brake*nominal*(s.hand?1.15f:.86f);
    const float overrun=powered && !s.neutral && !s.stalled && !s.hand && absr(pedal)<.015f?
      minr(speed*260.f,weight*(s.low?.14f:.039f)/driven):0;
@@ -81,6 +81,10 @@
    const float bite=(1-wet*soil.wetLoss)*loadFactor*(1-.4f*t.depth);
    const float peak=t.normal*soil.peak*bite;
    const float lateralRequest=t.normal*lateral/9.81f;
+   // Meter torque near breakaway in crawl range. Never add grip or engine power.
+   const float request=s.low?minr(demand,1.06f*axleLimit(peak,lateralRequest)):demand;
+   dash.torque+=request*Radius/(ratio*.84f);
+   if(request<demand)dash.limited=true;
    const float excess=clampr(1-axleLimit(peak,lateralRequest)/maxr(1.f,request),0,1);
    s.spinSlip[i]=approach(s.spinSlip[i],request>0?excess:0,dt*5);
    const float skid=clampr((wheelBrake+overrun-peak)/maxr(1.f,wheelBrake+overrun),0,1);
