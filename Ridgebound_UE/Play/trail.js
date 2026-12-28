@@ -52,9 +52,9 @@ async function launch(images){
  function decode(raw){
   if(!raw)return 0;
   try{
-   const unpacked=atob(raw);if(unpacked.length!==bytes.length)return 0;
-   for(let i=0;i<bytes.length;i++)bytes[i]=unpacked.charCodeAt(i);
-   return e.check();
+   const unpacked=atob(raw);if(unpacked.length>bytes.length)return 0;
+   for(let i=0;i<unpacked.length;i++)bytes[i]=unpacked.charCodeAt(i);
+   return e.decode(unpacked.length);
   }catch{return 0}
  }
  function save(){

@@ -67,6 +67,7 @@ API(record) unsigned char* record(){return (unsigned char*)&snapshot;}
 API(bytes) int bytes(){return sizeof(snapshot);}
 API(capture) void capture(unsigned serial){snapshot.capture(car,serial);}
 API(ack) void ack(){car.saveDue=false;}
+API(decode) unsigned decode(unsigned n){return snapshot.decode((unsigned char*)&snapshot,n)?snapshot.serial:0;}
 API(check) unsigned check(){return snapshot.ok()?snapshot.serial:0;}
 API(restore) int restore(){return snapshot.ok() && car.restore(snapshot.data);}
 API(status) float* status(){

@@ -209,9 +209,7 @@ namespace TrailRuntime
  {
   if(!UGameplayStatics::DoesSaveGameExist(Key,0))return false;
   auto* Entry=Cast<UTrailSlot>(UGameplayStatics::LoadGameFromSlot(Key,0));
-  if(!Entry || Entry->Bytes.Num()!=int32(sizeof(Data)))return false;
-  FMemory::Memcpy(&Data,Entry->Bytes.GetData(),sizeof(Data));
-  return Data.ok();
+  return Entry && Data.decode(Entry->Bytes.GetData(),Entry->Bytes.Num());
  }
 }
 ATrailGameMode::ATrailGameMode()

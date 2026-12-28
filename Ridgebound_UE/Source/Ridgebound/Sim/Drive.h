@@ -67,6 +67,10 @@ struct State {
  int stage=0,credits=6000,branch=0,passed=0,low=0,hand=1,anchor=-1,hot=0,hinted=0;
  int gear=1,neutral=0,rutNext=0,rutCount=0,route=0;
  Track ruts[RutCells]={};
+ // Append only: the first 12520 bytes match the v2 payload.
+ float cut[4]={},spinSlip[4]={};
+ int driveMode=0,immersion=0,stalled=0;
+ unsigned char groove[RutCells][4]={};
 };
 // Test runs have their own wallet. Completing the sample cannot pay a campaign contract.
 constexpr int SlicePay=180;
@@ -86,6 +90,9 @@ inline float nearRoad(float x,float y){
  return minr(absr(y-road(x)),absr(y-bypass(x)));
 }
 inline bool validState(const State& q){
+ if(q.driveMode<0 || q.driveMode>2 || q.immersion<0 || q.immersion>240 || (q.stalled!=0 && q.stalled!=1))return false;
+ for(int i=0;i<4;i++)if(!(q.cut[i]>=0 && q.cut[i]<=.35f && absr(q.spinSlip[i])<=1 &&
+   absr(q.loads[i])<1e7f && absr(q.wheelZ[i])<2 && absr(q.travel[i])<2))return false;
  if(!((tour::grid?tour::inside(q.x,q.y):(q.x>=-15 && q.x<=1218 && absr(q.y)<=110)) && absr(q.yaw)<=3.142f && absr(q.speed)<=31 &&
  absr(q.pitch)<2 && absr(q.roll)<2 && q.sink>=0 && q.sink<=.5f && q.elapsed>=0 && q.heat>=0 && q.heat<=1.1f))return false;
  if(!(q.grime>=0 && q.grime<=1 && q.wetness>=0 && q.wetness<=1 && q.dust>=0 && q.dust<=1))return false;
