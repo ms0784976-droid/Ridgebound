@@ -1,0 +1,10 @@
+[2026.12.28-10.29.01:935][  1]LogTemp: Display: Habitat M0-192 vehicle 193.9445 6.0835 3.5576
+[2026.12.28-10.29.04:651][100]LogCore: Display: Tracing Screenshot "M0-192" taken with size: 1600 x 900
+[2026.12.28-10.29.05:188][112]LogTemp: Display: Habitat M0-472 vehicle 472.0244 -12.7087 3.6330
+[2026.12.28-10.29.06:885][211]LogCore: Display: Tracing Screenshot "M0-472" taken with size: 1600 x 900
+[2026.12.28-10.29.07:225][223]LogTemp: Display: Habitat M0-495 vehicle 495.1454 -8.7597 4.6474
+[2026.12.28-10.29.08:841][322]LogCore: Display: Tracing Screenshot "M0-495" taken with size: 1600 x 900
+[2026.12.28-10.30.02:999][  1]LogTemp: Display: Habitat M1-230 vehicle 231.9371 -10.4688 4.3097
+[2026.12.28-10.30.04:684][100]LogCore: Display: Tracing Screenshot "M1-230" taken with size: 1600 x 900
+[2026.12.28-10.30.04:961][112]LogTemp: Display: Habitat M1-458 vehicle 458.0434 -14.6546 4.6123
+[2026.12.28-10.30.06:006][211]LogCore: Display: Tracing Screenshot "M1-458" taken with size: 1600 x 900
