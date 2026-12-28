@@ -1,0 +1,7 @@
+[2026.12.28-22.21.14:969][  0]LogTemp: Display: G3 build triangles=2576684 ms=3547.62
+[2026.12.28-22.21.19:314][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.21.19:813][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.21.20:883][ 77]LogTemp: Display: CameraCheck 76 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-22.21.21:604][ 99]LogTemp: Display: CameraCheck 98 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-22.21.22:074][155]LogTemp: Display: CameraCheck 154 yaw=0.0000 tilt=0.0000 distance=6.4500
+[2026.12.28-22.21.23:828][173]LogExit: Exiting.

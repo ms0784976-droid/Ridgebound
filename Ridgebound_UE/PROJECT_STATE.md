@@ -1,14 +1,14 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/g31-high مبني على feature/g3-budget عند bf30c7e. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/g32-drive مبني على feature/g31-high عند 06d6730. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3.1](Evidence/G31/REPORT_AR.md).
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3.2](Evidence/G32/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-بعد [G2.1](Evidence/G21/REPORT_AR.md) و[قياس G3](Evidence/G3/REPORT_AR.md)، اجتاز المختبر هدف الإطارات للمقطع المتكرر على HighFast في Blackpine وHigh المعدّل في Whitefall. [النتائج والعتاد](Evidence/G31/REPORT_AR.md) و[المقارنة](Evidence/G31/Compare.html). نجحت [الاختبارات الـ75](Evidence/G31/after/results.json) و[القبول](Evidence/G31/Acceptance.json) و[دقة السطح](Evidence/G31/Patch.csv). لم يتغير Play_Tires. أقرب عائق هو تكلفة إنشاء البلاطات وغياب قياس قيادة متصلة عند حدودها. الخطوة التالية مراجعة المقارنة واختيار إعداد الغابة قبل دمج تجربة أطول. لا توسعة P4 حتى الاعتماد.
+دُمجت [تجربة G3.1](Evidence/G31/REPORT_AR.md) في مشروع تطوير مستقل D:/Ridgebound_G32_06d6730. للقيادة شغّل [Blackpine](Play_G32_Blackpine_K4.cmd) أو [Whitefall](Play_G32_Whitefall_K4.cmd). نجحت [جلستا القيادة](Evidence/G32/REPORT_AR.md) و[الانحدار](Evidence/G32/after/results.json) و[القبول](Evidence/G32/Acceptance.json) وفحص وصل الأرض والكاميرا. [مقارنة المقاطع](Evidence/G32/Sectors.html). لم يتغيّر Play_Tires. ما زال تحميل كامل الأرض عند بدء اللعب عائقاً أمام التوسعة، وتحتاج خامة المنشرة إلى مراجعة. الخطوة التالية تجربة القيادة البشرية وتقييم التدفق قبل توسعة P4.
 
 ## تجربة الإطارات السابقة
 

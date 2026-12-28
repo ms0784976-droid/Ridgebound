@@ -1,0 +1,12 @@
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.28-22.22.22:665][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.28-22.22.22:665][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.28-22.22.32:634][  0]LogTemp: Display: G3 build triangles=2758508 ms=2844.62
+[2026.12.28-22.22.34:048][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.22.34:477][  0]r.ShadowQuality = "3"
+[2026.12.28-22.22.34:477][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.22.35:402][ 77]LogTemp: Display: CameraCheck 76 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-22.22.36:114][ 99]LogTemp: Display: CameraCheck 98 yaw=0.8600 tilt=0.3600 distance=5.8000
+[2026.12.28-22.22.36:909][155]LogTemp: Display: CameraCheck 154 yaw=0.0000 tilt=0.0000 distance=6.4500
+[2026.12.28-22.22.38:741][173]LogExit: Exiting.

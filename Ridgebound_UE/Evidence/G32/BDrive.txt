@@ -1,0 +1,88 @@
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10251] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+LogInit: Build: ++UE5+Release-5.8-CL-58902052
+[2026.12.28-21.59.16:996][  0]LogMemory: Physical Memory: 8475.32 MB used,  7610.20 MB free, 16085.51 MB total
+[2026.12.28-21.59.19:573][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.12.28-21.59.19:573][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+[2026.12.28-21.59.19:573][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.47"
+[2026.12.28-21.59.37:096][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=2 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
+[2026.12.28-21.59.43:898][  0]LogTemp: Display: G31 indexed vertices=1531630
+[2026.12.28-21.59.43:898][  0]LogTemp: Display: G3 build triangles=2758508 ms=2817.68
+[2026.12.28-22.00.01:176][  0]sg.ViewDistanceQuality = "2"
+[2026.12.28-22.00.01:176][  0]sg.AntiAliasingQuality = "2"
+[2026.12.28-22.00.01:176][  0]sg.ShadowQuality = "2"
+[2026.12.28-22.00.01:405][  0]sg.GlobalIlluminationQuality = "2"
+[2026.12.28-22.00.01:405][  0]sg.ReflectionQuality = "2"
+[2026.12.28-22.00.01:405][  0]sg.PostProcessQuality = "2"
+[2026.12.28-22.00.01:405][  0]sg.TextureQuality = "2"
+[2026.12.28-22.00.01:406][  0]sg.EffectsQuality = "2"
+[2026.12.28-22.00.01:407][  0]sg.FoliageQuality = "2"
+[2026.12.28-22.00.01:407][  0]sg.ShadingQuality = "2"
+[2026.12.28-22.00.01:407][  0]r.Streaming.PoolSize = "1536"
+[2026.12.28-22.00.01:624][  0]r.Shadow.MaxResolution = "2048"
+[2026.12.28-22.00.01:626][  0]sg.ResolutionQuality = "100"
+[2026.12.28-22.00.01:626][  0]r.DynamicRes.OperationMode = "0"
+[2026.12.28-22.00.01:626][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.00.01:626][  0]r.VSync = "0"
+[2026.12.28-22.00.01:626][  0]r.VolumetricCloud = "0"
+[2026.12.28-22.00.01:834][  0]r.Lumen.DiffuseIndirect.Allow = "0"
+[2026.12.28-22.00.02:050][  0]r.Nanite = "0"
+[2026.12.28-22.00.02:050][  0]r.AntiAliasingMethod = "2"
+[2026.12.28-22.00.02:050][  0]r.TemporalAA.Quality = "2"
+[2026.12.28-22.00.02:050][  0]r.TemporalAA.Upsampling = "1"
+[2026.12.28-22.00.02:050][  0]r.Tonemapper.Sharpen = "0.45"
+[2026.12.28-22.00.02:050][  0]r.Shadow.CSM.MaxCascades = "2"
+[2026.12.28-22.00.02:050][  0]r.Shadow.DistanceScale = "0.62"
+[2026.12.28-22.00.02:050][  0]r.Shadow.MaxCSMResolution = "1536"
+[2026.12.28-22.00.02:050][  0]r.VolumetricFog.GridPixelSize = "16"
+[2026.12.28-22.00.02:050][  0]r.VolumetricFog.GridSizeZ = "48"
+[2026.12.28-22.00.02:051][  0]r.SSR.Quality = "1"
+[2026.12.28-22.00.02:051][  0]r.AmbientOcclusionLevels = "1"
+[2026.12.28-22.00.02:051][  0]r.MotionBlurQuality = "0"
+[2026.12.28-22.00.02:051][  0]r.DepthOfFieldQuality = "0"
+[2026.12.28-22.00.02:051][  0]r.BloomQuality = "3"
+[2026.12.28-22.00.02:051][  0]r.EyeAdaptationQuality = "2"
+[2026.12.28-22.00.02:051][  0]r.ShadowQuality = "3"
+[2026.12.28-22.00.02:051][  0]r.AmbientOcclusionLevels = "0"
+[2026.12.28-22.00.02:051][  0]r.SSR.Quality = "0"
+[2026.12.28-22.00.02:051][  0]r.ScreenPercentage = "100"
+[2026.12.28-22.00.12:262][708]LogTemp: Display: G32 t=0.0 lap=0 x=101.7 speed=12.89
+[2026.12.28-22.00.30:663][908]LogTemp: Display: G32 t=18.4 lap=0 x=328.6 speed=9.39
+[2026.12.28-22.00.48:052][108]LogTemp: Display: G32 t=35.8 lap=0 x=479.4 speed=8.26
+[2026.12.28-22.01.05:303][308]LogTemp: Display: G32 t=53.1 lap=0 x=626.1 speed=8.97
+[2026.12.28-22.01.21:561][508]LogTemp: Display: G32 t=69.3 lap=0 x=803.2 speed=13.09
+[2026.12.28-22.01.37:271][708]LogTemp: Display: G32 t=85.0 lap=0 x=1003.2 speed=12.28
+[2026.12.28-22.01.51:155][908]LogTemp: Display: G32 t=98.9 lap=0 x=1175.6 speed=11.72
+[2026.12.28-22.02.07:163][108]LogTemp: Display: G32 t=114.9 lap=1 x=136.8 speed=13.09
+[2026.12.28-22.02.25:676][308]LogTemp: Display: G32 t=133.4 lap=1 x=353.6 speed=8.98
+[2026.12.28-22.02.43:404][508]LogTemp: Display: G32 t=151.2 lap=1 x=504.1 speed=7.91
+[2026.12.28-22.03.00:654][708]LogTemp: Display: G32 t=168.4 lap=1 x=654.4 speed=8.78
+[2026.12.28-22.03.17:085][908]LogTemp: Display: G32 t=184.8 lap=1 x=845.9 speed=13.26
+[2026.12.28-22.03.32:661][108]LogTemp: Display: G32 t=200.4 lap=1 x=1043.7 speed=12.65
+[2026.12.28-22.03.45:946][308]LogTemp: Display: G32 t=213.7 lap=1 x=1197.4 speed=4.11
+[2026.12.28-22.04.03:786][508]LogTemp: Display: G32 t=231.5 lap=2 x=193.4 speed=12.75
+[2026.12.28-22.04.21:970][708]LogTemp: Display: G32 t=249.7 lap=2 x=389.0 speed=8.47
+[2026.12.28-22.04.39:840][908]LogTemp: Display: G32 t=267.6 lap=2 x=539.7 speed=8.78
+[2026.12.28-22.04.56:914][108]LogTemp: Display: G32 t=284.7 lap=2 x=691.8 speed=12.09
+[2026.12.28-22.05.13:335][308]LogTemp: Display: G32 t=301.1 lap=2 x=900.3 speed=12.58
+[2026.12.28-22.05.28:614][508]LogTemp: Display: G32 t=316.4 lap=2 x=1091.8 speed=12.95
+[2026.12.28-22.05.42:243][708]LogTemp: Display: G32 t=330.0 lap=3 x=23.2 speed=11.75
+[2026.12.28-22.06.00:936][908]LogTemp: Display: G32 t=348.7 lap=3 x=255.9 speed=12.66
+[2026.12.28-22.06.18:775][108]LogTemp: Display: G32 t=366.5 lap=3 x=428.9 speed=8.91
+[2026.12.28-22.06.36:755][308]LogTemp: Display: G32 t=384.5 lap=3 x=581.0 speed=8.85
+[2026.12.28-22.06.53:496][508]LogTemp: Display: G32 t=401.2 lap=3 x=745.3 speed=12.54
+[2026.12.28-22.07.09:858][708]LogTemp: Display: G32 t=417.6 lap=3 x=954.2 speed=12.41
+[2026.12.28-22.07.24:606][908]LogTemp: Display: G32 t=432.4 lap=3 x=1139.5 speed=12.27
+[2026.12.28-22.07.39:337][108]LogTemp: Display: G32 t=447.1 lap=4 x=81.0 speed=12.39
+[2026.12.28-22.07.58:436][308]LogTemp: Display: G32 t=466.2 lap=4 x=319.8 speed=9.78
+[2026.12.28-22.08.16:271][508]LogTemp: Display: G32 t=484.0 lap=4 x=475.5 speed=8.38
+[2026.12.28-22.08.33:983][708]LogTemp: Display: G32 t=501.7 lap=4 x=625.9 speed=8.97
+[2026.12.28-22.08.50:583][908]LogTemp: Display: G32 t=518.3 lap=4 x=807.3 speed=13.11
+[2026.12.28-22.09.06:532][108]LogTemp: Display: G32 t=534.3 lap=4 x=1010.0 speed=12.40
+[2026.12.28-22.09.20:529][308]LogTemp: Display: G32 t=548.3 lap=4 x=1183.1 speed=10.21
+[2026.12.28-22.09.37:261][508]LogTemp: Display: G32 t=565.0 lap=5 x=155.0 speed=13.04
+[2026.12.28-22.09.55:928][708]LogTemp: Display: G32 t=583.7 lap=5 x=367.3 speed=8.94
+[2026.12.28-22.10.12:276][797]LogTemp: Display: G32 complete laps=5 frames=43090
+[2026.12.28-22.10.13:521][798]LogExit: Exiting.
+[2026.12.28-21.59.16:953][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="2560"
+[2026.12.28-21.59.16:953][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1440"
