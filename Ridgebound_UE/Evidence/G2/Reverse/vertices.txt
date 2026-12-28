@@ -1,0 +1,2 @@
+map=0 vertices=281601 maxCm=0.882339478
+map=1 vertices=281601 maxCm=1.176834106
