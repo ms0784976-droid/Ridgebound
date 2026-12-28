@@ -405,6 +405,21 @@ void ATrailRig::Scene()
   TrailRuntime::S5Upload Upload(Parts,DirtMaterials);
   bS5Loaded=Stream.read(Verify)&&Stream.read(Upload);
  }
+ if(bS5Loaded && Drive->wheelModel()){
+  auto* Rubber=LoadObject<UMaterialInterface>(nullptr,*TrailFleet::MaterialPath(TEXT("Pneumatic")));
+  auto* Sills=LoadObject<UMaterialInterface>(nullptr,*TrailFleet::MaterialPath(TEXT("Sills")));
+  if(Rubber && Sills){
+   DirtMaterials[0]=UMaterialInstanceDynamic::Create(Sills,this);
+   DirtMaterials[0]->SetScalarParameterValue(TEXT("BaseCm"),100*rb::HalfBase);
+   Parts[0]->SetMaterial(0,DirtMaterials[0]);
+   for(int I=0;I<4;I++){
+    auto* Tire=UMaterialInstanceDynamic::Create(Rubber,this);
+    TireMats.Add(Tire);
+    Parts[1+I]->SetMaterial(0,Tire);
+    Parts[1+I]->SetBoundsScale(1.12f);
+   }
+  }else UE_LOG(LogTemp,Warning,TEXT("Using original wheel materials. Run Tools/ue_tires.py"));
+ }
  if(!bS5Loaded){
   UE_LOG(LogTemp,Error,TEXT("Fleet geometry missing or invalid. Extract the entire package."));
   bMissingPaint=true;
@@ -587,8 +602,34 @@ void ATrailRig::Refresh()
  const FQuat Body=FRotator(S.pitch/rb::deg,S.yaw/rb::deg,-S.roll/rb::deg).Quaternion();
  SetActorLocation(Location);
  Parts[0]->SetWorldLocationAndRotation(Location,Body);
+ auto RGB=[](FVector V){return FLinearColor(float(V.X),float(V.Y),float(V.Z));};
+ if(TireMats.Num()){
+  // Coverage grows fastest on clean lower panels, then saturates. Water
+  // already removes the same saved film in the fixed-step integrator.
+  DirtMaterials[0]->SetScalarParameterValue(TEXT("Mud"),S.grime*(1.85f-.85f*S.grime));
+  DirtMaterials[0]->SetVectorParameterValue(TEXT("OriginCm"),RGB(Location));
+  DirtMaterials[0]->SetVectorParameterValue(TEXT("ForwardDir"),RGB(Body.GetForwardVector()));
+  DirtMaterials[0]->SetVectorParameterValue(TEXT("RightDir"),RGB(Body.GetRightVector()));
+ }
+ const float SprayDt=S.elapsed-LastSpray;
+ if(LastSpray<0 || SprayDt<0 || SprayDt>.15f){
+  Drops.Reset();
+  for(float& Fraction:Emission)Fraction=0;
+ }
+ LastSpray=S.elapsed;
+ const float Step=FMath::Clamp(SprayDt,0.f,.05f);
+ for(int K=Drops.Num()-1;K>=0;--K){
+  auto& Drop=Drops[K];
+  Drop.Age+=Step;
+  Drop.P+=Drop.V*Step;
+  Drop.P.Z-=4.905f*Step*Step;
+  Drop.V.Z-=9.81f*Step;
+  if(Drop.Age>.74f || Drop.P.Z<rb::ground(Drop.P.X,Drop.P.Y))
+   Drops.RemoveAtSwap(K,1,EAllowShrinking::No);
+ }
  for(int32 I=0;I<4;I++){
-  const FVector Center=Location+Body.RotateVector(TrailRuntime::WorldPos({rb::axisX(I),rb::axisY(I),S.wheelZ[I]}));
+  const float Flex=TireMats.Num()?rb::tireFlex(S.loads[I]):0;
+  const FVector Center=Location+Body.RotateVector(TrailRuntime::WorldPos({rb::axisX(I),rb::axisY(I),S.wheelZ[I]-Flex}));
   if(FordMaterial){
    static const FName Hubs[]={TEXT("Hub0"),TEXT("Hub1"),TEXT("Hub2"),TEXT("Hub3")};
    const float HubX=float(Center.X*.01),HubY=float(Center.Y*.01);
@@ -601,6 +642,36 @@ void ATrailRig::Refresh()
    }
   }
   const FQuat Carrier=Body*FQuat(FVector::UpVector,rb::wheelSteer(S,I));
+  if(TireMats.Num()){
+   auto* M=TireMats[I].Get();
+   M->SetScalarParameterValue(TEXT("Compression"),Flex*100);
+   M->SetVectorParameterValue(TEXT("Hub"),RGB(Center));
+   M->SetVectorParameterValue(TEXT("WheelUp"),RGB(Carrier.GetUpVector()));
+   M->SetVectorParameterValue(TEXT("Axle"),RGB(Carrier.GetRightVector()));
+   M->SetScalarParameterValue(TEXT("Mud"),FMath::Min(1.f,S.grime+3*S.cut[I]));
+   M->SetScalarParameterValue(TEXT("Wet"),S.wetness);
+   M->SetScalarParameterValue(TEXT("Dust"),S.dust);
+  }
+  if(Drive->wheelModel() && S.soft>.12f && S.ford<=.02f && S.loads[I]>0){
+   const auto& Tire=Drive->dash.tire[I];
+   const float Spin=S.speed+Tire.slip;
+   const float Power=FMath::Clamp((FMath::Abs(Spin)*.12f+FMath::Abs(Tire.slip)*.27f)*S.soft,0.f,1.f);
+   const float Sign=Spin<0?-1.f:1.f,Side=I%2?1.f:-1.f;
+   Emission[I]+=Step*Power*(36+95*FMath::Min(.34f,S.cut[I]));
+   while(Emission[I]>=1){
+    Emission[I]-=1;
+    if(Drops.Num()>=112 || Power<=.01f)continue;
+    FVector3f P(Center*.01+Carrier.RotateVector(FVector(-Sign*.26,Side*.155,-.24)));
+    const float Floor=rb::ground(P.X,P.Y);
+    if(rb::mud(P.X,P.Y)<.12f)continue;
+    P.Z=FMath::Max(P.Z,Floor+.025f);
+    const float Speed=FMath::Abs(Spin);
+    const float Up=SprayRandom.FRandRange(1.4f,4.8f)*FMath::Sqrt(Power);
+    const FVector Local(-Sign*(Speed*.74f+Power*SprayRandom.FRandRange(1,3)),Side*SprayRandom.FRandRange(-.38f,1.9f),Up);
+    const FVector3f Velocity(Body.GetForwardVector()*S.speed+Carrier.RotateVector(Local));
+    Drops.Add(FMudDrop{P,Velocity,0,float(SprayRandom.FRandRange(.004f,.020f))*(.5f+Power*.6f)});
+   }
+  }
   Parts[I+1]->SetWorldLocationAndRotation(Center,Carrier*FQuat(FVector::RightVector,S.rotation[I]));
   Parts[I+5]->SetWorldLocationAndRotation(Center,Carrier);
  }
@@ -615,9 +686,19 @@ void ATrailRig::Refresh()
    Parts[10+J]->SetWorldLocationAndRotation(TrailRuntime::WorldPos(rb::trailerHub(T,J)),Swing*FQuat(FVector::RightVector,S.rotation[2+J%2]));
   }
  }
- if(Drive->shock>0 || rb::absr(S.boxVX)+rb::absr(S.boxVY)>.1f || Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
+ if(Drops.Num() || Drive->shock>0 || rb::absr(S.boxVX)+rb::absr(S.boxVY)>.1f || Rebuild>.085f || S.anchor>=0 || S.ford>.02f || S.soft>.12f){
   TrailRuntime::Batch Cable;rb::Builder<TrailRuntime::Batch> G{Cable};
-  G.dynamic(*Drive,TrailRuntime::BlackpineDetail(),Tracks!=nullptr);
+  G.dynamic(*Drive,TrailRuntime::BlackpineDetail(),Tracks!=nullptr,Drive->wheelModel());
+  G.layer=rb::Rut;
+  for(const auto& Drop:Drops){
+   const rb::Vec P{Drop.P.X,Drop.P.Y,Drop.P.Z};
+   const auto U=Drop.V.GetSafeNormal();
+   const rb::Vec D=rb::Vec{U.X,U.Y,U.Z}*Drop.Radius;
+   const float Stretch=FMath::Clamp(Drop.V.Size()*.49f,1.1f,3.7f);
+   const unsigned Color=Drop.Radius>.016f?0x52321c:0x704a2e;
+   G.tube(P,P-D*Stretch,Drop.Radius*.83f,0,Color,6);
+   G.tube(P,P+D*.72f,Drop.Radius*.83f,0,Color,6);
+  }
   Cable.Apply(Lines,Palette,TrailRuntime::BlackpineDetail()?Paint.Get():nullptr);
   Rebuild=0;
  }
@@ -820,6 +901,40 @@ void ATrailRig::ReadControls(APlayerController* P,float Seconds)
 void ATrailRig::ReviewFrameTick()
 {
 #if WITH_EDITOR
+ if(FParse::Param(FCommandLine::Get(),TEXT("TireReview"))){
+  const int Frame=ReviewFrame++;
+  if(Frame==302){
+   Drive->begin();Drive->act(rb::Interact);Drive->place(125,1);
+   Rebuild=1;
+  }
+  if(Frame==0){
+   Drive->place(495,1);
+   Drive->s.driveMode=2;
+   Rebuild=1;
+  }
+  for(int I=0;I<2;I++)Drive->step(Frame<60 || Frame>=302?0:1,0,0,0);
+  Refresh();
+  const auto& S=Drive->s;
+  const FVector Hub=Parts[3]->GetComponentLocation();
+  const FQuat Heading=FRotator(0,S.yaw/rb::deg,0).Quaternion();
+  const FVector View=Hub+Heading.RotateVector(FVector(-175,-233,65));
+  const FVector Target=Hub+Heading.RotateVector(FVector(35,0,19));
+  if(Frame>=302){
+   const FVector CloseView=Hub+Heading.RotateVector(FVector(-83,-111,-9));
+   Follow->SetWorldLocationAndRotation(CloseView,(Hub-CloseView).Rotation());
+  }else Follow->SetWorldLocationAndRotation(View,(Target-View).Rotation());
+  if(Frame==50 || Frame==122 || Frame==276 || Frame==380){
+   UE_LOG(LogTemp,Display,TEXT("TireReview %d count=%d drops=%d load=%.1f flex=%.4f depth=%.4f mud=%.4f"),Frame,TireMats.Num(),Drops.Num(),S.loads[2],rb::tireFlex(S.loads[2]),S.cut[2],S.grime);
+   if(TireMats.Num()!=4 || (Frame==276 && (!Drops.Num() || S.grime<=0))){
+    UE_LOG(LogTemp,Error,TEXT("TireReview failed"));FPlatformMisc::RequestExitWithStatus(false,1);return;
+   }
+   const FString Dir=FPaths::ProjectSavedDir()/TEXT("TireFinal");
+   IFileManager::Get().MakeDirectory(*Dir,true);
+   FScreenshotRequest::RequestScreenshot(Dir/FString::Printf(TEXT("Frame%d.png"),Frame),false,false);
+  }
+  if(Frame>397 && !FScreenshotRequest::IsScreenshotRequested())FPlatformMisc::RequestExit(false);
+  return;
+ }
  if(FParse::Param(FCommandLine::Get(),TEXT("CameraCheck"))){
   auto* PC=Cast<APlayerController>(GetController());
   if(!PC){FPlatformMisc::RequestExitWithStatus(false,1);return;}

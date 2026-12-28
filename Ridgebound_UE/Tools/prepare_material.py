@@ -45,6 +45,7 @@ import runpy
 runpy.run_path(str(Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))/'Tools'/'surfaces.py'))
 
 runpy.run_path(str(Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))/'Tools'/'s5_materials.py'))
+runpy.run_path(str(Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))/'Tools'/'ue_tires.py'))
 
 runpy.run_path(str(Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))/'Tools'/'ue_blackpine_ford.py'))
 runpy.run_path(str(Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))/'Tools'/'ue_contacts.py'))

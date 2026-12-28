@@ -1,0 +1,11 @@
+[2026.12.28-17.22.41:517][ 51]LogTemp: Display: TireReview 50 count=4 drops=0 load=7680.7 flex=0.0248 depth=0.0926 mud=0.0000
+[2026.12.28-17.22.43:113][123]LogTemp: Display: TireReview 122 count=4 drops=62 load=7237.3 flex=0.0233 depth=0.2813 mud=0.0835
+[2026.12.28-17.22.45:543][277]LogTemp: Display: TireReview 276 count=4 drops=73 load=7970.0 flex=0.0257 depth=0.3400 mud=0.3586
+[2026.12.28-17.22.47:371][381]LogTemp: Display: TireReview 380 count=4 drops=0 load=7309.5 flex=0.0236 depth=0.0000 mud=0.0000
+[2026.12.28-17.19.54:101][  0]LogPython: TireGraph /Game/Ridgebound/S5_02/M_S5_Pneumatic
+[2026.12.28-17.19.54:161][  0]LogPython: TireGraph /Game/Ridgebound/S5_02/M_S5_Sills
+[2026.12.28-17.19.54:266][  0]LogPython: TireGraph /Game/Ridgebound/Fleet/Summit/M_S5_Pneumatic
+[2026.12.28-17.19.54:324][  0]LogPython: TireGraph /Game/Ridgebound/Fleet/Summit/M_S5_Sills
+[2026.12.28-17.19.54:402][  0]LogPython: TireGraph /Game/Ridgebound/Fleet/Larch/M_S5_Pneumatic
+[2026.12.28-17.19.54:460][  0]LogPython: TireGraph /Game/Ridgebound/Fleet/Larch/M_S5_Sills
+[2026.12.28-17.19.54:460][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)

@@ -65,6 +65,11 @@ private:
  UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> Palette;
  UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> DirtMaterials;
  UPROPERTY() TArray<TObjectPtr<USpotLightComponent>> Headlights;
+ UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> TireMats;
+ struct FMudDrop { FVector3f P,V; float Age,Radius; };
+ TArray<FMudDrop> Drops;
+ float LastSpray=-1,Emission[4]={};
+ FRandomStream SprayRandom{12345};
  bool bS5Loaded=false;
  UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Parts;
  UPROPERTY() TObjectPtr<UProceduralMeshComponent> Lines;

@@ -1,0 +1,213 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "MSI",
+			"instance": "495A2CCF4C27C2DD487830B2B5314BFF",
+			"instanceName": "MSI-30668",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (26H2) [10.0.26300.10251] ",
+			"model": "Default",
+			"gPU": "Intel(R) UHD Graphics",
+			"cPUModel": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.12.28-17.23.18",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 10.951017379760742,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Acceptance",
+			"fullTestPath": "Ridgebound.Blackpine.Acceptance",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"495A2CCF4C27C2DD487830B2B5314BFF"
+			],
+			"duration": 10.951017379760742,
+			"dateTime": "2026.12.28-17.23.07",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASTERION S5",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.08"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "VALE V5",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.08"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ROAM R6",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.09"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "BRINK C3",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.10"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "DRIFT F4",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.10"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CIRQUE T7",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.11"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "REGENT L8",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.12"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "DUNE G8",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SUMMIT K4",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SKARN I2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LARCH U2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TIMBER C4",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CISTERN F4",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TALUS D4",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.28-17.23.17"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}
