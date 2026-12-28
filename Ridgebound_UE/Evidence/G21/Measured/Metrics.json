@@ -1,0 +1,242 @@
+{
+  "Blackpine": {
+    "sha256": "d04adb477f1a12ec530d6b6ca962d89210bd9b789f70450a2b696428cf6b4978",
+    "Current": {
+      "map": "0",
+      "mode": "Current",
+      "maxTriangles": "130260",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7959",
+      "buildMs": "470.172301",
+      "traceUs": "1.760112",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 0.8574,
+        "max": 1.3976,
+        "over3": 0
+      },
+      "area": {
+        "n": 1000,
+        "p95": 37.7868,
+        "max": 162.4086,
+        "over3": 171
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 16.1033,
+        "max": 151.1191,
+        "over3": 402
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 37.9372,
+        "max": 170.0352,
+        "over3": 37644
+      },
+      "captureMedianMs": 12.7281005
+    },
+    "Grid": {
+      "map": "0",
+      "mode": "Grid",
+      "maxTriangles": "31752",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7928",
+      "buildMs": "72.556701",
+      "traceUs": "1.460395",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 4.9896,
+        "max": 10.38,
+        "over3": 141
+      },
+      "area": {
+        "n": 1000,
+        "p95": 1.6543,
+        "max": 7.7857,
+        "over3": 7
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 2.1778,
+        "max": 9.9307,
+        "over3": 189
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 1.7461,
+        "max": 15.7793,
+        "over3": 2961
+      },
+      "captureMedianMs": 10.521499500000001
+    },
+    "Stitched": {
+      "map": "0",
+      "mode": "Stitched",
+      "maxTriangles": "138868",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7969",
+      "buildMs": "464.399502",
+      "traceUs": "1.620620",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 0.5978,
+        "max": 1.2754,
+        "over3": 0
+      },
+      "area": {
+        "n": 1000,
+        "p95": 0.8613,
+        "max": 1.5045,
+        "over3": 0
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 0.7668,
+        "max": 1.4812,
+        "over3": 0
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 0.8477,
+        "max": 1.8555,
+        "over3": 0
+      },
+      "captureMedianMs": 7.4852015000000005
+    }
+  },
+  "Whitefall": {
+    "sha256": "81b6d1c210395ae4a6c82f56e20c920e3bd0ba523e25bb9c9befb664070370a7",
+    "Current": {
+      "map": "1",
+      "mode": "Current",
+      "maxTriangles": "12681",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7947",
+      "buildMs": "43.679103",
+      "traceUs": "1.488493",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 1.3499,
+        "max": 2.3858,
+        "over3": 0
+      },
+      "area": {
+        "n": 1000,
+        "p95": 81.5934,
+        "max": 240.8709,
+        "over3": 558
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 58.9281,
+        "max": 267.1189,
+        "over3": 1761
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 91.0371,
+        "max": 282.7246,
+        "over3": 149943
+      },
+      "captureMedianMs": 5.8388525
+    },
+    "Grid": {
+      "map": "1",
+      "mode": "Grid",
+      "maxTriangles": "31752",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7929",
+      "buildMs": "73.139697",
+      "traceUs": "1.528880",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 5.0154,
+        "max": 10.3917,
+        "over3": 142
+      },
+      "area": {
+        "n": 1000,
+        "p95": 2.258,
+        "max": 10.0401,
+        "over3": 26
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 2.5415,
+        "max": 10.8646,
+        "over3": 222
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 2.291,
+        "max": 29.3203,
+        "over3": 6447
+      },
+      "captureMedianMs": 6.3177495
+    },
+    "Stitched": {
+      "map": "1",
+      "mode": "Stitched",
+      "maxTriangles": "222614",
+      "components": "2",
+      "allocations": "2",
+      "instances": "47",
+      "misses": "0",
+      "known": "8000",
+      "matched": "7967",
+      "buildMs": "858.754601",
+      "traceUs": "1.736250",
+      "pixels": "262144",
+      "road": {
+        "n": 1000,
+        "p95": 0.6282,
+        "max": 1.2754,
+        "over3": 0
+      },
+      "area": {
+        "n": 1000,
+        "p95": 0.8988,
+        "max": 1.4861,
+        "over3": 0
+      },
+      "edges": {
+        "n": 6000,
+        "p95": 0.8767,
+        "max": 1.5312,
+        "over3": 0
+      },
+      "raster": {
+        "n": 262144,
+        "p95": 0.9219,
+        "max": 1.8711,
+        "over3": 0
+      },
+      "captureMedianMs": 7.5049995
+    }
+  }
+}

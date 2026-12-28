@@ -1,0 +1,11 @@
+Regions 4 target network km 250
+blackpine reachable 12 gross CR 35700
+redmesa reachable 12 gross CR 46300
+whitefall reachable 12 gross CR 57400
+tidewater reachable 12 gross CR 54300
+Fleet 36 price range 8000 75000 CR
+Collection excluding starter 1082000 CR
+Contracts 48 first-clear CR 193700 estimated minutes 1815
+Cumulative route length 918.5 km
+Legacy comparison passed for three regions, three models and 15 contracts
+Data checks passed. Gameplay and balance still require playtesting.
