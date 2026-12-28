@@ -20,6 +20,7 @@ struct Tire {
 };
 struct Instruments {
  Tire tire[4]={};
+ float drift=0; // tyre slip angle in radians, relative to body heading
  float torque=0,drag=0,belly=0,rollRisk=0,waterDrag=0,bodyWater=0,braking=0,steering=1;
  bool limited=false;
 };
@@ -27,6 +28,10 @@ inline bool calibrated(){return Selected==0 || Selected==8 || Selected==10;}
 inline float underbody(){return Selected==8?.310f:Selected==10?.226f:.26f;}
 inline float centerHeight(){return Selected==10?.81f:Selected==8?.78f:.76f;}
 inline float patchArea(){return Selected==10?.051f:Selected==8?.054f:.049f;}
+// Contact compliance at the nominal inflation pressure, limited before rim contact.
+inline float tireFlex(float load){
+ return clampr(load/310000.f,0,.032f);
+}
 inline float floodLimit(){return underbody()>=.28f?.8f:.4f;}
 inline float fluidDrag(float v,float depth){return 115.f*depth*v*v;}
 inline float axleLimit(float cap,float lateral){

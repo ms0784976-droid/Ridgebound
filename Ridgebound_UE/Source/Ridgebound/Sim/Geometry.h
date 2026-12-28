@@ -156,7 +156,7 @@ template<class Sink> struct Builder {
    rod(p.x,p.y-.32f,p.z+.51f,p.x,p.y+.32f,p.z+.51f,.09f,0x2b3331);
   }
  }
- void dynamic(const Drive& sim,bool fineSpray=false,bool fieldRuts=false){
+ void dynamic(const Drive& sim,bool fineSpray=false,bool fieldRuts=false,bool localMud=false){
   const auto& s=sim.s;
   if(sim.solids() && !tour::grid && s.x<100){
    for(int j=0;j<4;j++){
@@ -220,7 +220,7 @@ template<class Sink> struct Builder {
    }
   }
   // Wheel spray. Ballistic trajectories in metres, phased by the simulation clock.
-  if(s.soft>.12f || s.ford>.02f){
+  if((!localMud && s.soft>.12f) || s.ford>.02f){
    float power=minr(1.f,absr(s.speed)*.10f+s.slip*.75f);
    bool river=s.ford>.02f;
    layer=river?Stream:Rut;

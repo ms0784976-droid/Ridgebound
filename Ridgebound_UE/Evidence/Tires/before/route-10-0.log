@@ -1,0 +1,27 @@
+Geometry triangles (one wheel) 439056
+Rescue after reload 503.6505432128906 0.06061149388551712 5131.052734375
+{
+  branch: 1,
+  x: 1198.818603515625,
+  y: 0.04552527889609337,
+  gates: 4,
+  actual: 2,
+  depth: 0,
+  ruts: 152,
+  peak: 14.050276756286621,
+  seconds: 115.19393157958984,
+  winched: false
+}
+{
+  branch: 0,
+  x: 1198.763671875,
+  y: 0.04624909162521362,
+  gates: 4,
+  actual: 1,
+  depth: 0.39437335729599,
+  ruts: 361,
+  peak: 14.061286926269531,
+  seconds: 115.96041107177734,
+  winched: false
+}
+PASS: both routes, payload, controls, winch, restart, ruts, gates and one payout.

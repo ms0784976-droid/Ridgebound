@@ -344,12 +344,17 @@ struct Drive {
   if(s.low || pedal<0)s.gear=1;
   else if(s.rpm>3150 && s.gear<4 && v>7)++s.gear;
   else if(s.rpm<1450 && s.gear>1)--s.gear;
-  const float ratio=gears[s.gear-1]*(articulated()?5.21f:4.12f)*(s.low?2.32f:1.f);
+  const float ratio=(wheelModel() && pedal<0 && !s.low?3.72f:gears[s.gear-1])*(articulated()?5.21f:4.12f)*(s.low?2.32f:1.f);
   s.rpm=approach(s.rpm,clampr(v*ratio*(9.5492966f/Radius)+absr(pedal)*(450+750*s.slip),800,4200),dt*4800);
   if(s.stalled)s.rpm=0;
   const float force=absr(pedal)*minr(torqueNm(s.rpm)*(FleetSpecs[Selected].peak/630.f),FleetSpecs[Selected].hp*7121.f/maxr(1.f,s.rpm))*ratio*.84f/Radius;
-  if(wheelModel())wheelStep(pedal,brake,ratio,force*(1-.44f*maxr(0,s.coolantHeat-.5f)*2-.15f*s.engineLoss),reel);
-  else{
+  if(wheelModel()){
+   // Progressive launch on firm surfaces, full torque in low range and deep clay.
+   const float clutch=s.low?1.f:.70f+.30f*maxr(s.soft,clampr(v/11.f,0,1));
+   const float limit=pedal<0?(s.low?4.6f:8.4f):(s.low?4.6f:27.f);
+   const float governor=clampr((limit-v)*1.6f,0,1);
+   wheelStep(pedal,brake,ratio,force*clutch*governor*(1-.44f*maxr(0,s.coolantHeat-.5f)*2-.15f*s.engineLoss),reel);
+  }else{
    float grip=0;
    for(int i=0;i<4;i++)grip+=minr(weight*.25f,s.loads[i]);
    const float wet=s.soft*s.soft;
@@ -381,17 +386,19 @@ struct Drive {
    const float resist=drag+brake*weight*(s.hand?1.15f:.68f);
    s.speed=approach(s.speed+dt*applied/mass(),0,dt*resist/mass());
   }
-  s.speed=clampr(s.speed,-5.4f,articulated()?16.f:22.f);
+  s.speed=wheelModel()?clampr(s.speed,-8.4f,27.f):clampr(s.speed,-5.4f,articulated()?16.f:22.f);
   const float turn=s.steer*.458f/(1+.012f*v*v)*(wheelModel()?dash.steering*(1-.28f*s.axleLoss):1.f);
   s.stopLight=brake>.1f?1.f:0.f;
   // Film adheres with rotation and slip. Ford water washes it off. Persist in the trial slot.
   const float wash=s.ford*(.08f+.038f*v);
-  s.grime=clampr(s.grime+dt*(s.soft*(v+.7f*s.slip)*.016f-wash),0,1);
+  s.grime=clampr(s.grime+dt*(s.soft*(v+.7f*s.slip)*.016f+(wheelModel()?s.soft*s.slip*(.06f+.43f*s.sink):0.f)-wash),0,1);
   s.dust=clampr(s.dust+dt*(v*.0014f*(1-s.soft)-wash-s.soft*.035f),0,1);
   s.wetness=clampr(s.wetness+dt*(s.ford*1.15f+s.soft*.21f-.015f),0,1);
   const float previousYaw=s.yaw;
   s.yaw=wrap(s.yaw+s.speed*dt*turn/(2*HalfBase)*(1-.4f*s.slip));
-  float nx=s.x+dt*s.speed*cosr(s.yaw),ny=s.y+dt*s.speed*sinr(s.yaw);
+  // Rotate the velocity instead of adding lateral velocity (no extra energy).
+  const float course=s.yaw-(wheelModel()?(s.speed<0?-dash.drift:dash.drift):0.f);
+  float nx=s.x+dt*s.speed*cosr(course),ny=s.y+dt*s.speed*sinr(course);
   if(solids())solidMove(nx,ny,previousYaw);
   else{
   const float gap=clearance(nx,ny,s.yaw);

@@ -99,13 +99,23 @@
    const float budget=axleLimit(t.limit,t.lateralN);
    const float drive=minr(request,budget),stop=minr(wheelBrake+overrun,maxr(0,budget-drive));
    t.longN=direction*drive-(s.speed<0?-stop:stop);
-   t.slip=direction*s.spinSlip[i]*4.f-(s.speed<0?-1.f:1.f)*skid*speed;
+   // Tread shear starts below breakaway. Resolve the combined demand before
+   // computing slip, keeping the same traction circle for braking and drive.
+   const float use=clampr(hypot2(drive-stop,t.lateralN)/maxr(1.f,t.limit),0,1);
+   const float compliance=.027f+.20f*(1-soil.peak)+.066f*soft+.03f*wet;
+   const float angle=clampr(lateralRequest/maxr(1.f,t.limit),-1.5f,1.5f)
+     *compliance*(.42f+.58f*use+.55f*s.spinSlip[i]);
+   dash.drift+=.25f*angle;
+   const float tread=minr(speed,12.f)*compliance*.46f*drive/maxr(1.f,t.limit);
+   t.slip=direction*(s.spinSlip[i]*4.f+tread)-(s.speed<0?-1.f:1.f)*skid*speed;
    if(absr(lateralRequest)>1 && t.normal>1)dash.steering=minr(dash.steering,absr(t.lateralN/lateralRequest));
    if(request>budget+.01f || wheelBrake>budget+.01f)dash.limited=true;
    t.rollingN=t.normal*(soil.rolling+.025f*soft+soft*speed*speed*.00145f+(.48f-.32f*soft)*t.depth*(1-.30f*compact));
-   motor+=direction*drive;rolling+=t.rollingN;dash.braking+=stop;
+   motor+=direction*drive;rolling+=t.rollingN+absr(t.lateralN*angle);dash.braking+=stop;
    avgSlip+=s.spinSlip[i]/driven;
   }
+  dash.drift=clampr(dash.drift,-.30f,.30f);
+  dash.steering*=1-.42f*absr(dash.drift);
   s.sink=avgCut;s.slip=clampr(avgSlip,0,1);s.ford=axleDepth;
   stamp();
   dash.waterDrag=fluidDrag(speed,.6f*axleDepth+.4f*dash.bodyWater);
