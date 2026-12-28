@@ -1,12 +1,16 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/drive-feedback انطلق من feature/g2-terrain عند 0ce6ae9. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/tire-response انطلق من feature/drive-feedback عند 153e923. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
 - [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). لم يُعد قياس معدل إطارات القيادة بعد P0.
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
+
+[السرعة والانزلاق والإطارات](Evidence/Tires/REPORT_AR.md) في b28aa2b و73fa31e. نجح Blackpine.Acceptance واختبار العرض و75 عملية انحدار و84 حالة تصادم. شغّل Play_Tires_Blackpine_K4.cmd من مجلد العمل. المشروع D:/Ridgebound_Tires01 بحفظ مستقل. تظل القيادة البشرية الطويلة ومعايرة الانزلاق عند حد النموذج غير مُجرَّبة. لا تغيير في G2.
+
+## مراجعة القيادة السابقة
 
 [مراجعة القيادة والماوس والوحل](Evidence/DriveUX/REPORT_AR.md) في f2d2d56 و08adce6. اجتاز البناء الأخير Blackpine.Acceptance واختبار إدخال الكاميرا. نجحت 75 عملية انحدار و18 حالة وحل. التشغيل المحلي عبر Play_Drive_Blackpine_K4.cmd من مجلد العمل على D:/Ridgebound_DriveUX01 بحفظ مستقل. الخطوة التالية تجربة الماوس والقيادة الفعلية وقياس التوقفات خارج التقاط الصور. بقي قرار G2 مفتوحاً.
 
