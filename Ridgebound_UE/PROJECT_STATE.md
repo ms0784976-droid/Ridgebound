@@ -1,14 +1,14 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/g3-budget مبني على feature/g21-stitch عند 13ed6fa. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/g31-high مبني على feature/g3-budget عند bf30c7e. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3](Evidence/G3/REPORT_AR.md).
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3.1](Evidence/G31/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-اجتاز [G2.1](Evidence/G21/REPORT_AR.md) دقة الارتفاع في المختبر. توقفت التوسعة عند [G3](Evidence/G3/REPORT_AR.md) لأن High بدقة 1440p لم يحقق 60 إطاراً/ث على الجهاز. نجح Medium بدقة 1080p في عينة قصيرة ونجحت [اختبارات الانحدار الـ75](Evidence/G3/after/results.json). [صور المقارنة](Evidence/G3/Compare.html). الخطوة المقترحة مراجعة تكلفة GPU وتدرج حافة الثلج ثم إعادة القياس قبل أي توسعة. بقيت نسخة Play_Tires مستقلة ولم تُدمج أرض المختبر في اللعب.
+بعد [G2.1](Evidence/G21/REPORT_AR.md) و[قياس G3](Evidence/G3/REPORT_AR.md)، اجتاز المختبر هدف الإطارات للمقطع المتكرر على HighFast في Blackpine وHigh المعدّل في Whitefall. [النتائج والعتاد](Evidence/G31/REPORT_AR.md) و[المقارنة](Evidence/G31/Compare.html). نجحت [الاختبارات الـ75](Evidence/G31/after/results.json) و[القبول](Evidence/G31/Acceptance.json) و[دقة السطح](Evidence/G31/Patch.csv). لم يتغير Play_Tires. أقرب عائق هو تكلفة إنشاء البلاطات وغياب قياس قيادة متصلة عند حدودها. الخطوة التالية مراجعة المقارنة واختيار إعداد الغابة قبل دمج تجربة أطول. لا توسعة P4 حتى الاعتماد.
 
 ## تجربة الإطارات السابقة
 

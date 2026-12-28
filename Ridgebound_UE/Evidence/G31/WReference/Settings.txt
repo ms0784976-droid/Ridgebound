@@ -1,0 +1,23 @@
+[2026.12.28-21.31.48:527][  0]LogTemp: Display: G3 build triangles=512668 ms=797.65
+[2026.12.28-21.31.51:989][  0]sg.ViewDistanceQuality = "2"
+[2026.12.28-21.31.51:989][  0]sg.AntiAliasingQuality = "2"
+[2026.12.28-21.31.51:989][  0]sg.ShadowQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.GlobalIlluminationQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.ReflectionQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.PostProcessQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.TextureQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.EffectsQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.FoliageQuality = "2"
+[2026.12.28-21.31.52:181][  0]sg.ShadingQuality = "2"
+[2026.12.28-21.31.52:181][  0]r.Streaming.PoolSize = "1536"
+[2026.12.28-21.31.52:375][  0]r.Shadow.MaxResolution = "2048"
+[2026.12.28-21.31.52:375][  0]sg.ResolutionQuality = "100"
+[2026.12.28-21.31.52:375][  0]r.DynamicRes.OperationMode = "0"
+[2026.12.28-21.31.52:375][  0]r.ScreenPercentage = "100"
+[2026.12.28-21.31.52:375][  0]r.VSync = "0"
+[2026.12.28-21.31.52:375][  0]r.VolumetricCloud = "0"
+[2026.12.28-21.31.52:564][  0]r.Lumen.DiffuseIndirect.Allow = "0"
+[2026.12.28-21.31.52:762][  0]r.Nanite = "0"
+[2026.12.28-21.31.52:762][  0]r.ScreenPercentage = "100"
+[2026.12.28-21.32.11:611][811]LogTemp: Display: G3 measured 660 endX=526.066
+[2026.12.28-21.32.16:862][942]LogExit: Exiting.

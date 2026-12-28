@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgebound | مقارنة التضاريس</title>
+<style>
+*{box-sizing:border-box}body{background:#0d191d;color:#e4eded;font:16px/1.6 Segoe UI,Tahoma,sans-serif;margin:0 auto;max-width:1300px;padding:2vw}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px;margin:6px 0}b{color:#ecb771;letter-spacing:2px}button,a{padding:7px 16px;background:#1e3137;border-radius:6px;color:inherit;text-decoration:none;border:none;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#f2b461;color:#142329}nav{margin:16px 0}section{position:relative;aspect-ratio:16/9;direction:ltr;background:#172529;overflow:hidden}
+img{position:absolute;width:100%;inset:0}#old{clip-path:inset(0 50% 0 0)}
+i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:white;pointer-events:none}span{position:absolute;top:3%;background:#07161cd9;border-radius:4px;padding:4px 15px;pointer-events:none}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;margin:0}section:focus-within{outline:2px solid #ecb771}
+p{color:#b8c9c9}footer{margin:16px 0}footer a{font-size:14px}
+</style>
+<header><h1>الطريق والمخاضة</h1><b dir="ltr">RIDGEBOUND &nbsp; / &nbsp; G3.1 · HIGH</b></header>
+<nav><button data-map="B">Blackpine</button><button data-map="W">Whitefall</button><button data-view="Ford">المخاضة</button><button data-view="Road">الطريق</button></nav>
+<nav aria-label="إعداد المشهد الجديد"><button data-run="Native">High</button><button data-run="High60">ظلال أخف</button><button data-run="Fast">HighFast</button><button data-run="Scale">High · 95%</button></nav>
+<section>
+<img id="new" alt="السطح المحسّن"><img id="old" alt="السطح الحالي"><i></i>
+<span style="left:2%">قبل</span><span style="right:2%">بعد</span>
+<input aria-label="موضع الفاصل" type="range" min="0" max="100" value="50">
+</section>
+<p>اسحب الفاصل أو استخدم السهمين. اليسار يعرض G3 واليمين يعرض G3.1 مع مزج سطح الطريق والماء الجديد في Whitefall. اختر من إعدادات Blackpine لمقارنة الظلال والتفاصيل. خرج Unreal ثابت عند 2560 × 1440. الرسم أصلي عدا خيار 95٪ الذي يرفع الدقة زمنياً. قد تتغير الظلال المتحركة.</p>
+<footer><a id="a">الأصل بالحجم الكامل</a><a id="b">المحسّن بالحجم الكامل</a><a href="Patch.csv">تدقيق الارتفاع</a><a href="Metrics.json">بيانات الأداء</a></footer>
+<script>
+const get=s=>document.querySelector(s), slider=get('input');
+let map='W',view='Ford',run='Native';
+function update(){
+ get('#a').href=get('#old').src=map+'Reference/'+view+'.png';
+ get('#b').href=get('#new').src=map+run+'/'+view+'.png';
+ for(const b of document.querySelectorAll('button')){
+  b.hidden=map==='W'&&!!b.dataset.run&&b.dataset.run!=='Native';
+  b.setAttribute('aria-pressed', b.dataset.map===map||b.dataset.view===view||b.dataset.run===run);
+  b.onclick=()=>{
+   if(b.dataset.map){map=b.dataset.map;run=map==='B'?'Fast':'Native'}
+   view=b.dataset.view||view;
+   run=b.dataset.run||run;
+   update()
+  }
+ }
+}
+slider.oninput=()=>{get('#old').style.clipPath='inset(0 '+(100-slider.value)+'% 0 0)'; get('i').style.left=slider.value+'%'};
+update()
+</script>
+</html>

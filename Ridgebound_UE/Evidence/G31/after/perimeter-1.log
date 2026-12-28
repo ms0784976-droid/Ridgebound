@@ -1,0 +1,36 @@
+1 Blackpine {
+  j: 2935,
+  n: 2935,
+  seconds: 974,
+  peak: 77007,
+  tiles: 86,
+  max: 1.5015765686646327,
+  save: true
+}
+1 Whitefall {
+  j: 3091,
+  n: 3091,
+  seconds: 1029,
+  peak: 42783,
+  tiles: 91,
+  max: 1.5054526985908312,
+  save: true
+}
+1 RedMesa {
+  j: 2872,
+  n: 2872,
+  seconds: 961,
+  peak: 51468,
+  tiles: 82,
+  max: 1.500931079550153,
+  save: true
+}
+1 Tidewater {
+  j: 3418,
+  n: 3418,
+  seconds: 1154,
+  peak: 67512,
+  tiles: 99,
+  max: 1.5028145207860608,
+  save: true
+}
