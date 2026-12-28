@@ -1,14 +1,18 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/tire-response انطلق من feature/drive-feedback عند 153e923. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/g3-budget مبني على feature/g21-stitch عند 13ed6fa. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). لم يُعد قياس معدل إطارات القيادة بعد P0.
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3](Evidence/G3/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-[السرعة والانزلاق والإطارات](Evidence/Tires/REPORT_AR.md) في b28aa2b و73fa31e. نجح Blackpine.Acceptance واختبار العرض و75 عملية انحدار و84 حالة تصادم. شغّل Play_Tires_Blackpine_K4.cmd من مجلد العمل. المشروع D:/Ridgebound_Tires01 بحفظ مستقل. تظل القيادة البشرية الطويلة ومعايرة الانزلاق عند حد النموذج غير مُجرَّبة. لا تغيير في G2.
+اجتاز [G2.1](Evidence/G21/REPORT_AR.md) دقة الارتفاع في المختبر. توقفت التوسعة عند [G3](Evidence/G3/REPORT_AR.md) لأن High بدقة 1440p لم يحقق 60 إطاراً/ث على الجهاز. نجح Medium بدقة 1080p في عينة قصيرة ونجحت [اختبارات الانحدار الـ75](Evidence/G3/after/results.json). [صور المقارنة](Evidence/G3/Compare.html). الخطوة المقترحة مراجعة تكلفة GPU وتدرج حافة الثلج ثم إعادة القياس قبل أي توسعة. بقيت نسخة Play_Tires مستقلة ولم تُدمج أرض المختبر في اللعب.
+
+## تجربة الإطارات السابقة
+
+[السرعة والانزلاق والإطارات](Evidence/Tires/REPORT_AR.md) في b28aa2b و73fa31e. نجح Blackpine.Acceptance واختبار العرض و75 عملية انحدار و84 حالة تصادم. شغّل Play_Tires_Blackpine_K4.cmd من مجلد العمل. المشروع D:/Ridgebound_Tires01 بحفظ مستقل. تظل القيادة البشرية الطويلة ومعايرة الانزلاق عند حد النموذج غير مُجرَّبة. سبقت هذه التجربة اختبار دمج الأرض.
 
 ## مراجعة القيادة السابقة
 
@@ -22,4 +26,4 @@
 
 ## بوابة G2
 
-[نتيجة المقارنة](Evidence/G2/REPORT_AR.md) و[المخطط التفاعلي](Evidence/G2/Compare.html). نجحت [اختبارات الانحدار بعد التجربة](Evidence/G2/after/results.json) وقياسات [Unreal](Evidence/G2/Measured/Metrics.json) و[عكس الترتيب](Evidence/G2/Reverse/Metrics.json). لم يجتز أي سطح منفرد حد 3 سم في جميع العينات. حافظ التقسيم التكيفي على دقة الممر، وأعطت عينة المتر نتائج أدق في بقية المساحة. لم تتغير خرائط اللعب. أقرب قرار هو السماح بتجربة اتصال السطحين في مختبر G2. يبقى تقييم G3 للأداء قبل أي توسعة P4.
+[نتيجة المقارنة](Evidence/G2/REPORT_AR.md) و[المخطط التفاعلي](Evidence/G2/Compare.html). نجحت [اختبارات الانحدار بعد التجربة](Evidence/G2/after/results.json) وقياسات [Unreal](Evidence/G2/Measured/Metrics.json) و[عكس الترتيب](Evidence/G2/Reverse/Metrics.json). لم يجتز أي سطح منفرد حد 3 سم في جميع العينات. حافظ التقسيم التكيفي على دقة الممر، وأعطت عينة المتر نتائج أدق في بقية المساحة. لم تتغير خرائط اللعب. اعتُمدت تجربة الاتصال ونُفّذت في G2.1 وتلاها اختبار G3 أعلاه.

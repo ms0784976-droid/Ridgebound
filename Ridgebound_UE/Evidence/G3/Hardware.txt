@@ -1,0 +1,7 @@
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10251] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+LogInit: Build: ++UE5+Release-5.8-CL-58902052
+[2026.12.28-21.17.43:400][  0]LogMemory: Physical Memory: 10558.95 MB used,  5526.57 MB free, 16085.51 MB total
+[2026.12.28-21.17.46:436][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.12.28-21.17.46:436][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+[2026.12.28-21.17.46:436][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.47"

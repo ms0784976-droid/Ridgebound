@@ -1,0 +1,35 @@
+[2026.12.28-21.21.36:204][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.28-21.21.37:226][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.12.28-21.21.37:226][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+[2026.12.28-21.21.37:226][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.47"
+[2026.12.28-21.21.42:394][  0]LogTemp: Display: G3 build triangles=512668 ms=794.57
+[2026.12.28-21.21.45:755][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="600"
+[2026.12.28-21.21.45:930][  0]sg.ViewDistanceQuality = "1"
+[2026.12.28-21.21.45:930][  0]sg.AntiAliasingQuality = "1"
+[2026.12.28-21.21.45:930][  0]sg.ShadowQuality = "1"
+[2026.12.28-21.21.46:119][  0]sg.GlobalIlluminationQuality = "1"
+[2026.12.28-21.21.46:119][  0]sg.ReflectionQuality = "1"
+[2026.12.28-21.21.46:119][  0]sg.PostProcessQuality = "1"
+[2026.12.28-21.21.46:119][  0]sg.TextureQuality = "1"
+[2026.12.28-21.21.46:120][  0]sg.EffectsQuality = "1"
+[2026.12.28-21.21.46:120][  0]sg.FoliageQuality = "1"
+[2026.12.28-21.21.46:120][  0]sg.ShadingQuality = "1"
+[2026.12.28-21.21.46:311][  0]sg.ResolutionQuality = "100"
+[2026.12.28-21.21.46:311][  0]r.ScreenPercentage = "100"
+[2026.12.28-21.21.46:509][  0]r.Lumen.DiffuseIndirect.Allow = "0"
+[2026.12.28-21.21.46:735][  0]r.Nanite = "0"
+[2026.12.28-21.21.46:735][  0]LogEngine: Warning: 	sg.ViewDistanceQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.AntiAliasingQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.ShadowQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.GlobalIlluminationQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.ReflectionQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.PostProcessQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.TextureQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.EffectsQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.FoliageQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.ShadingQuality 1
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	sg.ResolutionQuality 100
+[2026.12.28-21.21.46:735][  1]LogEngine: Warning: 	r.Lumen.DiffuseIndirect.Allow 0
+[2026.12.28-21.21.47:263][  7]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1152"
+[2026.12.28-21.21.57:645][811]LogTemp: Display: G3 measured 660 endX=526.066
+[2026.12.28-21.22.01:087][942]LogExit: Exiting.

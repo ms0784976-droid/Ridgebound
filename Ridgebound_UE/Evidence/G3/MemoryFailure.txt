@@ -1,0 +1,2 @@
+[2026.12.28-17.42.20:626][  0]LogTemp: Display: G3 build triangles=4464208 ms=4540.42
+Ran out of memory allocating 26278368 (25.1 MiB) bytes with alignment 2. Last error msg: The paging file is too small for this operation to complete..
