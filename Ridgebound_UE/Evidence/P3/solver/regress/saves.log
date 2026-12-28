@@ -1,0 +1,15 @@
+✔ five empty slots, persisted independently across reloads (2.1868ms)
+✔ updates preserve positions, decimal seconds and localized names (0.6876ms)
+✔ another tab changing or deleting a trip prevents stale writes and deletes (1.3297ms)
+✔ invalid catalog references, duplicate vehicles and malformed fields are refused (0.6848ms)
+✔ unreadable and incompatible records require explicit deletion (0.6637ms)
+✔ blocked storage cannot report a successful save or deletion (0.5694ms)
+✔ a quota failure preserves previous data and permits freeing space (1.2413ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10.8653
