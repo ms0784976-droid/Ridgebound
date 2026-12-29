@@ -1,8 +1,12 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/p5-delivery مبني على feature/p43-whitefall عند 60132ea. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/p6-win64 مبني على feature/p5-delivery عند 2cacb47. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P5](Evidence/P5/REPORT_AR.md).
+## الحالة الحالية P6
+
+[تشغيل Summit](Play_P6_Summit_K4.cmd) من Win64 Shipping على D. مصدر التغييرات في Tests/P6 فوق نسخة P5 المولدة. نجح التغليف والتشغيل واختبار الانحدار. اجتاز Development هدف الأداء في Blackpine ونجح استئناف العقود الثلاثة. أقرب عائق هو تعثر إنشاء PSO عند البداية. يلي ذلك اختبار Shipping اليدوي والتحضير لاختبار P7. الأقسام التالية تسجل المراحل السابقة وحدودها وقت الاختبار.
+
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P6](Evidence/P6/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 

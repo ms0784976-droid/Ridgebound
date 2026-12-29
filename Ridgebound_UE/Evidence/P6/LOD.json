@@ -1,0 +1,50 @@
+{
+  "Asterion": {
+    "near": 287152,
+    "far": 202463,
+    "maxClusterShiftMm": 16.509,
+    "bytes": 5010496
+  },
+  "Vale": {
+    "near": 260788,
+    "far": 188194,
+    "maxClusterShiftMm": 17.037,
+    "bytes": 4651172
+  },
+  "Roam": {
+    "near": 273428,
+    "far": 199931,
+    "maxClusterShiftMm": 17.856,
+    "bytes": 4972432
+  },
+  "Brink": {
+    "near": 264696,
+    "far": 193386,
+    "maxClusterShiftMm": 17.212,
+    "bytes": 4773028
+  },
+  "Drift": {
+    "near": 272056,
+    "far": 202726,
+    "maxClusterShiftMm": 16.297,
+    "bytes": 5036100
+  },
+  "Cirque": {
+    "near": 280864,
+    "far": 208425,
+    "maxClusterShiftMm": 16.483,
+    "bytes": 5179192
+  },
+  "Summit": {
+    "near": 274160,
+    "far": 203411,
+    "maxClusterShiftMm": 17.488,
+    "bytes": 5020352
+  },
+  "Larch": {
+    "near": 184556,
+    "far": 136812,
+    "maxClusterShiftMm": 15.916,
+    "bytes": 3554476
+  }
+}

@@ -1,0 +1,64 @@
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.29-18.49.44:682][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.29-18.49.44:682][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting sg.ShadowQuality=2
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.ShadowQuality=3
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.AmbientOcclusionLevels=0
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.SSR.Quality=1
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.ScreenPercentage=100
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.AntiAliasingMethod=2
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.VSync=0
+[2026.12.29-18.49.46:909][  0]LogTemp: Display: P6 scene 826.35 ms, fleet=8 map=0 loaded=1 paint=1 motor=1
+[2026.12.29-18.49.47:927][  0]LogLoad: Took 2.091645 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.49.48:501][  1]LogTemp: Display: P5 open pine-supply car=8 stage=0 serial=0 x=0.000 credits=6000
+[2026.12.29-18.49.48:507][  2]LogTemp: Display: P6 distance LOD=1
+[2026.12.29-18.49.48:654][ 17]LogTemp: Display: P5 photo pine-supply_8_Guide x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-18.49.49:124][ 38]LogTemp: Display: P5 photo pine-supply_8_Board x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-18.49.49:588][ 60]LogTemp: Display: P5 photo pine-supply_8_Start x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-18.49.50:752][152]LogTemp: Display: P5 photo pine-supply_8_0 x=85.99 stage=1 gates=0 credits=6000
+[2026.12.29-18.49.53:100][330]LogTemp: Display: P5 photo pine-supply_8_1 x=311.00 stage=1 gates=1 credits=6000
+[2026.12.29-18.49.55:500][519]LogTemp: Display: P5 photo pine-supply_8_2 x=476.78 stage=1 gates=2 credits=6000
+[2026.12.29-18.50.04:235][297]LogTemp: Display: P5 photo pine-supply_8_3 x=1352.43 stage=1 gates=2 credits=6000
+[2026.12.29-18.50.06:395][461]LogTemp: Display: P5 photo pine-supply_8_4 x=1540.29 stage=1 gates=2 credits=6000
+[2026.12.29-18.50.09:446][699]LogTemp: Display: P5 photo pine-supply_8_5 x=1746.11 stage=1 gates=3 credits=6000
+[2026.12.29-18.50.17:458][428]LogTemp: Display: P5 photo pine-supply_8_6 x=2526.06 stage=1 gates=3 credits=6000
+[2026.12.29-18.50.18:626][508]LogTemp: Display: P5 verified x=2600.797 stage=1 credits=6000 time=242.26 impacts=0
+[2026.12.29-18.50.19:027][509]LogExit: Exiting.
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.29-18.50.20:262][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.29-18.50.20:262][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting sg.ShadowQuality=2
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting r.ShadowQuality=3
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting r.AmbientOcclusionLevels=0
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting r.SSR.Quality=1
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting r.ScreenPercentage=100
+[2026.12.29-18.50.21:434][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.50.21:435][  0]LogTemp: Display: P6 setting r.AntiAliasingMethod=2
+[2026.12.29-18.50.21:435][  0]LogTemp: Display: P6 setting r.VSync=0
+[2026.12.29-18.50.22:484][  0]LogTemp: Display: P6 scene 813.95 ms, fleet=8 map=0 loaded=1 paint=1 motor=1
+[2026.12.29-18.50.24:039][  0]LogLoad: Took 2.622087 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.50.24:464][  1]LogTemp: Display: P5 open pine-supply car=8 stage=1 serial=5 x=2600.797 credits=6000
+[2026.12.29-18.50.25:156][ 60]LogTemp: Display: P5 photo pine-supply_8_Resumed x=2600.80 stage=1 gates=3 credits=6000
+[2026.12.29-18.50.30:907][581]LogTemp: Display: P5 photo pine-supply_8_Paid x=3198.74 stage=2 gates=4 credits=7800
+[2026.12.29-18.50.31:373][602]LogTemp: Display: P5 verified x=3198.738 stage=2 credits=7800 time=293.85 impacts=0
+[2026.12.29-18.50.32:510][603]LogExit: Exiting.
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.29-18.50.33:732][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.29-18.50.33:732][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting sg.ShadowQuality=2
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.ShadowQuality=3
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.AmbientOcclusionLevels=0
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.SSR.Quality=1
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.ScreenPercentage=100
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.AntiAliasingMethod=2
+[2026.12.29-18.50.34:890][  0]LogTemp: Display: P6 setting r.VSync=0
+[2026.12.29-18.50.35:951][  0]LogTemp: Display: P6 scene 826.52 ms, fleet=8 map=0 loaded=1 paint=1 motor=1
+[2026.12.29-18.50.37:559][  0]LogLoad: Took 2.687184 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.50.37:948][  1]LogTemp: Display: P5 open pine-supply car=8 stage=2 serial=8 x=3198.738 credits=7800
+[2026.12.29-18.50.38:591][ 60]LogTemp: Display: P5 photo pine-supply_8_Verified x=3198.74 stage=2 gates=4 credits=7800
+[2026.12.29-18.50.40:009][ 82]LogExit: Exiting.

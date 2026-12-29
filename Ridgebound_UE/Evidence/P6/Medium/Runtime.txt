@@ -1,0 +1,217 @@
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10251] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogInit: Build: ++UE5+Release-5.8-CL-58902052
+[2026.12.29-18.39.05:624][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.29-18.39.05:624][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.29-18.39.05:951][  0]LogMemory: Physical Memory: 9124.77 MB used,  6960.75 MB free, 16085.51 MB total
+[2026.12.29-18.39.06:302][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.12.29-18.39.06:302][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+[2026.12.29-18.39.06:302][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.47"
+[2026.12.29-18.39.06:751][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=2 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting sg.ShadowQuality=1
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.ShadowQuality=2
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.AmbientOcclusionLevels=0
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.SSR.Quality=0
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.ScreenPercentage=100
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.AntiAliasingMethod=2
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.VSync=0
+[2026.12.29-18.39.07:799][  0]LogTemp: Display: P6 scene 767.18 ms, fleet=8 map=0 loaded=1 paint=1 motor=1
+[2026.12.29-18.39.08:824][  0]LogTemp: Display: P41 prime center=2 pool=48 ms=1024.29
+[2026.12.29-18.39.15:187][677]LogTemp: Display: P41 ready center=3 x=52.02 pool=54
+[2026.12.29-18.39.19:409][143]LogTemp: Display: G32 t=0.0 lap=0 x=102.6 speed=12.87
+[2026.12.29-18.39.19:437][146]LogTemp: Display: P41 ready center=4 x=103.10 pool=60
+[2026.12.29-18.39.23:307][551]LogTemp: Display: P41 ready center=5 x=153.09 pool=66
+[2026.12.29-18.39.27:226][947]LogTemp: Display: P41 ready center=6 x=202.56 pool=72
+[2026.12.29-18.39.31:135][343]LogTemp: Display: G32 t=11.7 lap=0 x=251.4 speed=12.68
+[2026.12.29-18.39.31:227][352]LogTemp: Display: P41 ready center=7 x=252.64 pool=78
+[2026.12.29-18.39.35:238][760]LogTemp: Display: P41 ready center=8 x=303.17 pool=84
+[2026.12.29-18.39.40:408][291]LogTemp: Display: P41 ready center=9 x=352.19 pool=90
+[2026.12.29-18.39.42:744][543]LogTemp: Display: G32 t=23.3 lap=0 x=372.5 speed=8.72
+[2026.12.29-18.39.46:269][921]LogTemp: Display: P41 ready center=10 x=402.21 pool=96
+[2026.12.29-18.39.51:937][517]LogTemp: Display: P41 ready center=11 x=451.85 pool=102
+[2026.12.29-18.39.54:184][743]LogTemp: Display: G32 t=34.8 lap=0 x=471.5 speed=8.64
+[2026.12.29-18.39.58:020][136]LogTemp: Display: P41 ready center=12 x=501.60 pool=108
+[2026.12.29-18.40.04:049][759]LogTemp: Display: P41 ready center=13 x=552.02 pool=114
+[2026.12.29-18.40.05:866][943]LogTemp: Display: G32 t=46.5 lap=0 x=567.7 speed=8.73
+[2026.12.29-18.40.09:754][343]LogTemp: Display: P41 ready center=14 x=602.22 pool=120
+[2026.12.29-18.40.15:384][967]LogTemp: Display: P41 ready center=15 x=652.34 pool=120
+[2026.12.29-18.40.16:895][143]LogTemp: Display: G32 t=57.5 lap=0 x=665.4 speed=8.63
+[2026.12.29-18.40.20:590][573]LogTemp: Display: P41 ready center=16 x=702.66 pool=120
+[2026.12.29-18.40.24:695][ 46]LogTemp: Display: P41 ready center=17 x=752.74 pool=120
+[2026.12.29-18.40.27:390][343]LogTemp: Display: G32 t=68.0 lap=0 x=786.4 speed=12.65
+[2026.12.29-18.40.28:684][483]LogTemp: Display: P41 ready center=18 x=803.00 pool=120
+[2026.12.29-18.40.32:577][894]LogTemp: Display: P41 ready center=19 x=852.89 pool=120
+[2026.12.29-18.40.36:319][297]LogTemp: Display: P41 ready center=20 x=902.63 pool=120
+[2026.12.29-18.40.38:545][543]LogTemp: Display: G32 t=79.1 lap=0 x=930.4 speed=12.49
+[2026.12.29-18.40.40:341][747]LogTemp: Display: P41 ready center=21 x=952.68 pool=120
+[2026.12.29-18.40.44:372][208]LogTemp: Display: P41 ready center=22 x=1002.57 pool=120
+[2026.12.29-18.40.48:295][655]LogTemp: Display: P41 ready center=23 x=1051.98 pool=120
+[2026.12.29-18.40.49:077][743]LogTemp: Display: G32 t=89.7 lap=0 x=1061.8 speed=12.69
+[2026.12.29-18.40.52:312][ 90]LogTemp: Display: P41 ready center=24 x=1102.90 pool=120
+[2026.12.29-18.40.56:257][526]LogTemp: Display: P41 ready center=25 x=1151.79 pool=120
+[2026.12.29-18.41.00:094][943]LogTemp: Display: G32 t=100.7 lap=0 x=1197.3 speed=12.36
+[2026.12.29-18.41.00:550][993]LogTemp: Display: P41 ready center=26 x=1202.36 pool=120
+[2026.12.29-18.41.05:082][489]LogTemp: Display: P41 ready center=27 x=1253.27 pool=120
+[2026.12.29-18.41.09:058][908]LogTemp: Display: P41 ready center=28 x=1303.39 pool=120
+[2026.12.29-18.41.11:237][143]LogTemp: Display: G32 t=111.8 lap=0 x=1333.6 speed=13.98
+[2026.12.29-18.41.12:673][298]LogTemp: Display: P41 ready center=29 x=1353.32 pool=120
+[2026.12.29-18.41.16:598][698]LogTemp: Display: P41 ready center=30 x=1403.69 pool=120
+[2026.12.29-18.41.20:540][100]LogTemp: Display: P41 ready center=31 x=1453.36 pool=120
+[2026.12.29-18.41.22:925][343]LogTemp: Display: G32 t=123.5 lap=0 x=1483.2 speed=12.51
+[2026.12.29-18.41.24:722][527]LogTemp: Display: P41 ready center=32 x=1502.40 pool=120
+[2026.12.29-18.41.30:384][126]LogTemp: Display: P41 ready center=33 x=1552.41 pool=120
+[2026.12.29-18.41.34:342][543]LogTemp: Display: G32 t=134.9 lap=0 x=1588.7 speed=9.35
+[2026.12.29-18.41.35:886][705]LogTemp: Display: P41 ready center=34 x=1602.43 pool=120
+[2026.12.29-18.41.41:645][336]LogTemp: Display: P41 ready center=35 x=1652.66 pool=120
+[2026.12.29-18.41.45:216][743]LogTemp: Display: G32 t=145.8 lap=0 x=1682.9 speed=8.58
+[2026.12.29-18.41.47:491][  7]LogTemp: Display: P41 ready center=36 x=1702.27 pool=120
+[2026.12.29-18.41.53:621][718]LogTemp: Display: P41 ready center=37 x=1752.44 pool=120
+[2026.12.29-18.41.55:648][943]LogTemp: Display: G32 t=156.2 lap=0 x=1767.9 speed=7.92
+[2026.12.29-18.41.59:680][388]LogTemp: Display: P41 ready center=38 x=1802.49 pool=120
+[2026.12.29-18.42.05:594][ 45]LogTemp: Display: P41 ready center=39 x=1851.95 pool=120
+[2026.12.29-18.42.06:460][143]LogTemp: Display: G32 t=167.1 lap=0 x=1859.2 speed=8.96
+[2026.12.29-18.42.11:805][740]LogTemp: Display: P41 ready center=40 x=1901.94 pool=120
+[2026.12.29-18.42.17:133][343]LogTemp: Display: G32 t=177.7 lap=0 x=1946.8 speed=8.73
+[2026.12.29-18.42.17:730][408]LogTemp: Display: P41 ready center=41 x=1952.11 pool=120
+[2026.12.29-18.42.23:360][ 14]LogTemp: Display: P41 ready center=42 x=2001.75 pool=120
+[2026.12.29-18.42.27:625][490]LogTemp: Display: P41 ready center=43 x=2052.16 pool=120
+[2026.12.29-18.42.28:081][543]LogTemp: Display: G32 t=188.7 lap=0 x=2057.3 speed=13.01
+[2026.12.29-18.42.31:765][967]LogTemp: Display: P41 ready center=44 x=2102.31 pool=120
+[2026.12.29-18.42.35:735][430]LogTemp: Display: P41 ready center=45 x=2151.97 pool=120
+[2026.12.29-18.42.38:423][743]LogTemp: Display: G32 t=199.0 lap=0 x=2184.1 speed=12.42
+[2026.12.29-18.42.39:863][912]LogTemp: Display: P41 ready center=46 x=2201.78 pool=120
+[2026.12.29-18.42.43:973][387]LogTemp: Display: P41 ready center=47 x=2252.62 pool=120
+[2026.12.29-18.42.47:854][826]LogTemp: Display: P41 ready center=48 x=2302.03 pool=120
+[2026.12.29-18.42.48:905][943]LogTemp: Display: G32 t=209.5 lap=0 x=2315.2 speed=12.76
+[2026.12.29-18.42.51:879][270]LogTemp: Display: P41 ready center=49 x=2352.27 pool=120
+[2026.12.29-18.42.55:950][722]LogTemp: Display: P41 ready center=50 x=2402.19 pool=120
+[2026.12.29-18.42.59:750][143]LogTemp: Display: G32 t=220.3 lap=0 x=2447.7 speed=12.76
+[2026.12.29-18.43.00:145][186]LogTemp: Display: P41 ready center=51 x=2452.97 pool=120
+[2026.12.29-18.43.03:873][591]LogTemp: Display: P41 ready center=52 x=2502.46 pool=120
+[2026.12.29-18.43.07:789][ 17]LogTemp: Display: P41 ready center=53 x=2552.59 pool=120
+[2026.12.29-18.43.10:866][343]LogTemp: Display: G32 t=231.5 lap=0 x=2591.3 speed=12.87
+[2026.12.29-18.43.11:766][440]LogTemp: Display: P41 ready center=54 x=2602.83 pool=120
+[2026.12.29-18.43.15:687][870]LogTemp: Display: P41 ready center=55 x=2652.67 pool=120
+[2026.12.29-18.43.19:814][306]LogTemp: Display: P41 ready center=56 x=2703.40 pool=120
+[2026.12.29-18.43.21:993][543]LogTemp: Display: G32 t=242.6 lap=0 x=2729.0 speed=12.84
+[2026.12.29-18.43.23:992][763]LogTemp: Display: P41 ready center=57 x=2753.06 pool=120
+[2026.12.29-18.43.27:950][193]LogTemp: Display: P41 ready center=58 x=2803.25 pool=120
+[2026.12.29-18.43.32:036][636]LogTemp: Display: P41 ready center=59 x=2853.16 pool=120
+[2026.12.29-18.43.33:006][743]LogTemp: Display: G32 t=253.6 lap=0 x=2864.9 speed=12.20
+[2026.12.29-18.43.36:118][ 88]LogTemp: Display: P41 ready center=60 x=2902.42 pool=120
+[2026.12.29-18.43.40:258][548]LogTemp: Display: P41 ready center=61 x=2952.55 pool=120
+[2026.12.29-18.43.43:935][943]LogTemp: Display: G32 t=264.5 lap=0 x=2998.0 speed=12.92
+[2026.12.29-18.43.44:333][986]LogTemp: Display: P41 ready center=62 x=3002.99 pool=120
+[2026.12.29-18.43.48:032][394]LogTemp: Display: P41 ready center=63 x=3050.10 pool=120
+[2026.12.29-18.43.52:075][883]LogTemp: Display: P41 ready center=64 x=3100.03 pool=120
+[2026.12.29-18.43.54:024][143]LogTemp: Display: G32 t=274.6 lap=0 x=3123.7 speed=12.67
+[2026.12.29-18.43.56:192][443]LogTemp: Display: P41 ready center=65 x=3150.09 pool=120
+[2026.12.29-18.44.01:591][177]LogTemp: Display: P41 prime center=2 pool=120 ms=16.28
+[2026.12.29-18.44.02:971][343]LogTemp: Display: G32 t=283.6 lap=1 x=4.2 speed=6.44
+[2026.12.29-18.44.07:444][874]LogTemp: Display: P41 ready center=3 x=52.02 pool=120
+[2026.12.29-18.44.11:686][340]LogTemp: Display: P41 ready center=4 x=103.00 pool=120
+[2026.12.29-18.44.13:625][543]LogTemp: Display: G32 t=294.2 lap=1 x=127.6 speed=12.93
+[2026.12.29-18.44.15:563][745]LogTemp: Display: P41 ready center=5 x=153.09 pool=120
+[2026.12.29-18.44.19:481][140]LogTemp: Display: P41 ready center=6 x=202.56 pool=120
+[2026.12.29-18.44.23:480][544]LogTemp: Display: P41 ready center=7 x=252.64 pool=120
+[2026.12.29-18.44.25:437][743]LogTemp: Display: G32 t=306.0 lap=1 x=277.2 speed=12.46
+[2026.12.29-18.44.27:500][952]LogTemp: Display: P41 ready center=8 x=303.15 pool=120
+[2026.12.29-18.44.32:737][492]LogTemp: Display: P41 ready center=9 x=352.16 pool=120
+[2026.12.29-18.44.36:856][943]LogTemp: Display: G32 t=317.5 lap=1 x=385.0 speed=8.24
+[2026.12.29-18.44.39:344][223]LogTemp: Display: P41 ready center=10 x=401.65 pool=120
+[2026.12.29-18.44.46:182][990]LogTemp: Display: P41 ready center=11 x=452.07 pool=120
+[2026.12.29-18.44.47:526][143]LogTemp: Display: G32 t=328.1 lap=1 x=463.5 speed=8.93
+[2026.12.29-18.44.51:910][624]LogTemp: Display: P41 ready center=12 x=501.79 pool=120
+[2026.12.29-18.44.58:237][287]LogTemp: Display: P41 ready center=13 x=551.69 pool=120
+[2026.12.29-18.44.58:779][343]LogTemp: Display: G32 t=339.4 lap=1 x=555.8 speed=8.68
+[2026.12.29-18.45.04:305][909]LogTemp: Display: P41 ready center=14 x=602.17 pool=120
+[2026.12.29-18.45.10:145][543]LogTemp: Display: G32 t=350.7 lap=1 x=651.8 speed=8.79
+[2026.12.29-18.45.10:191][548]LogTemp: Display: P41 ready center=15 x=652.18 pool=120
+[2026.12.29-18.45.15:852][192]LogTemp: Display: P41 ready center=16 x=702.53 pool=120
+[2026.12.29-18.45.20:010][675]LogTemp: Display: P41 ready center=17 x=752.70 pool=120
+[2026.12.29-18.45.20:628][743]LogTemp: Display: G32 t=361.2 lap=1 x=760.1 speed=12.52
+[2026.12.29-18.45.24:345][153]LogTemp: Display: P41 ready center=18 x=802.55 pool=120
+[2026.12.29-18.45.28:411][593]LogTemp: Display: P41 ready center=19 x=853.25 pool=120
+[2026.12.29-18.45.31:662][943]LogTemp: Display: G32 t=372.3 lap=1 x=897.7 speed=12.39
+[2026.12.29-18.45.32:084][990]LogTemp: Display: P41 ready center=20 x=902.36 pool=120
+[2026.12.29-18.45.36:662][528]LogTemp: Display: P41 ready center=21 x=952.62 pool=120
+[2026.12.29-18.45.40:835][ 21]LogTemp: Display: P41 ready center=22 x=1002.60 pool=120
+[2026.12.29-18.45.41:946][143]LogTemp: Display: G32 t=382.5 lap=1 x=1015.8 speed=12.49
+[2026.12.29-18.45.45:096][495]LogTemp: Display: P41 ready center=23 x=1051.83 pool=120
+[2026.12.29-18.45.49:262][948]LogTemp: Display: P41 ready center=24 x=1103.67 pool=120
+[2026.12.29-18.45.52:809][339]LogTemp: Display: P41 ready center=25 x=1151.90 pool=120
+[2026.12.29-18.45.52:843][343]LogTemp: Display: G32 t=393.4 lap=1 x=1152.2 speed=12.43
+[2026.12.29-18.45.57:164][835]LogTemp: Display: P41 ready center=26 x=1202.31 pool=120
+[2026.12.29-18.46.02:182][383]LogTemp: Display: P41 ready center=27 x=1252.74 pool=120
+[2026.12.29-18.46.03:653][543]LogTemp: Display: G32 t=404.3 lap=1 x=1269.5 speed=12.33
+[2026.12.29-18.46.06:314][821]LogTemp: Display: P41 ready center=28 x=1303.35 pool=120
+[2026.12.29-18.46.09:936][212]LogTemp: Display: P41 ready center=29 x=1353.23 pool=120
+[2026.12.29-18.46.13:859][612]LogTemp: Display: P41 ready center=30 x=1403.60 pool=120
+[2026.12.29-18.46.15:163][743]LogTemp: Display: G32 t=415.8 lap=1 x=1420.2 speed=12.74
+[2026.12.29-18.46.17:804][ 14]LogTemp: Display: P41 ready center=31 x=1453.38 pool=120
+[2026.12.29-18.46.22:022][446]LogTemp: Display: P41 ready center=32 x=1502.32 pool=120
+[2026.12.29-18.46.26:457][943]LogTemp: Display: G32 t=427.1 lap=1 x=1536.5 speed=8.64
+[2026.12.29-18.46.28:470][167]LogTemp: Display: P41 ready center=33 x=1552.40 pool=120
+[2026.12.29-18.46.34:181][771]LogTemp: Display: P41 ready center=34 x=1602.37 pool=120
+[2026.12.29-18.46.37:686][143]LogTemp: Display: G32 t=438.3 lap=1 x=1632.7 speed=8.76
+[2026.12.29-18.46.40:040][401]LogTemp: Display: P41 ready center=35 x=1652.39 pool=120
+[2026.12.29-18.46.46:709][158]LogTemp: Display: P41 ready center=36 x=1701.91 pool=120
+[2026.12.29-18.46.48:246][343]LogTemp: Display: G32 t=448.8 lap=1 x=1713.2 speed=8.32
+[2026.12.29-18.46.53:133][925]LogTemp: Display: P41 ready center=37 x=1752.72 pool=120
+[2026.12.29-18.46.58:784][543]LogTemp: Display: G32 t=459.4 lap=1 x=1801.2 speed=8.97
+[2026.12.29-18.46.58:903][556]LogTemp: Display: P41 ready center=38 x=1802.29 pool=120
+[2026.12.29-18.47.04:972][233]LogTemp: Display: P41 ready center=39 x=1852.25 pool=120
+[2026.12.29-18.47.09:724][743]LogTemp: Display: G32 t=470.3 lap=1 x=1893.0 speed=8.69
+[2026.12.29-18.47.10:747][851]LogTemp: Display: P41 ready center=40 x=1902.10 pool=120
+[2026.12.29-18.47.16:917][539]LogTemp: Display: P41 ready center=41 x=1951.78 pool=120
+[2026.12.29-18.47.20:368][943]LogTemp: Display: G32 t=481.0 lap=1 x=1979.3 speed=8.79
+[2026.12.29-18.47.23:029][247]LogTemp: Display: P41 ready center=42 x=2001.88 pool=120
+[2026.12.29-18.47.27:179][709]LogTemp: Display: P41 ready center=43 x=2052.40 pool=120
+[2026.12.29-18.47.31:095][143]LogTemp: Display: G32 t=491.7 lap=1 x=2102.2 speed=16.70
+[2026.12.29-18.47.31:123][146]LogTemp: Display: P41 ready center=44 x=2102.71 pool=120
+[2026.12.29-18.47.34:753][570]LogTemp: Display: P41 ready center=45 x=2152.22 pool=120
+[2026.12.29-18.47.39:345][113]LogTemp: Display: P41 ready center=46 x=2201.53 pool=120
+[2026.12.29-18.47.41:258][343]LogTemp: Display: G32 t=501.9 lap=1 x=2221.5 speed=12.29
+[2026.12.29-18.47.43:943][670]LogTemp: Display: P41 ready center=47 x=2252.45 pool=120
+[2026.12.29-18.47.48:077][142]LogTemp: Display: P41 ready center=48 x=2301.41 pool=120
+[2026.12.29-18.47.51:699][543]LogTemp: Display: G32 t=512.3 lap=1 x=2340.9 speed=14.78
+[2026.12.29-18.47.52:537][634]LogTemp: Display: P41 ready center=49 x=2352.41 pool=120
+[2026.12.29-18.47.56:560][ 79]LogTemp: Display: P41 ready center=50 x=2402.03 pool=120
+[2026.12.29-18.48.00:747][541]LogTemp: Display: P41 ready center=51 x=2452.73 pool=120
+[2026.12.29-18.48.02:596][743]LogTemp: Display: G32 t=523.2 lap=1 x=2477.0 speed=13.38
+[2026.12.29-18.48.04:496][948]LogTemp: Display: P41 ready center=52 x=2502.55 pool=120
+[2026.12.29-18.48.08:393][371]LogTemp: Display: P41 ready center=53 x=2552.35 pool=120
+[2026.12.29-18.48.12:381][795]LogTemp: Display: P41 ready center=54 x=2602.80 pool=120
+[2026.12.29-18.48.13:743][943]LogTemp: Display: G32 t=534.3 lap=1 x=2620.3 speed=12.97
+[2026.12.29-18.48.16:306][225]LogTemp: Display: P41 ready center=55 x=2652.65 pool=120
+[2026.12.29-18.48.20:445][662]LogTemp: Display: P41 ready center=56 x=2703.58 pool=120
+[2026.12.29-18.48.24:615][118]LogTemp: Display: P41 ready center=57 x=2753.14 pool=120
+[2026.12.29-18.48.24:839][143]LogTemp: Display: G32 t=545.4 lap=1 x=2755.8 speed=12.75
+[2026.12.29-18.48.28:560][546]LogTemp: Display: P41 ready center=58 x=2803.13 pool=120
+[2026.12.29-18.48.32:648][989]LogTemp: Display: P41 ready center=59 x=2853.14 pool=120
+[2026.12.29-18.48.35:861][343]LogTemp: Display: G32 t=556.5 lap=1 x=2891.7 speed=12.25
+[2026.12.29-18.48.36:732][441]LogTemp: Display: P41 ready center=60 x=2902.40 pool=120
+[2026.12.29-18.48.40:874][901]LogTemp: Display: P41 ready center=61 x=2952.53 pool=120
+[2026.12.29-18.48.44:940][338]LogTemp: Display: P41 ready center=62 x=3002.86 pool=120
+[2026.12.29-18.48.46:808][543]LogTemp: Display: G32 t=567.4 lap=1 x=3026.3 speed=13.05
+[2026.12.29-18.48.48:649][747]LogTemp: Display: P41 ready center=63 x=3050.07 pool=120
+[2026.12.29-18.48.52:686][235]LogTemp: Display: P41 ready center=64 x=3100.01 pool=120
+[2026.12.29-18.48.56:426][743]LogTemp: Display: G32 t=577.0 lap=1 x=3145.6 speed=12.27
+[2026.12.29-18.48.56:808][795]LogTemp: Display: P41 ready center=65 x=3150.07 pool=120
+[2026.12.29-18.49.02:196][527]LogTemp: Display: P41 prime center=2 pool=120 ms=10.10
+[2026.12.29-18.49.05:677][943]LogTemp: Display: G32 t=586.3 lap=2 x=23.2 speed=11.75
+[2026.12.29-18.49.08:062][224]LogTemp: Display: P41 ready center=3 x=52.02 pool=120
+[2026.12.29-18.49.12:291][688]LogTemp: Display: P41 ready center=4 x=102.78 pool=120
+[2026.12.29-18.49.16:183][ 94]LogTemp: Display: P41 ready center=5 x=153.09 pool=120
+[2026.12.29-18.49.16:661][143]LogTemp: Display: G32 t=597.3 lap=2 x=159.2 speed=12.93
+[2026.12.29-18.49.20:105][489]LogTemp: Display: P41 ready center=6 x=202.66 pool=120
+[2026.12.29-18.49.24:089][891]LogTemp: Display: P41 ready center=7 x=252.53 pool=120
+[2026.12.29-18.49.28:113][299]LogTemp: Display: P41 ready center=8 x=303.17 pool=120
+[2026.12.29-18.49.28:550][343]LogTemp: Display: G32 t=609.1 lap=2 x=308.4 speed=11.51
+[2026.12.29-18.49.33:278][828]LogTemp: Display: P41 ready center=9 x=352.12 pool=120
+[2026.12.29-18.49.39:141][456]LogTemp: Display: P41 ready center=10 x=402.21 pool=120
+[2026.12.29-18.49.39:432][485]LogTemp: Display: G32 complete laps=2 frames=68343
+[2026.12.29-18.49.40:265][486]LogExit: Exiting.

@@ -1,0 +1,46 @@
+--- Editor
+Result: Succeeded
+--- LocalCook
+[2026.12.29-18.18.48:424][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)
+[2026.12.29-18.18.49:662][  0]LogExit: Exiting.
+--- BuildDev
+Result: Succeeded
+--- ArchiveDevC
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)
+--- BuildShip
+Result: Succeeded
+--- ArchiveShip
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)
+--- Drive6
+[2026.12.29-18.21.21:943][  0]LogTemp: Display: P6 setting r.PSOPrecaching=1
+[2026.12.29-18.21.22:487][  0]LogD3D12RHI: Error: Failed to create pipeline state with combined hash 2C38F11C709918D4, error 80070057.
+[2026.12.29-18.21.25:428][  0]LogLoad: Took 3.603469 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.21.31:507][  0]LogPSOHitching: Encountered 50 PSO creation hitches so far (46 graphics, 4 compute). 0 of them were precached.
+[2026.12.29-18.22.11:456][509]LogExit: Exiting.
+--- Drive7
+[2026.12.29-18.23.12:257][  0]LogD3D12RHI: Error: Failed to create pipeline state with combined hash 2C38F11C709918D4, error 80070057.
+[2026.12.29-18.23.27:057][  0]LogTemp: Display: P6 setting r.PSOPrecaching=1
+[2026.12.29-18.23.30:770][  0]LogLoad: Took 6.673870 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.23.42:054][182]LogPSOHitching: Encountered 50 PSO creation hitches so far (49 graphics, 1 compute). 0 of them were precached.
+[2026.12.29-18.24.15:693][509]LogExit: Exiting.
+--- Drive8
+[2026.12.29-18.25.38:542][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.25.40:951][  0]LogLoad: Took 4.606583 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.25.42:842][  0]LogPSOHitching: Encountered 50 PSO creation hitches so far (25 graphics, 25 compute). 0 of them were precached.
+[2026.12.29-18.26.24:355][509]LogExit: Exiting.
+--- Drive13
+[2026.12.29-18.49.45:853][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.49.47:927][  0]LogLoad: Took 2.091645 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.50.19:027][509]LogExit: Exiting.
+--- High11
+[2026.12.29-18.28.30:633][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.28.32:621][  0]LogLoad: Took 2.004521 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.39.03:197][603]LogTemp: Display: G32 complete laps=2 frames=42865
+[2026.12.29-18.39.04:236][604]LogExit: Exiting.
+--- Medium12
+[2026.12.29-18.39.06:805][  0]LogTemp: Display: P6 setting r.PSOPrecaching=0
+[2026.12.29-18.39.08:825][  0]LogLoad: Took 2.038312 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.29-18.49.39:432][485]LogTemp: Display: G32 complete laps=2 frames=68343
+[2026.12.29-18.49.40:265][486]LogExit: Exiting.

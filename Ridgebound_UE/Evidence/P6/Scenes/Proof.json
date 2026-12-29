@@ -1,0 +1,21 @@
+{
+  "pine-supply": {
+    "photos": 13,
+    "credits": 7800
+  },
+  "audio": {
+    "channels": 2,
+    "Hz": 48000,
+    "seconds": 3.4346666666666668,
+    "rms": 0.016136485098903402,
+    "peak": 0.0655517578125
+  },
+  "ice-supply": {
+    "photos": 13,
+    "credits": 10400
+  },
+  "ice-explore": {
+    "photos": 13,
+    "credits": 8700
+  }
+}
