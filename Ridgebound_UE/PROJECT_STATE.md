@@ -1,14 +1,18 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/p42-blackpine مبني على feature/p41-blackpine عند 3dfb548. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/p43-whitefall مبني على feature/p42-blackpine عند 45d0b52. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P4.2](Evidence/P42/REPORT_AR.md).
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P4.3](Evidence/P43/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-نسخة Blackpine المحلية في D:/Ridgebound_P42_3dfb548. [Summit](Play_P42_Summit_K4.cmd) أو [Summit High](Play_P42_High_Summit_K4.cmd) و[المقارنة](Evidence/P42/Compare.html). نجحت [الرحلات الست](Evidence/P42/course.txt) و[الانحدارات](Evidence/P42/after/results.json) و[قبول Unreal](Evidence/P42/Acceptance.json) وقياسات [High](Evidence/P42/High/Metrics.json) و[HighFast](Evidence/P42/Metrics.json). آخر تحقق في [التقرير](Evidence/P42/REPORT_AR.md). تهبط المخاضة تحت الهدف على High وتحتاج صعوبة Larch من السكون إلى تجربة اللاعب. تبقى [P4.1](Evidence/P41/REPORT_AR.md) وحفظها منفصلين. توقّف العمل عند P4.2 بانتظار مراجعة اللاعب.
+نسخة [Whitefall P4.3](Evidence/P43/REPORT_AR.md) في D:/Ridgebound_P43_45d0b52. [تشغيل Summit High](Play_P43_High_Summit_K4.cmd) و[الصور](Evidence/P43/Compare.html) و[الرحلات الست](Evidence/P43/course.txt) و[أداء Unreal](Evidence/P43/Metrics.json) و[الانحدارات](Evidence/P43/after/results.json). اكتمل القياس الآلي. لم نقس إحساس القيادة أو الاستئناف يدوياً. الخطوة التالية P5 لربط التوصيل بالعقود والتعليم والحفظ.
+
+## تجربة Blackpine السابقة
+
+نسخة Blackpine المحلية في D:/Ridgebound_P42_3dfb548. [Summit](Play_P42_Summit_K4.cmd) أو [Summit High](Play_P42_High_Summit_K4.cmd) و[المقارنة](Evidence/P42/Compare.html). نجحت [الرحلات الست](Evidence/P42/course.txt) و[الانحدارات](Evidence/P42/after/results.json) و[قبول Unreal](Evidence/P42/Acceptance.json) وقياسات [High](Evidence/P42/High/Metrics.json) و[HighFast](Evidence/P42/Metrics.json). آخر تحقق في [التقرير](Evidence/P42/REPORT_AR.md). تهبط المخاضة تحت الهدف على High وتحتاج صعوبة Larch من السكون إلى تجربة اللاعب. تبقى [P4.1](Evidence/P41/REPORT_AR.md) وحفظها منفصلين. انتقل العمل بعدها إلى Whitefall.
 
 ## تجربة الإطارات السابقة
 
