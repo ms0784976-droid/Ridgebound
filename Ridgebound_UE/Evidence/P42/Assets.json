@@ -1,0 +1,86 @@
+{
+  "Scenes/Bridge.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "04e050cd073cd42bbb574b6a983fef4bc2de5cbdc8a9e1781c4c12b9d8176eee"
+  },
+  "Scenes/Bypass.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "ff07d2d6ffb7986f48af16c963566d579ddc39750e6a7e362bfd70e27af99413"
+  },
+  "Scenes/Camp.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "9f55e64a42c6c16f47e2796debbdbd7ac021820c523162f7e46b6b35446321b2"
+  },
+  "Scenes/Ford.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "0f4bb93684041aeffde7ac376f85a87e7fe98c46957e37c7ef2e736a33f4762e"
+  },
+  "Scenes/Marsh.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "936f167860491a5acd2852e8bcbd26f0b044c4ee32bcfffc849376d8e87c6991"
+  },
+  "Scenes/OldCamp.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "4590400745ad8e224679782643283b2fb860848485461fd9e98de87eec4b465d"
+  },
+  "Scenes/Road.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "d16d8e347c1a66938a6613fe507161467c6fe47e22728d5702ab361eaa87693d"
+  },
+  "Scenes/Trestle.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "81154532892b7eb7fa8ebfaa83017a3ccf724fa3c37235c6b2610b767ab61b80"
+  },
+  "Scenes/Wake.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "758e78714549faa2a5435a34c4c20fbef00e2a9d4ecce667e396dc452511c300"
+  },
+  "Scenes/Wheel.png": {
+    "dimensions": [
+      2560,
+      1440
+    ],
+    "sha256": "229bbbe10c2737b0e52cf5c223df9783c58f093f90a2c1cd2026de6ae238e057"
+  },
+  "Inputs/Blackpine.r16": {
+    "dimensions": [
+      3401,
+      241
+    ],
+    "sha256": "882e9eb64c1b9c674896bcb541f6ab8cbe5ae554d66fcb7b7b908c7b7f97b9b8"
+  },
+  "Inputs/Mud.r8": {
+    "dimensions": [
+      3401,
+      241
+    ],
+    "sha256": "9eea3ecbf6b04c628e677bf0a3fac15b1f954d5f3d5f78460ccf65e33c5364b3"
+  }
+}
