@@ -1,14 +1,18 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/p43-whitefall مبني على feature/p42-blackpine عند 45d0b52. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/p5-delivery مبني على feature/p43-whitefall عند 60132ea. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P4.3](Evidence/P43/REPORT_AR.md).
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P5](Evidence/P5/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-نسخة [Whitefall P4.3](Evidence/P43/REPORT_AR.md) في D:/Ridgebound_P43_45d0b52. [تشغيل Summit High](Play_P43_High_Summit_K4.cmd) و[الصور](Evidence/P43/Compare.html) و[الرحلات الست](Evidence/P43/course.txt) و[أداء Unreal](Evidence/P43/Metrics.json) و[الانحدارات](Evidence/P43/after/results.json). اكتمل القياس الآلي. لم نقس إحساس القيادة أو الاستئناف يدوياً. الخطوة التالية P5 لربط التوصيل بالعقود والتعليم والحفظ.
+نسخة [P5](Evidence/P5/REPORT_AR.md) على D:/Ridgebound_P5_60132ea. [Summit](Play_P5_Summit_K4.cmd) و[Asterion](Play_P5_Asterion_S5.cmd) و[Larch](Play_P5_Larch_U2.cmd). [الرحلات المصورة](Evidence/P5/Review.html) و[حالة العقود](Evidence/P5/Sessions.json) و[اختبار التلف](Evidence/P5/Saves.txt). نجحت [الانحدارات](Evidence/P5/after/results.json) و[اختبارات النواة](Evidence/P5/checks.csv) و[قبول Unreal](Evidence/P5/Acceptance.json) و[قياس High في Blackpine](Evidence/P5/High/Metrics.json). هبوط الأداء الموضعي في المياه والجسرين واختبار يد التحكم الفعلية والتغليف ما زالت مفتوحة. الخطوة التالية P6.
+
+## تجربة Whitefall السابقة
+
+نسخة [Whitefall P4.3](Evidence/P43/REPORT_AR.md) في D:/Ridgebound_P43_45d0b52. [تشغيل Summit High](Play_P43_High_Summit_K4.cmd) و[الصور](Evidence/P43/Compare.html) و[الرحلات الست](Evidence/P43/course.txt) و[أداء Unreal](Evidence/P43/Metrics.json) و[الانحدارات](Evidence/P43/after/results.json). اكتمل القياس الآلي. لم نقس إحساس القيادة أو الاستئناف يدوياً. أُضيفت العقود في P5.
 
 ## تجربة Blackpine السابقة
 

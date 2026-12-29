@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgebound • رحلات العقود</title>
+<style>
+body{background:#0d171c;color:#f0f3f0;font:16px/1.6 "Segoe UI",Tahoma,sans-serif;margin:auto;max-width:1280px;padding:1.5vw}
+header,nav,footer{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font-size:23px}b{letter-spacing:3px;color:#ecbb72}button,a{font:inherit;background:#1e3039;color:inherit;border:0;border-radius:6px;cursor:pointer;padding:.4em .8em;text-decoration:none}
+button[aria-pressed=true]{background:#f3bb6b;color:#15242a}img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:black}
+figure{margin:1em 0}figure a{display:block;padding:0}input{width:100%;accent-color:#f3bb6b}p{color:#b8caca}strong{color:#f3bb6b}figcaption{margin-top:.8em}
+</style>
+<header><h1>من المنشرة إلى المخيم</h1><b dir="ltr">RIDGEBOUND / P5</b></header>
+<nav></nav>
+<figure><a id="full"><img alt="لقطة من قيادة آلية في Unreal"></a><figcaption></figcaption></figure>
+<input aria-label="تقدم الرحلة" type="range" min="0" max="12" value="0">
+<footer><button id="prev">السابق</button><strong></strong><button id="next">التالي</button></footer>
+<p>اضغط الصورة لفتحها بحجمها الأصلي. التقطنا المراحل في ثلاث جلسات منفصلة لكل مركبة. توقف البرنامج بعد الجسر الثاني ثم استأنف من الحفظ، وأعدنا فتحه بعد التسليم لفحص الرصيد.</p>
+<nav><a href="Sessions.json">نتائج الاستئناف</a><a href="contract.csv">الرحلات الثماني عشرة</a><a href="Sessions.txt">سجل المحرك</a></nav>
+<script>
+const el=k=>document.querySelector(k),jobs=[
+['pine-supply_8','توصيل المؤن • Summit K4','الذهبي','7800'],
+['ice-supply_0','الجبهة الباردة • Asterion S5','الأزرق','10400'],
+['ice-explore_10','مسح النهر الجليدي • Larch U2','الذهبي','8700']];
+const frames=['Board','Guide','Start',0,1,2,3,4,5,6,'Resumed','Paid','Verified'];
+const labels=['لوحة العقود','دليل التحكم','نقطة البداية','الانطلاق','المفترق','المخاضة أو الالتفاف','الجسر الأول','بداية الصعود أو المستنقع','الممر','الجسر الثاني قبل إغلاق اللعبة','الاستئناف من الحفظ','لحظة التسليم وتغيّر الرصيد أسفل الشاشة','فتح اللعبة مجدداً والتحقق من الرصيد'];
+let j=0,i=0;
+function show(){
+ const [name,label,route,credits]=jobs[j];
+ el('img').src=el('#full').href='Scenes/'+name+'_'+frames[i]+'.png';
+ el('figcaption').textContent=labels[i]+'   •   '+route+(i>=11?'   •   '+credits+' CR':'');
+ el('strong').textContent=(i+1)+' من '+frames.length;
+ el('input').value=i;
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+}
+jobs.forEach((job,k)=>{const b=document.createElement('button');b.textContent=job[1];b.onclick=()=>{j=k;show()};el('nav').appendChild(b)});
+el('input').oninput=e=>{i=+e.target.value;show()};
+el('#next').onclick=()=>{i=(i+1)%13;show()};
+el('#prev').onclick=()=>{i=(i+12)%13;show()};
+show();
+</script></html>

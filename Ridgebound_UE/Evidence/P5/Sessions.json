@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pine-supply",
+    "vehicle": 8,
+    "resumedAtM": 2600.797,
+    "simSeconds": 293.85,
+    "reward": 1800,
+    "balance": 7800,
+    "verifiedSerial": 8
+  },
+  {
+    "id": "ice-supply",
+    "vehicle": 0,
+    "resumedAtM": 2600.971,
+    "simSeconds": 313.25,
+    "reward": 4400,
+    "balance": 10400,
+    "verifiedSerial": 8
+  },
+  {
+    "id": "ice-explore",
+    "vehicle": 10,
+    "resumedAtM": 2600.232,
+    "simSeconds": 346.04,
+    "reward": 2700,
+    "balance": 8700,
+    "verifiedSerial": 8
+  }
+]

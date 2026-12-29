@@ -1,0 +1,7 @@
+pine-supply_8 two valid records 8 9
+corrupting disposable clone only 9
+ice-supply_0 two valid records 8 9
+ice-explore_10 two valid records 8 9
+[2026.12.29-14.24.00:685][  1]LogTemp: Display: P5 open pine-supply car=8 stage=2 serial=8 x=3198.738 credits=7800
+[2026.12.29-14.24.01:427][ 60]LogTemp: Display: P5 photo pine-supply_8_Verified x=3198.74 stage=2 gates=4 credits=7800
+[2026.12.29-14.24.02:842][ 82]LogExit: Exiting.

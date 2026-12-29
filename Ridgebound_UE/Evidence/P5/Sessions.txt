@@ -1,0 +1,63 @@
+Run_2_8_0_Drive.log
+[2026.12.29-14.19.19:553][  1]LogTemp: Display: P5 open pine-supply car=8 stage=0 serial=0 x=0.000 credits=6000
+[2026.12.29-14.19.20:163][ 17]LogTemp: Display: P5 photo pine-supply_8_Guide x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.19.21:097][ 38]LogTemp: Display: P5 photo pine-supply_8_Board x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.19.21:535][ 60]LogTemp: Display: P5 photo pine-supply_8_Start x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.19.22:782][152]LogTemp: Display: P5 photo pine-supply_8_0 x=85.99 stage=1 gates=0 credits=6000
+[2026.12.29-14.19.25:353][330]LogTemp: Display: P5 photo pine-supply_8_1 x=311.00 stage=1 gates=1 credits=6000
+[2026.12.29-14.19.27:899][519]LogTemp: Display: P5 photo pine-supply_8_2 x=476.78 stage=1 gates=2 credits=6000
+[2026.12.29-14.19.37:272][297]LogTemp: Display: P5 photo pine-supply_8_3 x=1352.43 stage=1 gates=2 credits=6000
+[2026.12.29-14.19.39:545][461]LogTemp: Display: P5 photo pine-supply_8_4 x=1540.29 stage=1 gates=2 credits=6000
+[2026.12.29-14.19.42:487][699]LogTemp: Display: P5 photo pine-supply_8_5 x=1746.11 stage=1 gates=3 credits=6000
+[2026.12.29-14.19.51:115][428]LogTemp: Display: P5 photo pine-supply_8_6 x=2526.06 stage=1 gates=3 credits=6000
+[2026.12.29-14.19.52:344][508]LogTemp: Display: P5 verified x=2600.797 stage=1 credits=6000 time=242.26 impacts=0
+Run_2_8_0_Resume.log
+[2026.12.29-14.20.07:953][  1]LogTemp: Display: P5 open pine-supply car=8 stage=1 serial=5 x=2600.797 credits=6000
+[2026.12.29-14.20.09:053][ 60]LogTemp: Display: P5 photo pine-supply_8_Resumed x=2600.80 stage=1 gates=3 credits=6000
+[2026.12.29-14.20.15:636][581]LogTemp: Display: P5 photo pine-supply_8_Paid x=3198.74 stage=2 gates=4 credits=7800
+[2026.12.29-14.20.16:111][602]LogTemp: Display: P5 verified x=3198.738 stage=2 credits=7800 time=293.85 impacts=0
+Run_2_8_0_Verify.log
+[2026.12.29-14.20.31:638][  1]LogTemp: Display: P5 open pine-supply car=8 stage=2 serial=8 x=3198.738 credits=7800
+[2026.12.29-14.20.32:557][ 60]LogTemp: Display: P5 photo pine-supply_8_Verified x=3198.74 stage=2 gates=4 credits=7800
+Run_2_0_1_Drive.log
+[2026.12.29-14.20.49:466][  1]LogTemp: Display: P5 open ice-supply car=0 stage=0 serial=0 x=0.000 credits=6000
+[2026.12.29-14.20.49:944][ 17]LogTemp: Display: P5 photo ice-supply_0_Guide x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.20.50:664][ 38]LogTemp: Display: P5 photo ice-supply_0_Board x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.20.51:106][ 60]LogTemp: Display: P5 photo ice-supply_0_Start x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.20.52:418][157]LogTemp: Display: P5 photo ice-supply_0_0 x=85.35 stage=1 gates=0 credits=6000
+[2026.12.29-14.20.54:252][341]LogTemp: Display: P5 photo ice-supply_0_1 x=310.52 stage=1 gates=1 credits=6000
+[2026.12.29-14.20.56:255][557]LogTemp: Display: P5 photo ice-supply_0_2 x=476.72 stage=1 gates=2 credits=6000
+[2026.12.29-14.21.03:283][389]LogTemp: Display: P5 photo ice-supply_0_3 x=1352.85 stage=1 gates=2 credits=6000
+[2026.12.29-14.21.04:966][565]LogTemp: Display: P5 photo ice-supply_0_4 x=1540.58 stage=1 gates=2 credits=6000
+[2026.12.29-14.21.07:292][840]LogTemp: Display: P5 photo ice-supply_0_5 x=1746.22 stage=1 gates=3 credits=6000
+[2026.12.29-14.21.13:624][627]LogTemp: Display: P5 photo ice-supply_0_6 x=2526.04 stage=1 gates=3 credits=6000
+[2026.12.29-14.21.14:526][706]LogTemp: Display: P5 verified x=2600.971 stage=1 credits=6000 time=262.06 impacts=0
+Run_2_0_1_Resume.log
+[2026.12.29-14.21.30:935][  1]LogTemp: Display: P5 open ice-supply car=0 stage=1 serial=5 x=2600.971 credits=6000
+[2026.12.29-14.21.31:696][ 60]LogTemp: Display: P5 photo ice-supply_0_Resumed x=2600.97 stage=1 gates=3 credits=6000
+[2026.12.29-14.21.36:530][577]LogTemp: Display: P5 photo ice-supply_0_Paid x=3199.22 stage=2 gates=4 credits=10400
+[2026.12.29-14.21.36:954][598]LogTemp: Display: P5 verified x=3199.217 stage=2 credits=10400 time=313.25 impacts=0
+Run_2_0_1_Verify.log
+[2026.12.29-14.21.51:473][  1]LogTemp: Display: P5 open ice-supply car=0 stage=2 serial=8 x=3199.217 credits=10400
+[2026.12.29-14.21.52:233][ 60]LogTemp: Display: P5 photo ice-supply_0_Verified x=3199.22 stage=2 gates=4 credits=10400
+Run_2_10_2_Drive.log
+[2026.12.29-14.22.08:347][  1]LogTemp: Display: P5 open ice-explore car=10 stage=0 serial=0 x=0.000 credits=6000
+[2026.12.29-14.22.08:678][ 17]LogTemp: Display: P5 photo ice-explore_10_Guide x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.22.09:438][ 38]LogTemp: Display: P5 photo ice-explore_10_Board x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.22.09:842][ 60]LogTemp: Display: P5 photo ice-explore_10_Start x=0.00 stage=0 gates=0 credits=6000
+[2026.12.29-14.22.10:907][172]LogTemp: Display: P5 photo ice-explore_10_0 x=85.08 stage=1 gates=0 credits=6000
+[2026.12.29-14.22.13:890][507]LogTemp: Display: P5 photo ice-explore_10_1 x=310.61 stage=1 gates=1 credits=6000
+[2026.12.29-14.22.16:751][828]LogTemp: Display: P5 photo ice-explore_10_2 x=476.01 stage=1 gates=2 credits=6000
+[2026.12.29-14.22.23:951][655]LogTemp: Display: P5 photo ice-explore_10_3 x=1352.88 stage=1 gates=2 credits=6000
+[2026.12.29-14.22.26:164][898]LogTemp: Display: P5 photo ice-explore_10_4 x=1540.21 stage=1 gates=2 credits=6000
+[2026.12.29-14.22.28:535][191]LogTemp: Display: P5 photo ice-explore_10_5 x=1746.41 stage=1 gates=3 credits=6000
+[2026.12.29-14.22.34:520][951]LogTemp: Display: P5 photo ice-explore_10_6 x=2525.56 stage=1 gates=3 credits=6000
+[2026.12.29-14.22.35:394][ 29]LogTemp: Display: P5 verified x=2600.232 stage=1 credits=6000 time=294.35 impacts=0
+Run_2_10_2_Resume.log
+[2026.12.29-14.22.51:491][  1]LogTemp: Display: P5 open ice-explore car=10 stage=1 serial=5 x=2600.232 credits=6000
+[2026.12.29-14.22.52:389][ 60]LogTemp: Display: P5 photo ice-explore_10_Resumed x=2600.23 stage=1 gates=3 credits=6000
+[2026.12.29-14.22.56:775][582]LogTemp: Display: P5 photo ice-explore_10_Paid x=3199.43 stage=2 gates=4 credits=8700
+[2026.12.29-14.22.57:195][603]LogTemp: Display: P5 verified x=3199.429 stage=2 credits=8700 time=346.04 impacts=0
+Run_2_10_2_Verify.log
+[2026.12.29-14.23.12:442][  1]LogTemp: Display: P5 open ice-explore car=10 stage=2 serial=8 x=3199.429 credits=8700
+[2026.12.29-14.23.13:296][ 60]LogTemp: Display: P5 photo ice-explore_10_Verified x=3199.43 stage=2 gates=4 credits=8700
