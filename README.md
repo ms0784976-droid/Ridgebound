@@ -2,6 +2,12 @@
 
 محاكي قيادة قوافل على الطرق الوعرة، مع 14 مركبة وأربع مناطق. هذا المستودع يضم ملفات المشروع القابلة للتعديل وأصوله.
 
+## اللعب على Windows 64-bit
+
+[تنزيل Ridgebound P6 للعب](https://github.com/ms0784976-droid/Ridgebound/releases/download/p6-win64/Ridgebound-P6-Win64.zip) · [مشروع Unreal 5.8 المولّد](https://github.com/ms0784976-droid/Ridgebound/releases/download/p6-win64/Ridgebound-P6-UE58.zip) · [تقرير الاختبار](Ridgebound_UE/Evidence/P6/REPORT_AR.md)
+
+فك ضغط ملف Win64 بالكامل وافتح مجلد Windows. شغّل Play_P6_Summit_K4.cmd للبدء في Blackpine أو اختر Asterion أو Larch لتجربة Whitefall. اضغط E للتحميل واستمر بالضغط على Tab لمراجعة الأزرار. تعمل النسخة التجريبية دون محرر Unreal.
+
 ## تشغيل المشروع
 
 1. انسخ المستودع إلى مسار قصير على جهازك وانتظر اكتمال التنزيل.
