@@ -1,14 +1,14 @@
 # Ridgebound | سجل الحالة الجاري
 
-الفرع المحلي feature/g32-drive مبني على feature/g31-high عند 06d6730. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
+الفرع المحلي feature/p41-blackpine مبني على feature/g32-drive عند 7f1dbc8. [أرشيف الحالة 0.4.0](Evidence/P0/PROJECT_STATE_0.4.0.md). سجلات TESTS.md تاريخية. لم تُرفع التعديلات.
 
-- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير G3.2](Evidence/G32/REPORT_AR.md).
+- [P0 والعتاد](Evidence/P0/REPORT_AR.md) و[قرار G1 وحدود المقارنة](Evidence/P1/REPORT_AR.md) و[معايرة P2](Evidence/P2/REPORT_AR.md). قياسات القيادة الأخيرة في [تقرير P4.1](Evidence/P41/REPORT_AR.md).
 - التشغيل الفعلي في Source/Ridgebound/Trail.cpp والمحاكاة في Sim/Drive.h وForest.h وFleet.h، والحفظ في Sim/Snapshot.h. أرشيف الويب في Play/engine.js مولّد بواسطة Tools/compile.py.
 - قياسات الأصول في Evidence/Worlds/Assets.json وسجل الأداء الجديد في Evidence/P0/Driving.json. إعادة التحقق من Tests/regress_all.py. الأسعار والعقود في Ridgebound_Master وواجهة الحفظ في Ridgebound_Final. لا تعتمد مواصفات Catalog.h القديمة لكتلة Summit.
 
 ## آخر اختبار وقرار
 
-دُمجت [تجربة G3.1](Evidence/G31/REPORT_AR.md) في مشروع تطوير مستقل D:/Ridgebound_G32_06d6730. للقيادة شغّل [Blackpine](Play_G32_Blackpine_K4.cmd) أو [Whitefall](Play_G32_Whitefall_K4.cmd). نجحت [جلستا القيادة](Evidence/G32/REPORT_AR.md) و[الانحدار](Evidence/G32/after/results.json) و[القبول](Evidence/G32/Acceptance.json) وفحص وصل الأرض والكاميرا. [مقارنة المقاطع](Evidence/G32/Sectors.html). لم يتغيّر Play_Tires. ما زال تحميل كامل الأرض عند بدء اللعب عائقاً أمام التوسعة، وتحتاج خامة المنشرة إلى مراجعة. الخطوة التالية تجربة القيادة البشرية وتقييم التدفق قبل توسعة P4.
+نسخة Blackpine في D:/Ridgebound_P41_7f1dbc8. [Summit K4](Play_P41_Summit_K4.cmd) و[Asterion S5](Play_P41_Asterion_S5.cmd) و[Larch U2](Play_P41_Larch_U2.cmd). نجحت [الرحلات](Evidence/P41/course.txt) و[قياسات عشر دقائق](Evidence/P41/Metrics.json) و[الاختبارات الأصلية](Evidence/P41/after/results.json) و[اختبار Unreal](Evidence/P41/Acceptance.json). [صور المقارنة](Evidence/P41/Compare.html). تحتاج المفاضلة بين الطريقين وعمق الوحل إلى مراجعة اللاعب. توقّف العمل هنا قبل P4.2. تظل [نسخة G3.2](Evidence/G32/REPORT_AR.md) وحفظها منفصلين.
 
 ## تجربة الإطارات السابقة
 

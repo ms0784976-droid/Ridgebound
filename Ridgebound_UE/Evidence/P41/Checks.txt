@@ -1,0 +1,38 @@
+Camera.log [2026.12.29-08.04.41:651][  1]LogTemp: Display: P41 prime center=2 pool=48 ms=843.43
+Camera.log [2026.12.29-08.04.42:711][ 77]LogTemp: Display: CameraCheck 76 yaw=0.8600 tilt=0.3600 distance=5.8000
+Camera.log [2026.12.29-08.04.43:133][ 77]LogCore: Display: Tracing Screenshot "Frame76" taken with size: 1920 x 1080
+Camera.log [2026.12.29-08.04.43:489][ 99]LogTemp: Display: CameraCheck 98 yaw=0.8600 tilt=0.3600 distance=5.8000
+Camera.log [2026.12.29-08.04.43:551][ 99]LogCore: Display: Tracing Screenshot "Frame98" taken with size: 1920 x 1080
+Camera.log [2026.12.29-08.04.44:204][155]LogTemp: Display: CameraCheck 154 yaw=0.0000 tilt=0.0000 distance=6.4500
+Camera.log [2026.12.29-08.04.44:270][155]LogCore: Display: Tracing Screenshot "Frame154" taken with size: 1920 x 1080
+Camera.log [2026.12.29-08.04.45:402][173]LogExit: Exiting.
+Larch.log [2026.12.29-08.05.38:816][  0]LogTemp: Display: P41 prime center=2 pool=48 ms=752.15
+Larch.log [2026.12.29-08.06.10:951][131]LogTemp: Display: G32 complete laps=0 frames=1329
+Larch.log [2026.12.29-08.06.11:758][132]LogExit: Exiting.
+Asterion.log [2026.12.29-08.04.54:979][  0]LogTemp: Display: P41 prime center=2 pool=48 ms=766.93
+Asterion.log [2026.12.29-08.05.27:111][ 79]LogTemp: Display: G32 complete laps=0 frames=1303
+Asterion.log [2026.12.29-08.05.28:118][ 80]LogExit: Exiting.
+WorldPhotos.log [2026.12.29-07.52.29:707][  1]LogTemp: Display: P41 prime center=11 pool=66 ms=1282.61
+WorldPhotos.log [2026.12.29-07.52.31:555][ 77]LogCore: Display: Tracing Screenshot "Ford" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.33:367][163]LogCore: Display: Tracing Screenshot "Road" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.34:982][173]LogTemp: Display: P41 prime center=25 pool=78 ms=1182.00
+WorldPhotos.log [2026.12.29-07.52.36:031][249]LogCore: Display: Tracing Screenshot "OldCamp" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.36:985][259]LogTemp: Display: P41 prime center=29 pool=84 ms=509.47
+WorldPhotos.log [2026.12.29-07.52.38:061][335]LogCore: Display: Tracing Screenshot "Bridge" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.39:654][345]LogTemp: Display: P41 prime center=36 pool=84 ms=1106.68
+WorldPhotos.log [2026.12.29-07.52.40:421][421]LogCore: Display: Tracing Screenshot "Marsh" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.41:791][507]LogCore: Display: Tracing Screenshot "Bypass" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.43:220][517]LogTemp: Display: P41 prime center=52 pool=84 ms=1009.90
+WorldPhotos.log [2026.12.29-07.52.44:281][593]LogCore: Display: Tracing Screenshot "Trestle" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.45:840][603]LogTemp: Display: P41 prime center=65 pool=84 ms=1058.59
+WorldPhotos.log [2026.12.29-07.52.46:750][679]LogCore: Display: Tracing Screenshot "Camp" taken with size: 2560 x 1440
+WorldPhotos.log [2026.12.29-07.52.48:510][690]LogExit: Exiting.
+P41Before.log [2026.12.29-08.03.53:139][  0]LogTemp: Display: G3 build triangles=2758508 ms=2812.64
+P41Before.log [2026.12.29-08.04.08:994][811]LogTemp: Display: G3 measured 660 endX=527.937
+P41Before.log [2026.12.29-08.04.13:064][942]LogExit: Exiting.
+FinalCheck.log LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+FinalCheck.log LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+FinalCheck.log [2026.12.29-08.07.56:400][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="2560"
+FinalCheck.log [2026.12.29-08.07.56:400][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1440"
+FinalCheck.log [2026.12.29-08.09.06:280][513]LogTemp: Display: G32 complete laps=0 frames=3714
+FinalCheck.log [2026.12.29-08.09.07:505][514]LogExit: Exiting.

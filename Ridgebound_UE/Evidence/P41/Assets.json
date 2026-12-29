@@ -1,0 +1,85 @@
+{
+  "generated": "Tests/P41/course.cpp",
+  "source": "Ridgebound local procedural assets",
+  "externalAdditions": [],
+  "fields": {
+    "Blackpine.r16": {
+      "width": 3401,
+      "height": 241,
+      "spacingM": 1,
+      "xMin": -100,
+      "yMin": -120,
+      "sha256": "e6527ddb82daa228f69213d8672114d66baf629a447a600e42f9cc2432a7f08f"
+    },
+    "Mud.r8": {
+      "width": 3401,
+      "height": 241,
+      "spacingM": 1,
+      "xMin": -100,
+      "yMin": -120,
+      "sha256": "d8534efa621b8aa57c1f0ca1110ad0e80842b8301028bce25917ce544ef7fb27"
+    }
+  },
+  "captures": {
+    "Original/Bypass.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "64a5879932cbd9a969515ad5e4e04466afb93682467d34a7828d6b9e6bcc43e4"
+    },
+    "Original/Camp.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "bb864d1c0d579b01c1e5b5f350756c60c5fd2f1c4ca3f6bbaeb5e844e50d5077"
+    },
+    "Original/Ford.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "cc4fabbf8801541857e821ea505bb9f0f599bd5710ae1560b54e275b14ee78d8"
+    },
+    "Original/Road.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "0fa079f8071df43bd19561755889a521c996abd0c28da455b1b9708d8c4bdc52"
+    },
+    "Scenes/Bridge.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "53f8df183bccdc868e11b0965ea9bf2b35e33cb34316a75cbdcdbcafc7efc16b"
+    },
+    "Scenes/Bypass.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "cc526873ad24ca33397f7d825ec184bfaca74dbad0d9b7325ed5074d108e1a59"
+    },
+    "Scenes/Camp.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "7d74ebaf180db610034e808f9cf82e26289523755a058c551d5640ee70837357"
+    },
+    "Scenes/Ford.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9412fc413b3f8de6099c79ce910b2b239fc371d2749179e2da348840b6a54330"
+    },
+    "Scenes/Marsh.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "dde03626cd3c1c7f15f7978dcd4f8818b0e003014d1fcdafdcee5d5f43532f64"
+    },
+    "Scenes/OldCamp.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "d98ae7560e7883ad791e6daa1374223718d9200c6f0d0b9d348b0e1ea325820c"
+    },
+    "Scenes/Road.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9aef3b9dc3930e437765e6e589d87f841e16f52766ae4f66c0e4a2d581a402c2"
+    },
+    "Scenes/Trestle.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "eaafd2c24af50fd89c9700172e821beb1e4bb9b64c37fd96523b028fd5bb34bd"
+    }
+  }
+}
